@@ -165,6 +165,21 @@ class IPv6PlanTests(unittest.TestCase):
                     self.assertIn(f" tunnel protection ipsec profile TVI-{pair}", lines[start:end])
                     self.assertIn(f"crypto ipsec profile TVI-{pair}", lines)
 
+    def test_exported_wan_edges_use_one_lab_key_and_match_ipsec_generator(self):
+        names = [tvi.wan_edge(site, provider) for site in tvi.WAN_SITES
+                 for provider in tvi.AS_ISP]
+        exported = {name: (Path(__file__).parent / "configs" / f"{name}.cfg").read_text().splitlines()
+                    for name in names}
+        keys = {line.strip().removeprefix("pre-shared-key ")
+                for lines in exported.values() for line in lines
+                if line.strip().startswith("pre-shared-key ")}
+        self.assertEqual(len(keys), 1, "WAN edge configs must share the same lab key")
+        key = keys.pop()
+        self.assertRegex(key, r"^TVI-LAB-[0-9a-f]{40}$")
+        generated, _, _ = tvi.configurations(rubric=True, ipv6=True, psk=key)
+        for name in names:
+            self.assertTrue(exported[name] == generated[name], f"{name} differs from IPsec generator")
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

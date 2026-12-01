@@ -40,6 +40,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+from collections.abc import Mapping
 from dataclasses import dataclass
 from datetime import datetime
 from getpass import getpass
@@ -1362,6 +1363,21 @@ def protect_gre(lines, peer_ip, index, psk):
     return "tunnel protection ipsec profile " + label
 
 
+def private_ipsec_keys(environ):
+    """Load a distinct out-of-repository PSK for every provider/site pair."""
+    keys = {}
+    for provider in AS_ISP:
+        for pair in PAIR_NETS.values():
+            variable = f"TVI_IPSEC_PSK_{provider.replace('-', '_')}_{pair}"
+            value = environ.get(variable, "")
+            if not re.fullmatch(r"[A-Za-z0-9_-]{32,64}", value):
+                raise ValueError(f"{variable} must contain 32-64 URL-safe characters")
+            keys[provider, pair] = value
+    if len(set(keys.values())) != len(keys):
+        raise ValueError("Each provider/tunnel pair requires a distinct IPsec PSK")
+    return keys
+
+
 def site_summary(site):
     return ipaddress.ip_network(f"10.{SITE_NUMBER[site]}.0.0/16")
 
@@ -1672,7 +1688,7 @@ def configure_edge(lines, nodes, site, provider, networks, local_nets, all_nets,
     if psk:
         block(lines, "crypto ikev2 proposal TVI-BASE", "encryption aes-cbc-256", "integrity sha256", "group 14")
         block(lines, "crypto ikev2 policy TVI-BASE", "proposal TVI-BASE")
-        block(lines, "crypto ipsec transform-set TVI-ESP esp-aes 256 esp-sha256-hmac", "mode transport")
+        block(lines, "crypto ipsec transform-set TVI-ESP esp-aes 256 esp-sha-hmac", "mode transport")
     for (left,right), index in PAIR_NETS.items():
         if site not in (left,right):
             continue
@@ -1681,7 +1697,8 @@ def configure_edge(lines, nodes, site, provider, networks, local_nets, all_nets,
         own = 1 if site == left else 2
         remote = tun[3-own]
         wan_remote = networks[provider,peer][2]
-        protection = [protect_gre(lines, wan_remote, index, psk)] if psk else []
+        tunnel_psk = psk[provider, index] if isinstance(psk, Mapping) else psk
+        protection = [protect_gre(lines, wan_remote, index, tunnel_psk)] if tunnel_psk else []
         block(lines, f"interface Tunnel{index}",
               interface_address(tun, own), f"tunnel source {subnet[2]}",
               f"tunnel destination {wan_remote}", *protection, "no shutdown")
@@ -2001,7 +2018,10 @@ def main():
     mode.add_argument("--backup", metavar="NODE", help="Thu running-config và IP interfaces từ IOS đang chạy")
     p.set_defaults(access="ios")
     p.add_argument("--nat",action="store_true",help="Nối thêm NAT GNS3 sau ISP-A khi build")
-    p.add_argument("--ipsec", action="store_true", help="Khi export, bảo vệ GRE qua IKEv2. Đọc TVI_IPSEC_PSK hoặc hỏi lúc chạy")
+    ipsec_mode = p.add_mutually_exclusive_group()
+    ipsec_mode.add_argument("--ipsec", action="store_true", help="Khi export, bảo vệ GRE qua IKEv2. Đọc TVI_IPSEC_PSK hoặc hỏi lúc chạy")
+    ipsec_mode.add_argument("--per-tunnel-ipsec", action="store_true",
+                            help="Export riêng ngoài repo với 6 PSK khác nhau từ biến môi trường TVI_IPSEC_PSK_ISP_A_12, v.v.")
     p.add_argument("--rubric", action="store_true",
                    help="Khi export, bổ sung cấu hình bù Rubric (VLAN 999, Port Security, DHCP/DNS Relay, Route Summary /16, QoS, Hardening SSH)")
     p.add_argument("--budget-mib",type=int,default=4096,help="Trần RAM QEMU của project khi --start (mặc định 4096 MiB; 0 bỏ trần)")
@@ -2048,8 +2068,8 @@ def main():
         p.error("--skip-suspended dùng cùng --configure")
     if not math.isfinite(args.boot_wait) or args.boot_wait <= 0:
         p.error("--boot-wait phải > 0")
-    if args.ipsec and not (args.export_config or args.export_ipv6_config):
-        p.error("--ipsec dùng cùng --export-config hoặc --export-ipv6-config")
+    if (args.ipsec or args.per_tunnel_ipsec) and not (args.export_config or args.export_ipv6_config):
+        p.error("IPsec dùng cùng --export-config hoặc --export-ipv6-config")
     if args.rubric and not (args.export_config or args.export_ipv6_config):
         p.error("--rubric dùng cùng --export-config hoặc --export-ipv6-config")
     nodes,wires = topology(args.access,args.nat)
@@ -2057,11 +2077,16 @@ def main():
     validate(nodes,wires,groups)
     if args.export_config or args.export_ipv6_config:
         psk = None
+        destination = args.export_ipv6_config or args.export_config
+        if args.per_tunnel_ipsec:
+            if destination.resolve().is_relative_to(Path(__file__).resolve().parent):
+                p.error("Export chứa PSK riêng phải nằm ngoài repository")
+            psk = private_ipsec_keys(os.environ)
         if args.ipsec:
             psk = os.getenv("TVI_IPSEC_PSK") or getpass("Nhập PSK cho IPsec trong lab: ")
             if not re.fullmatch(r"[!-~]{12,64}", psk):
                 raise ValueError("PSK của lab cần 12–64 ký tự ASCII in được, không có khoảng trắng.")
-        export_configs(args.export_ipv6_config or args.export_config, args.nat, psk,
+        export_configs(destination, args.nat, psk,
                        rubric=args.rubric, ipv6=bool(args.export_ipv6_config))
         return
     if args.plan:
