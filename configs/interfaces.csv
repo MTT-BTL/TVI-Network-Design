@@ -1,0 +1,103 @@
+node_a;interface_a;node_b;interface_b;use;subnet
+ISP-A;GigabitEthernet0/0;HCMC-EDGE-RTR01;GigabitEthernet0/0;WAN HCM;192.0.2.0/30
+WAN-MPLS-HANDOFF;GigabitEthernet0/0;HCMC-EDGE-RTR01;GigabitEthernet0/4;Bàn giao L2 riêng 172.31.250.1/29;
+ISP-B;GigabitEthernet0/0;HCMC-EDGE-RTR02;GigabitEthernet0/1;WAN HCM;198.51.100.0/30
+WAN-MPLS-HANDOFF;GigabitEthernet0/3;HCMC-EDGE-RTR02;GigabitEthernet0/4;Bàn giao L2 riêng 172.31.250.4/29;
+ISP-A;GigabitEthernet0/1;HANOI-EDGE-RTR01;GigabitEthernet0/0;WAN HN;192.0.2.4/30
+WAN-MPLS-HANDOFF;GigabitEthernet0/1;HANOI-EDGE-RTR01;GigabitEthernet0/4;Bàn giao L2 riêng 172.31.250.2/29;
+ISP-B;GigabitEthernet0/1;HANOI-EDGE-RTR02;GigabitEthernet0/1;WAN HN;198.51.100.4/30
+WAN-MPLS-HANDOFF;GigabitEthernet1/0;HANOI-EDGE-RTR02;GigabitEthernet0/4;Bàn giao L2 riêng 172.31.250.5/29;
+ISP-A;GigabitEthernet0/2;DANANG-EDGE-RTR01;GigabitEthernet0/0;WAN DN;192.0.2.8/30
+WAN-MPLS-HANDOFF;GigabitEthernet0/2;DANANG-EDGE-RTR01;GigabitEthernet0/4;Bàn giao L2 riêng 172.31.250.3/29;
+ISP-B;GigabitEthernet0/2;DANANG-EDGE-RTR02;GigabitEthernet0/1;WAN DN;198.51.100.8/30
+WAN-MPLS-HANDOFF;GigabitEthernet1/1;DANANG-EDGE-RTR02;GigabitEthernet0/4;Bàn giao L2 riêng 172.31.250.6/29;
+ISP-A;GigabitEthernet0/3;EXT-PC;eth0;EXT 203.0.113.0/27, ISP .1 / VPCS .10;
+ISP-A;GigabitEthernet0/4;ISP-B;GigabitEthernet0/3;Peering nhà mạng;172.31.254.0/30
+HCMC-DIST-SW01;GigabitEthernet0/0;HCMC-CORE-SW01;GigabitEthernet0/0;Đường core chính cần thử shutdown;10.10.252.0/30
+HCMC-CORE-SW01;GigabitEthernet0/1;HCMC-BORDER-LEAF01;GigabitEthernet0/0;Core01 ↔ Leaf01;10.10.252.4/30
+HCMC-CORE-SW01;GigabitEthernet0/2;HCMC-EDGE-RTR01;GigabitEthernet0/2;Core01 ↔ Edge01;10.10.252.8/30
+HCMC-BORDER-LEAF01;GigabitEthernet0/1;HCMC-SPINE01;GigabitEthernet0/0;Fabric L3;10.10.252.12/30
+HCMC-DIST-SW01;GigabitEthernet2/1;HCMC-CORE-SW02;GigabitEthernet0/0;Dist01 ↔ Core02;10.10.252.16/30
+HCMC-DIST-SW02;GigabitEthernet0/0;HCMC-CORE-SW01;GigabitEthernet0/3;Dist02 ↔ Core01;10.10.252.20/30
+HCMC-DIST-SW02;GigabitEthernet2/1;HCMC-CORE-SW02;GigabitEthernet0/3;Dist02 ↔ Core02;10.10.252.24/30
+HCMC-CORE-SW02;GigabitEthernet0/2;HCMC-EDGE-RTR01;GigabitEthernet0/5;Core02 ↔ Edge01;10.10.252.28/30
+HCMC-CORE-SW01;GigabitEthernet1/0;HCMC-EDGE-RTR02;GigabitEthernet0/2;Core01 ↔ Edge02;10.10.252.32/30
+HCMC-CORE-SW02;GigabitEthernet1/0;HCMC-EDGE-RTR02;GigabitEthernet0/5;Core02 ↔ Edge02;10.10.252.36/30
+HCMC-CORE-SW02;GigabitEthernet0/1;HCMC-BORDER-LEAF01;GigabitEthernet1/1;Core02 ↔ Leaf01;10.10.252.40/30
+HCMC-CORE-SW01;GigabitEthernet1/1;HCMC-BORDER-LEAF02;GigabitEthernet0/0;Core01 ↔ Leaf02;10.10.252.44/30
+HCMC-CORE-SW02;GigabitEthernet1/1;HCMC-BORDER-LEAF02;GigabitEthernet1/1;Core02 ↔ Leaf02;10.10.252.48/30
+HCMC-BORDER-LEAF01;GigabitEthernet1/2;HCMC-SPINE02;GigabitEthernet0/0;Leaf01 ↔ Spine02;10.10.252.52/30
+HCMC-BORDER-LEAF02;GigabitEthernet0/1;HCMC-SPINE01;GigabitEthernet0/1;Leaf02 ↔ Spine01;10.10.252.56/30
+HCMC-BORDER-LEAF02;GigabitEthernet1/2;HCMC-SPINE02;GigabitEthernet0/1;Leaf02 ↔ Spine02;10.10.252.60/30
+HCMC-CORE-SW01;GigabitEthernet1/2;HCMC-CORE-SW02;GigabitEthernet1/2;Po1 LACP / SVI252;10.10.252.64/30
+HCMC-CORE-SW01;GigabitEthernet1/3;HCMC-CORE-SW02;GigabitEthernet1/3;Po1 LACP / member 2;
+DANANG-EDGE-RTR01;GigabitEthernet0/2;DANANG-CORE-SW01;GigabitEthernet0/0;Edge01 ↔ Core01;10.30.252.0/30
+DANANG-EDGE-RTR01;GigabitEthernet0/5;DANANG-CORE-SW02;GigabitEthernet0/0;Edge01 ↔ Core02;10.30.252.4/30
+DANANG-EDGE-RTR02;GigabitEthernet0/2;DANANG-CORE-SW01;GigabitEthernet1/1;Edge02 ↔ Core01;10.30.252.8/30
+DANANG-EDGE-RTR02;GigabitEthernet0/5;DANANG-CORE-SW02;GigabitEthernet1/1;Edge02 ↔ Core02;10.30.252.12/30
+DANANG-CORE-SW01;GigabitEthernet1/2;DANANG-CORE-SW02;GigabitEthernet1/2;Po1 LACP / SVI252;10.30.252.16/30
+DANANG-CORE-SW01;GigabitEthernet1/3;DANANG-CORE-SW02;GigabitEthernet1/3;Po1 LACP / member 2;
+HANOI-EDGE-RTR01;GigabitEthernet0/2;HANOI-CORE-SW01;GigabitEthernet0/0;Edge01 ↔ Core01;10.20.252.0/30
+HANOI-EDGE-RTR01;GigabitEthernet0/5;HANOI-CORE-SW02;GigabitEthernet0/0;Edge01 ↔ Core02;10.20.252.4/30
+HANOI-EDGE-RTR02;GigabitEthernet0/2;HANOI-CORE-SW01;GigabitEthernet1/1;Edge02 ↔ Core01;10.20.252.8/30
+HANOI-EDGE-RTR02;GigabitEthernet0/5;HANOI-CORE-SW02;GigabitEthernet1/1;Edge02 ↔ Core02;10.20.252.12/30
+HANOI-CORE-SW01;GigabitEthernet1/2;HANOI-CORE-SW02;GigabitEthernet1/2;Po1 LACP / SVI252;10.20.252.16/30
+HANOI-CORE-SW01;GigabitEthernet1/3;HANOI-CORE-SW02;GigabitEthernet1/3;Po1 LACP / member 2;
+HCMC-DIST-SW01;GigabitEthernet0/1;HCM-ASW-EXEC;GigabitEthernet0/0;Trunk VLAN 10;
+HCMC-DIST-SW02;GigabitEthernet0/1;HCM-ASW-EXEC;GigabitEthernet0/3;Trunk VLAN 10;
+HCM-ASW-EXEC;GigabitEthernet0/1;HCM-HOST-EXEC;eth0;Access VLAN 10;
+HCMC-DIST-SW01;GigabitEthernet0/2;HCM-ASW-FIN;GigabitEthernet0/0;Trunk VLAN 11;
+HCMC-DIST-SW02;GigabitEthernet0/2;HCM-ASW-FIN;GigabitEthernet0/3;Trunk VLAN 11;
+HCM-ASW-FIN;GigabitEthernet0/1;HCM-FIN-1;eth0;Access VLAN 11;
+HCM-ASW-FIN;GigabitEthernet0/2;HCM-FIN-2;eth0;Access VLAN 11;
+HCMC-DIST-SW01;GigabitEthernet0/3;HCM-ASW-ENG;GigabitEthernet0/0;Trunk VLAN 20;
+HCMC-DIST-SW02;GigabitEthernet0/3;HCM-ASW-ENG;GigabitEthernet0/3;Trunk VLAN 20;
+HCM-ASW-ENG;GigabitEthernet0/1;HCM-HOST-ENG;eth0;Access VLAN 20;
+HCMC-DIST-SW01;GigabitEthernet1/0;HCM-ASW-RESEARCH;GigabitEthernet0/0;Trunk VLAN 22;
+HCMC-DIST-SW02;GigabitEthernet1/0;HCM-ASW-RESEARCH;GigabitEthernet0/3;Trunk VLAN 22;
+HCM-ASW-RESEARCH;GigabitEthernet0/1;HCM-HOST-RESEARCH;eth0;Access VLAN 22;
+HCMC-DIST-SW01;GigabitEthernet1/1;HCM-ASW-OFFICE;GigabitEthernet0/0;Trunk VLAN 21;
+HCMC-DIST-SW02;GigabitEthernet1/1;HCM-ASW-OFFICE;GigabitEthernet0/3;Trunk VLAN 21;
+HCM-ASW-OFFICE;GigabitEthernet0/1;HCM-HOST-OFFICE;eth0;Access VLAN 21;
+HCMC-DIST-SW01;GigabitEthernet1/2;HCM-ASW-VOICE;GigabitEthernet0/0;Trunk VLAN 48;
+HCMC-DIST-SW02;GigabitEthernet1/2;HCM-ASW-VOICE;GigabitEthernet0/3;Trunk VLAN 48;
+HCM-ASW-VOICE;GigabitEthernet0/1;HCM-HOST-VOICE;eth0;Access VLAN 48;
+HCMC-DIST-SW01;GigabitEthernet1/3;HCM-ASW-GUEST;GigabitEthernet0/0;Trunk VLAN 60;
+HCMC-DIST-SW02;GigabitEthernet1/3;HCM-ASW-GUEST;GigabitEthernet0/3;Trunk VLAN 60;
+HCM-ASW-GUEST;GigabitEthernet0/1;HCM-HOST-GUEST;eth0;Access VLAN 60;
+HCMC-DIST-SW01;GigabitEthernet2/0;HCM-ASW-MGMT;GigabitEthernet0/0;Trunk VLAN 99;
+HCMC-DIST-SW02;GigabitEthernet2/0;HCM-ASW-MGMT;GigabitEthernet0/3;Trunk VLAN 99;
+HCM-ASW-MGMT;GigabitEthernet0/1;HCM-HOST-MGMT;eth0;Access VLAN 99;
+HCMC-BORDER-LEAF01;GigabitEthernet0/2;HCM-ASW-INFRA;GigabitEthernet0/0;Trunk VLAN 50;
+HCM-ASW-INFRA;GigabitEthernet0/1;HCM-HOST-INFRA;eth0;Access VLAN 50;
+HCMC-BORDER-LEAF01;GigabitEthernet0/3;HCM-ASW-APP;GigabitEthernet0/0;Trunk VLAN 61;
+HCM-ASW-APP;GigabitEthernet0/1;HCM-HOST-APP;eth0;Access VLAN 61;
+HCMC-BORDER-LEAF02;GigabitEthernet1/0;HCM-ASW-DB;GigabitEthernet0/0;Trunk VLAN 62;
+HCM-ASW-DB;GigabitEthernet0/1;HCM-HOST-DB;eth0;Access VLAN 62;
+HCMC-EDGE-RTR01;GigabitEthernet0/3;HCM-ASW-DMZ;GigabitEthernet0/0;Untagged VLAN 70;
+HCMC-EDGE-RTR02;GigabitEthernet0/3;HCM-ASW-DMZ;GigabitEthernet0/3;Untagged VLAN 70;
+HCM-ASW-DMZ;GigabitEthernet0/1;HCM-HOST-DMZ;eth0;Access VLAN 70;
+DANANG-CORE-SW01;GigabitEthernet0/1;DN-ASW-LOG;GigabitEthernet0/0;Trunk VLAN 30;
+DANANG-CORE-SW02;GigabitEthernet0/1;DN-ASW-LOG;GigabitEthernet0/3;Trunk VLAN 30;
+DN-ASW-LOG;GigabitEthernet0/1;DN-HOST-LOG;eth0;Access VLAN 30;
+DANANG-CORE-SW01;GigabitEthernet0/2;DN-ASW-IOT;GigabitEthernet0/0;Trunk VLAN 40;
+DANANG-CORE-SW02;GigabitEthernet0/2;DN-ASW-IOT;GigabitEthernet0/3;Trunk VLAN 40;
+DN-ASW-IOT;GigabitEthernet0/1;DN-HOST-IOT;eth0;Access VLAN 40;
+DANANG-CORE-SW01;GigabitEthernet0/3;DN-ASW-GUEST;GigabitEthernet0/0;Trunk VLAN 60;
+DANANG-CORE-SW02;GigabitEthernet0/3;DN-ASW-GUEST;GigabitEthernet0/3;Trunk VLAN 60;
+DN-ASW-GUEST;GigabitEthernet0/1;DN-HOST-GUEST;eth0;Access VLAN 60;
+DANANG-CORE-SW01;GigabitEthernet1/0;DN-ASW-MGMT;GigabitEthernet0/0;Trunk VLAN 99;
+DANANG-CORE-SW02;GigabitEthernet1/0;DN-ASW-MGMT;GigabitEthernet0/3;Trunk VLAN 99;
+DN-ASW-MGMT;GigabitEthernet0/1;DN-HOST-MGMT;eth0;Access VLAN 99;
+HANOI-CORE-SW01;GigabitEthernet0/1;HN-ASW-RND;GigabitEthernet0/0;Trunk VLAN 20;
+HANOI-CORE-SW02;GigabitEthernet0/1;HN-ASW-RND;GigabitEthernet0/3;Trunk VLAN 20;
+HN-ASW-RND;GigabitEthernet0/1;HN-HOST-RND;eth0;Access VLAN 20;
+HANOI-CORE-SW01;GigabitEthernet0/2;HN-ASW-AI;GigabitEthernet0/0;Trunk VLAN 25;
+HANOI-CORE-SW02;GigabitEthernet0/2;HN-ASW-AI;GigabitEthernet0/3;Trunk VLAN 25;
+HN-ASW-AI;GigabitEthernet0/1;HN-HOST-AI;eth0;Access VLAN 25;
+HANOI-CORE-SW01;GigabitEthernet0/3;HN-ASW-GUEST;GigabitEthernet0/0;Trunk VLAN 60;
+HANOI-CORE-SW02;GigabitEthernet0/3;HN-ASW-GUEST;GigabitEthernet0/3;Trunk VLAN 60;
+HN-ASW-GUEST;GigabitEthernet0/1;HN-HOST-GUEST;eth0;Access VLAN 60;
+HANOI-CORE-SW01;GigabitEthernet1/0;HN-ASW-MGMT;GigabitEthernet0/0;Trunk VLAN 99;
+HANOI-CORE-SW02;GigabitEthernet1/0;HN-ASW-MGMT;GigabitEthernet0/3;Trunk VLAN 99;
+HN-ASW-MGMT;GigabitEthernet0/1;HN-HOST-MGMT;eth0;Access VLAN 99;
