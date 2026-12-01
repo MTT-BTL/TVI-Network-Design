@@ -1852,10 +1852,21 @@ def configurations(nat=False, psk=None, rubric=False, ipv6=False):
         untagged = ("switchport mode access",f"switchport access vlan {vlan}","no shutdown")
         if rubric and active_pair and zone.label != "DMZ":
             access.extend(["ip dhcp snooping", f"ip dhcp snooping vlan {vlan}", "no ip dhcp snooping information option"])
+        if rubric:
+            # VPCS endpoints use static IPv4 addresses, so DHCP snooping has no
+            # bindings for them. Permit only the planned sender IPs in DAI;
+            # their runtime MAC addresses are not available at export time.
+            arp_acl = f"TVI-ARP-{zone.site}-{vlan}"
+            block(access, f"arp access-list {arp_acl}",
+                  *(f"permit ip host {net[offset]} mac any" for offset in zone.hosts.values()))
+            access.extend([f"ip arp inspection filter {arp_acl} vlan {vlan}",
+                           f"ip arp inspection vlan {vlan}"])
         for idx,name in enumerate(gateway_nodes, 1):
             uplink_cmds = list(untagged if zone.label=="DMZ" else trunk)
             if rubric and active_pair and zone.label != "DMZ":
                 uplink_cmds.append("ip dhcp snooping trust")
+            if rubric:
+                uplink_cmds.append("ip arp inspection trust")
             block(access, "interface " + cli_port(nodes,zone.switch,0 if idx==1 else 3), *uplink_cmds)
             target = ios[name]
             if zone.label=="DMZ":

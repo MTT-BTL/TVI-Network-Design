@@ -2,6 +2,7 @@
 """Focused offline checks for the IPv6 configs exported for dev-ipv6."""
 import ipaddress
 import unittest
+from pathlib import Path
 
 import build_tvi_ha as tvi
 
@@ -138,6 +139,31 @@ class IPv6PlanTests(unittest.TestCase):
         self.assertEqual(set(self.ipv6_vpcs), set(self.ipv4_vpcs))
         for host, old in self.ipv4_vpcs.items():
             self.assertTrue(self.ipv6_vpcs[host].startswith(old))
+
+    def test_exported_access_configs_enable_dai_for_static_hosts(self):
+        for zone in tvi.ZONES:
+            lines = self.ipv6_ios[zone.switch]
+            exported = (Path(__file__).parent / "configs" / f"{zone.switch}.cfg").read_text()
+            self.assertEqual(exported.splitlines(), lines)
+            acl = f"TVI-ARP-{zone.site}-{zone.vlan}"
+            self.assertIn(f"arp access-list {acl}", lines)
+            self.assertIn(f"ip arp inspection filter {acl} vlan {zone.vlan}", lines)
+            self.assertIn(f"ip arp inspection vlan {zone.vlan}", lines)
+            for offset in zone.hosts.values():
+                self.assertIn(f" permit ip host {ipaddress.ip_network(zone.subnet)[offset]} mac any", lines)
+            self.assertEqual(lines.count(" ip arp inspection trust"),
+                             1 if zone.parent == tvi.LEAF else 2)
+
+    def test_ipsec_generator_protects_both_sides_of_each_gre_tunnel(self):
+        ios, _, _ = tvi.configurations(rubric=True, ipv6=True, psk="offline-test-psk-123")
+        for (left, right), pair in tvi.PAIR_NETS.items():
+            for provider in tvi.AS_ISP:
+                for site in (left, right):
+                    lines = ios[tvi.wan_edge(site, provider)]
+                    start = lines.index(f"interface Tunnel{pair}")
+                    end = lines.index("exit", start)
+                    self.assertIn(f" tunnel protection ipsec profile TVI-{pair}", lines[start:end])
+                    self.assertIn(f"crypto ipsec profile TVI-{pair}", lines)
 
 
 if __name__ == "__main__":
