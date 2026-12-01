@@ -126,6 +126,7 @@ ZONES = (
 )
 # Thông số IPv4 cho các mạng WAN dùng chung.
 SITE_NUMBER = {"HCM": 10, "DN": 30, "HN": 20}
+IPV6_SITE_ID = {"HCM": 0x10, "HN": 0x20, "DN": 0x30}
 HANDOFF_HOST = {"HCM": 1, "HN": 2, "DN": 3}
 HANDOFF_NET = "172.31.250.0/29"
 EXT_NET = "203.0.113.0/27"
@@ -755,7 +756,7 @@ _IOS_DIALOG_RE = re.compile(r"initial configuration dialog\?\s*\[yes/no\]:\s*$",
 _IOS_AUTOINSTALL_RE = re.compile(r"terminate autoinstall\?\s*\[yes\]:\s*$", re.IGNORECASE)
 _IOS_RETURN_RE = re.compile(r"Press RETURN to get started!", re.IGNORECASE)
 _IOS_CLI_ERR_RE = re.compile(
-    r"^(?:%\s*(?:Invalid|Incomplete|Ambiguous|Error|Bad|Overlaps|Duplicate|Cannot|Unknown|Unrecognized|Conflict)"
+    r"^(?:%\s*(?:Invalid|Incomplete|Ambiguous|Error|Bad|Overlaps|Duplicate|Cannot|Unknown|Unrecognized|Conflict|Group)"
     r"|%Error\b|Command rejected:)",
     re.IGNORECASE,
 )
@@ -980,6 +981,27 @@ def apply_ios_file(node, host, source, *, boot_timeout=180):
             raise RuntimeError("startup-config chưa được tạo sau lệnh write memory.")
         if expected_host and not re.search(rf"(?m)^hostname\s+{re.escape(expected_host)}\b", startup):
             raise RuntimeError(f"startup-config chưa ghi nhận hostname {expected_host}.")
+        ipv6_required = [line.strip() for line in lines if re.match(
+            r"^(?:ipv6 unicast-routing|ipv6 address |ipv6 ospf |ipv6 router ospf |ipv6 traffic-filter |ipv6 prefix-list |ipv6 route |ipv6 host |standby \d+ ipv6 |match ipv6 dscp )",
+            line.strip(), re.I)]
+        startup_normalized = re.sub(r"\s+", " ", startup).casefold()
+        missing_ipv6 = [line for line in ipv6_required
+                        if re.sub(r"\s+", " ", line).casefold() not in startup_normalized]
+        # Some IOSvL2 images acknowledge `write memory` before the NVRAM
+        # snapshot is immediately readable. Recheck only when IPv6 lines are
+        # absent, so transient storage lag does not leave a saved node marked
+        # as failed.
+        for _ in range(5):
+            if not missing_ipv6:
+                break
+            time.sleep(1.5)
+            startup = _ios_exec(conn, raw_buf, "show startup-config", _IOS_EXEC_PROMPT_RE,
+                                time.monotonic() + 45.0, handle_more=True, nudge_after=3.0)
+            startup_normalized = re.sub(r"\s+", " ", startup).casefold()
+            missing_ipv6 = [line for line in ipv6_required
+                            if re.sub(r"\s+", " ", line).casefold() not in startup_normalized]
+        if missing_ipv6:
+            raise RuntimeError("startup-config thiếu IPv6 commands: " + "; ".join(missing_ipv6[:8]))
         if is_switch:
             declared_vlans = re.findall(r"(?m)^vlan\s+(\d+)\b", "\n".join(lines))
             if declared_vlans:
@@ -1344,6 +1366,261 @@ def site_summary(site):
     return ipaddress.ip_network(f"10.{SITE_NUMBER[site]}.0.0/16")
 
 
+def ipv6_site_prefix(site):
+    """RFC 3849 documentation /48, kept separate from any production allocation."""
+    return ipaddress.ip_network(f"2001:db8:{IPV6_SITE_ID[site]:x}::/48")
+
+
+def ipv6_zone_prefix(zone):
+    # Ordinal is deliberately independent of VLAN decimal/hex notation.
+    ordinal = [z for z in ZONES if z.site == zone.site].index(zone) + 1
+    address = ipaddress.IPv6Address(int(ipv6_site_prefix(zone.site).network_address) | (ordinal << 64))
+    return ipaddress.ip_network(f"{address}/64", strict=False)
+
+
+def ipv6_loopback(site, index):
+    # A dedicated ffff::/64 inside the site's /48, with a stable host ID.
+    address = int(ipv6_site_prefix(site).network_address) | (0xffff << 64) | index
+    return ipaddress.IPv6Address(address)
+
+
+def ipv6_gateway_addresses(zone, active_pair):
+    prefix = ipv6_zone_prefix(zone)
+    if active_pair:
+        return (prefix.network_address + 2, prefix.network_address + 3, prefix.network_address + 1)
+    return (prefix.network_address + 1,)
+
+
+def ipv6_hsrp_group(zone):
+    # IOSvL2 uses one HSRP address family per group number; keep the existing
+    # IPv4 VLAN group and allocate the parallel IPv6 group from a separate range.
+    return 1000 + zone.vlan
+
+
+def add_ipv6_config(ios, vpcs, loopbacks, nodes, wires, rubric=False):
+    """Add a dual-stack IPv6 overlay while retaining the existing IPv4 config."""
+    routed = set(loopbacks)
+    site_by_node = {name: site for site, edge in EDGE.items() for name in (edge, second(edge))}
+    site_by_node.update({DIST:"HCM", CORE:"HCM", LEAF:"HCM", SPINE:"HCM",
+                         **{name:site for site,name in CAMPUS.items()}})
+    site_by_node.update({second(name):site for name,site in list(site_by_node.items()) if name.endswith("01")})
+    for name in routed:
+        ios[name].append("ipv6 unicast-routing")
+        rid = ipaddress.IPv4Address(loopbacks[name])
+        block(ios[name], "ipv6 router ospf 10", f"router-id {rid}", "passive-interface default")
+        loop6 = ipv6_loopback(site_by_node[name], int(ipaddress.IPv4Address(loopbacks[name])) & 0xff)
+        block(ios[name], "interface Loopback0", f"ipv6 address {loop6}/128",
+              "ipv6 ospf 10 area 0")
+
+    # Site links and routed VLANs get deterministic point-to-point /64s from a
+    # separate documentation block. Zone access links are L2 and skipped.
+    link_map = {}
+    transit_index = 1
+    for wire in wires:
+        if not wire.subnet or wire.left not in routed or wire.right not in routed:
+            continue
+        prefix = ipaddress.ip_network(f"2001:db8:ff00:{transit_index:x}::/64")
+        link_map[(wire.left, wire.lp, wire.right, wire.rp)] = prefix
+        for idx, (name, port) in enumerate(((wire.left, wire.lp), (wire.right, wire.rp)), 1):
+            # The LACP pair's routed boundary is its SVI, never its member ports.
+            iface = "Vlan252" if wire.bundle else cli_port(nodes, name, port)
+            block(ios[name], "interface " + iface, f"ipv6 address {prefix.network_address + idx}/64",
+                  "ipv6 ospf 10 area 0")
+            block(ios[name], "ipv6 router ospf 10", "no passive-interface " + iface)
+        transit_index += 1
+
+    # Campus and server VLAN interfaces. HSRP IPv6 virtual address ::1 is also
+    # the endpoint default router; physical SVI addresses use ::2 and ::3.
+    for zone in ZONES:
+        prefix = ipv6_zone_prefix(zone)
+        primary = home(zone)
+        active_pair = zone.parent != LEAF
+        gateways = (primary, second(primary)) if active_pair else (primary,)
+        addresses = ipv6_gateway_addresses(zone, active_pair)
+        for idx, name in enumerate(gateways):
+            iface = cli_port(nodes, name, zone.uplink) if zone.label == "DMZ" else f"Vlan{zone.vlan}"
+            commands = [f"ipv6 address {addresses[idx]}/64", "ipv6 ospf 10 area 0"]
+            if active_pair:
+                group = ipv6_hsrp_group(zone)
+                commands.extend([f"standby {group} ipv6 {addresses[2]}/64",
+                                 f"standby {group} priority {110 if idx == 0 else 100}",
+                                 f"standby {group} preempt"])
+            block(ios[name], "interface " + iface, *commands)
+
+        for host, offset in zone.hosts.items():
+            # VPCS stores both addresses and accepts a static IPv6 default router.
+            vpcs[host] = vpcs[host].rstrip() + f"\nip {prefix.network_address + offset}/64 {addresses[2] if active_pair else addresses[0]}\nsave\n"
+
+    # GRE remains IPv4-transported; MP-BGP carries the IPv6 site routes.
+    tunnel_addresses = {}
+    for provider_id, provider in enumerate(("ISP-A", "ISP-B"), 1):
+        for (left, right), pair_id in PAIR_NETS.items():
+            prefix = ipaddress.ip_network(f"2001:db8:100:{provider_id * 0x100 + pair_id:x}::/64")
+            for site in (left, right):
+                name = wan_edge(site, provider)
+                own_id = 1 if site == left else 2
+                peer_id = 3 - own_id
+                local = prefix.network_address + own_id
+                remote = prefix.network_address + peer_id
+                tunnel_addresses[name, pair_id] = (local, remote)
+                block(ios[name], f"interface Tunnel{pair_id}", f"ipv6 address {local}/64")
+
+    provider6 = {}
+    provider_port = {"ISP-A": 0, "ISP-B": 1}
+    for provider in AS_ISP:
+        isp_port = {"HCM": 0, "HN": 1, "DN": 2}
+        for site in WAN_SITES:
+            segment = 0x101 if provider == "ISP-A" else 0x102
+            prefix = ipaddress.ip_network(f"2001:db8:{segment:x}:{IPV6_SITE_ID[site]:x}::/64")
+            edge = wan_edge(site, provider)
+            edge_if = cli_port(nodes, edge, provider_port[provider])
+            isp_if = cli_port(nodes, provider, isp_port[site])
+            edge_addr, isp_addr = prefix.network_address + 1, prefix.network_address + 2
+            provider6[provider, site] = (edge_addr, isp_addr)
+            block(ios[edge], "interface " + edge_if, f"ipv6 address {edge_addr}/64")
+            block(ios[provider], "interface " + isp_if, f"ipv6 address {isp_addr}/64")
+
+    for site in WAN_SITES:
+        prefix = ipv6_site_prefix(site)
+        for provider in AS_ISP:
+            name = wan_edge(site, provider)
+            neighbors = []
+            for (left, right), pair_id in PAIR_NETS.items():
+                if site in (left, right):
+                    neighbors.append((tunnel_addresses[name, pair_id][1], SITE_AS[right if site == left else left], "TVI-V6-SITES-OUT"))
+            # Native IPv6 eBGP peers on the provider handoff. The existing
+            # IPv4 BGP peer is already configured in the IPv4 section below;
+            # do not add it again here (for ISP-A it would be this router's
+            # own WAN-MPLS address on several edges).
+            provider6_peer = provider6[provider, site][1]
+            # The /48 is installed locally so IOS can originate the deterministic summary.
+            lines = ios[name]
+            lines.append(f"ipv6 route {prefix} Null0")
+            bgp_lines = [f"neighbor {provider6_peer} remote-as {AS_ISP[provider]}"]
+            for peer, remote_as, _ in neighbors:
+                bgp_lines.append(f"neighbor {peer} remote-as {remote_as}")
+            block(ios[name], f"router bgp {SITE_AS[site]}", *bgp_lines,
+                  "address-family ipv6", f"network {prefix}",
+                  f"neighbor {provider6_peer} activate", f"neighbor {provider6_peer} prefix-list TVI-V6-SITE-OUT out",
+                  f"neighbor {provider6_peer} prefix-list TVI-V6-FROM-ISP in",
+                  *[line for peer, _, _ in neighbors for line in (f"neighbor {peer} activate", f"neighbor {peer} prefix-list TVI-V6-SITES-OUT out", f"neighbor {peer} prefix-list TVI-V6-SITES-IN in")],
+                  "exit-address-family")
+            ios[name].append("ipv6 prefix-list TVI-V6-SITE-OUT seq 5 permit " + str(prefix))
+            for i, allowed in enumerate([*(ipv6_site_prefix(s) for s in WAN_SITES), ipaddress.ip_network("2001:db8:ffff:1::/64")], 1):
+                ios[name].append(f"ipv6 prefix-list TVI-V6-FROM-ISP seq {i*5} permit {allowed}")
+            # The same local summary is advertised to both remote site peers;
+            # it needs one prefix-list entry, not one duplicate per neighbor.
+            ios[name].append(f"ipv6 prefix-list TVI-V6-SITES-OUT seq 5 permit {ipv6_site_prefix(site)}")
+            for i, other in enumerate((s for s in WAN_SITES if s != site), 1):
+                ios[name].append(f"ipv6 prefix-list TVI-V6-SITES-IN seq {i*5} permit {ipv6_site_prefix(other)}")
+
+    # ISP routers exchange all three site summaries and the simulated external
+    # prefix; IPv4 BGP remains exactly as before.
+    ext_prefix = ipaddress.ip_network("2001:db8:ffff:1::/64")
+    for provider in AS_ISP:
+        lines = ios[provider]
+        lines.append("ipv6 unicast-routing")
+        if provider == "ISP-A":
+            block(lines, "interface " + cli_port(nodes, provider, 3), f"ipv6 address {ext_prefix.network_address + 1}/64")
+            vpcs[EXT] = vpcs[EXT].rstrip() + f"\nip {ext_prefix.network_address + 10}/64 {ext_prefix.network_address + 1}\nsave\n"
+        bgp_af = [f"neighbor {provider6[provider, site][0]} remote-as {SITE_AS[site]}" for site in WAN_SITES]
+        bgp_af.extend(["address-family ipv6", *[f"neighbor {provider6[provider, site][0]} activate" for site in WAN_SITES]])
+        if provider == "ISP-A":
+            bgp_af.append(f"network {ext_prefix}")
+        block(lines, f"router bgp {AS_ISP[provider]}", *bgp_af, "exit-address-family")
+        # ISP BGP sees each site's summary when advertised by its edge.
+
+    # Preserve required ICMPv6 control traffic while enforcing the same broad
+    # Guest/IoT isolation boundary as the IPv4 rubric ACLs.
+    if rubric:
+        site_prefixes = [str(ipv6_site_prefix(s)) for s in WAN_SITES]
+        ext_prefix = ipaddress.ip_network("2001:db8:ffff:1::/64")
+        for zone in ZONES:
+            target = home(zone)
+            src = ipv6_zone_prefix(zone)
+            if zone.label in ("GUEST", "IOT"):
+                acl = f"TVI-V6-{zone.site}-{zone.label}-IN"
+                rules = ["permit icmp any any nd-ns", "permit icmp any any nd-na",
+                         "permit icmp any any router-solicitation", "permit icmp any any router-advertisement",
+                         "permit icmp any any packet-too-big", "permit udp any eq 546 any eq 547",
+                         f"permit icmp {src} host {src.network_address + 1} echo-request",
+                         f"permit icmp {src} host {src.network_address + 1} echo-reply"]
+                if zone.label == "IOT":
+                    log_zone = next(z for z in ZONES if z.site == zone.site and z.label == "LOG")
+                    rules.extend([f"permit ipv6 {src} {ipv6_zone_prefix(log_zone)}",
+                                  f"permit ipv6 {src} {ext_prefix}"])
+                    rules.extend(f"deny ipv6 {src} {p}" for p in site_prefixes)
+                    rules.append(f"deny ipv6 {src} any")
+                else:
+                    rules.append(f"permit ipv6 {src} {ext_prefix}")
+                    rules.extend(f"deny ipv6 {src} {p}" for p in site_prefixes)
+                    rules.append(f"deny ipv6 {src} any")
+                block(ios[target], f"ipv6 access-list {acl}", *rules)
+                block(ios[target], "interface Vlan" + str(zone.vlan), f"ipv6 traffic-filter {acl} in")
+            elif zone.label == "DB":
+                acl = "TVI-V6-DB-IN"
+                destinations = [ipv6_zone_prefix(z) for z in ZONES if z.site == "HCM" and z.label in ("APP", "INFRA", "MGMT")]
+                rules = ["permit icmp any any nd-ns", "permit icmp any any nd-na", "permit icmp any any packet-too-big",
+                         "permit udp any eq 546 any eq 547",
+                         *[f"permit icmp {src} {dst} echo-reply" for dst in destinations],
+                         *[f"permit tcp {src} {dst} established" for dst in destinations],
+                         "deny ipv6 any any"]
+                block(ios[target], f"ipv6 access-list {acl}", *rules)
+                block(ios[target], "interface Vlan62", f"ipv6 traffic-filter {acl} in")
+            elif zone.label == "DMZ":
+                acl = "TVI-V6-DMZ-IN"
+                rules = ["permit icmp any any nd-ns", "permit icmp any any nd-na", "permit icmp any any packet-too-big",
+                         "permit udp any eq 546 any eq 547", f"permit ipv6 {src} {ext_prefix}",
+                         *[f"permit icmp {src} {ipv6_site_prefix(s)} echo-reply" for s in WAN_SITES],
+                         *[f"permit tcp {src} {ipv6_site_prefix(s)} established" for s in WAN_SITES],
+                         *[f"deny ipv6 {src} {p}" for p in site_prefixes], "deny ipv6 any any"]
+                block(ios[target], f"ipv6 access-list {acl}", *rules)
+                block(ios[target], "interface " + cli_port(nodes, target, zone.uplink), f"ipv6 traffic-filter {acl} in")
+
+        # Add explicit IPv6 DSCP recognition alongside the existing IPv4 classes.
+        for name in (EDGE["HCM"], second(EDGE["HCM"]), EDGE["HN"], second(EDGE["HN"]), EDGE["DN"], second(EDGE["DN"])):
+            block(ios[name], "class-map match-any TVI-VOICE", "match ipv6 dscp ef")
+            block(ios[name], "class-map match-any TVI-VIDEO", "match ipv6 dscp af31")
+        voice = next(z for z in ZONES if z.site == "HCM" and z.label == "VOICE")
+        voice_prefix = ipv6_zone_prefix(voice)
+        block(ios[CORE], "ipv6 access-list TVI-VOICE6-SRC", f"permit ipv6 {voice_prefix} any")
+        block(ios[CORE], "class-map match-all TVI-VOICE6-SRC", "match access-group name TVI-VOICE6-SRC")
+        ios[CORE].extend(["policy-map TVI-LAN-MARK6", " class TVI-VOICE6-SRC", "  set dscp ef", " exit", "exit"])
+        block(ios[CORE], "interface Vlan48", "service-policy input TVI-LAN-MARK6")
+
+    if rubric:
+        for label, zone in (("hq-app", "APP"), ("hq-db", "DB"), ("hq-dmz", "DMZ"),
+                            ("hn-rnd", "RND"), ("dn-log", "LOG")):
+            match = next(z for z in ZONES if z.label == zone)
+            host = next(iter(match.hosts))
+            host_offset = next(iter(match.hosts.values()))
+            address = ipv6_zone_prefix(match).network_address + host_offset
+            ios[EDGE["HCM"]].append(f"ipv6 host {label}.tvi.local {address}")
+
+
+def ipv6_schema(nodes, wires, loopbacks):
+    rows = ["# TVI IPv6 Addressing Plan", "", "All 2001:db8::/32 addresses below are RFC 3849 documentation-only lab prefixes. Obtain an RIR/ISP allocation before production use. IPv6 is dual-stacked on routed site links, provider handoffs and LANs. Provider GRE underlay endpoints stay IPv4; IPv6 site routes use MP-BGP over IPv6 GRE interfaces.",
+            "", "## Hierarchy", "", "| Site | IPv6 allocation | Function | Prefix / convention |", "|---|---|---|---|"]
+    for site in WAN_SITES:
+        rows.append(f"| {site} | {ipv6_site_prefix(site)} | Site summary | LAN /64 ordinal is listed per zone; loopbacks use /128 |")
+    rows.extend(["", "## LANs and endpoint addresses", "", "| Site | Zone | VLAN | IPv6 /64 | Gateway device(s) | Physical gateway(s) | Virtual/default router | Endpoint(s) |", "|---|---:|---:|---|---|---|---|---|"])
+    for zone in ZONES:
+        prefix = ipv6_zone_prefix(zone); active = zone.parent != LEAF
+        gws = ipv6_gateway_addresses(zone, active)
+        primary = home(zone)
+        devices = f"{primary}, {second(primary)}" if active else primary
+        gateway = f"{gws[0]}, {gws[1]}" if active else str(gws[0])
+        router = str(gws[2] if active else gws[0])
+        hosts = ", ".join(f"{h}={prefix.network_address + off}" for h,off in zone.hosts.items())
+        rows.append(f"| {zone.site} | {zone.label} | {zone.vlan} | {prefix} | {devices} | {gateway} | {router} | {hosts} |")
+    rows.extend(["", "## Routing and design notes", "", "- Site routers use deterministic IPv4-derived OSPF router IDs; OSPFv3 process 10 runs on routed site links, VLAN SVIs and loopbacks. User-facing VLANs are passive.", "- IPv4 HSRP retains each VLAN ID. IPv6 HSRP uses group `1000 + VLAN` because IOSvL2 requires one address family per group; primary/secondary priorities are 110/100 with preemption. Paired interface addresses are `::2` and `::3`, with virtual default router `::1`; single-homed server VLANs use `::1` directly.", "- Routed physical links use unique `2001:db8:ff00:<link-id>::/64` prefixes. Each IPv4 GRE tunnel pair has a separate IPv6 /64; see `ipv6_interfaces.csv` for device-to-prefix mapping.", "- MP-BGP IPv6 address family exchanges one site /48 summary to the two provider routers and over each IPv6 GRE peer. Only own-site summaries are exported; inbound site summaries and the simulated external /64 are allow-listed. No NAT66 is configured.", "- VPCS endpoints use static IPv6 assignments alongside existing IPv4 addresses; this avoids assuming a DHCPv6 server exists. Routers advertise their LAN prefix and the HSRP virtual address is the configured VPCS default gateway.", "- IPv6 DNS AAAA records are generated on the HQ DNS router; VPCS native DNS configuration remains IPv4 until its IPv6 DNS command support is confirmed.", "- WAN policies classify IPv6 EF/AF31 DSCP. HQ voice source traffic is marked EF at its gateway if the IOSvL2 QoS image accepts the IPv6 ACL policy.", "- The existing IOSv/IOSvL2 images and VPCS runtime must be checked at the console before claiming live support for OSPFv3, IPv6 HSRP, filters, QoS, and endpoint commands.", "", "## Loopbacks", "", "| Device | Site | IPv6 /128 |", "|---|---|---|"])
+    for name, addr in sorted(loopbacks.items()):
+        site = {"HCMC":"HCM", "HANOI":"HN", "DANANG":"DN"}[name.split("-")[0]]
+        value = ipv6_loopback(site, int(ipaddress.IPv4Address(addr)) & 0xff)
+        rows.append(f"| {name} | {site} | {value} |")
+    return "\n".join(rows) + "\n"
+
+
 def configure_edge(lines, nodes, site, provider, networks, local_nets, all_nets, psk, rubric=False):
     name = wan_edge(site, provider)
     asn = SITE_AS[site]
@@ -1505,7 +1782,7 @@ def configure_rubric_services(ios, nodes, wires, routing):
               "dns-server 10.10.255.11")
 
 
-def configurations(nat=False, psk=None, rubric=False):
+def configurations(nat=False, psk=None, rubric=False, ipv6=False):
     nodes, wires = topology("ios", nat)
     ios = {n: [f"hostname {n}", "no ip domain lookup"] for n,s in nodes.items() if s.kind in ("router","switch","ios")}
     vpcs = {EXT: f"ip 203.0.113.10/27 203.0.113.1\nsave\n"}
@@ -1629,11 +1906,13 @@ def configurations(nat=False, psk=None, rubric=False):
             configure_edge(ios[wan_edge(site,provider)], nodes, site, provider, wan_networks, local_nets, all_nets, psk, rubric=rubric)
     if rubric:
         configure_rubric_services(ios, nodes, wires, routing)
+    if ipv6:
+        add_ipv6_config(ios, vpcs, loopbacks, nodes, wires, rubric=rubric)
     return ios, vpcs, loopbacks
 
 
-def export_configs(folder, nat, psk=None, rubric=False):
-    ios, vpcs, loopbacks = configurations(nat, psk, rubric=rubric)
+def export_configs(folder, nat, psk=None, rubric=False, ipv6=False):
+    ios, vpcs, loopbacks = configurations(nat, psk, rubric=rubric, ipv6=ipv6)
     nodes, wires = topology("ios",nat)
     files = {folder/(name+".cfg"):"\n".join(lines)+"\n" for name,lines in ios.items()}
     files.update({folder/"vpcs"/(name+".txt"):data for name,data in vpcs.items()})
@@ -1644,6 +1923,43 @@ def export_configs(folder, nat, psk=None, rubric=False):
                              w.purpose,w.subnet]) for w in wires) + "\n"
     )
     files[folder/"loopbacks.csv"] = "node;IPv4\n" + "".join(f"{n};{a}\n" for n,a in loopbacks.items())
+    if ipv6:
+        files[folder/"ipv6-addressing.md"] = ipv6_schema(nodes, wires, loopbacks)
+        files[folder/"ipv6_loopbacks.csv"] = "node;site;IPv6\n" + "".join(
+            f"{name};{next(s for s in WAN_SITES if name.startswith({'HCM':'HCMC-', 'HN':'HANOI-', 'DN':'DANANG-'}[s]))};{ipv6_loopback(next(s for s in WAN_SITES if name.startswith({'HCM':'HCMC-', 'HN':'HANOI-', 'DN':'DANANG-'}[s])), int(ipaddress.IPv4Address(addr)) & 0xff)}\n"
+            for name,addr in loopbacks.items())
+        ipv6_rows = ["device;interface;IPv6 address;prefix;peer;use"]
+        for zone in ZONES:
+            prefix = ipv6_zone_prefix(zone); active = zone.parent != LEAF
+            primary = home(zone); gateways = (primary, second(primary)) if active else (primary,)
+            addresses = ipv6_gateway_addresses(zone, active)
+            for idx, name in enumerate(gateways):
+                iface = cli_port(nodes, name, zone.uplink) if zone.label == "DMZ" else f"Vlan{zone.vlan}"
+                ipv6_rows.append(f"{name};{iface};{addresses[idx]};{prefix};{addresses[2] if active else addresses[0]};{zone.site} {zone.label} gateway")
+        link_index = 0
+        for w in wires:
+            if w.subnet and w.left in loopbacks and w.right in loopbacks:
+                link_index += 1
+                prefix = ipaddress.ip_network(f"2001:db8:ff00:{link_index:x}::/64")
+                for idx, (name, port, peer) in enumerate(((w.left,w.lp,w.right),(w.right,w.rp,w.left)), 1):
+                    iface = "Vlan252" if w.bundle else cli_port(nodes,name,port)
+                    ipv6_rows.append(f"{name};{iface};{prefix.network_address+idx}/64;{prefix};{peer};{w.purpose}")
+        for provider_id, provider in enumerate(("ISP-A", "ISP-B"), 1):
+            for (left, right), pair_id in PAIR_NETS.items():
+                prefix = ipaddress.ip_network(f"2001:db8:100:{provider_id*0x100+pair_id:x}::/64")
+                for site in (left,right):
+                    name = wan_edge(site, provider); own = 1 if site == left else 2
+                    peer = right if site == left else left
+                    ipv6_rows.append(f"{name};Tunnel{pair_id};{prefix.network_address+own}/64;{prefix};{wan_edge(peer,provider)};IPv6 over IPv4 GRE underlay")
+        for provider in AS_ISP:
+            segment = 0x101 if provider == "ISP-A" else 0x102
+            for site in WAN_SITES:
+                prefix = ipaddress.ip_network(f"2001:db8:{segment:x}:{IPV6_SITE_ID[site]:x}::/64")
+                edge = wan_edge(site, provider); edge_port = 0 if provider == "ISP-A" else 1
+                isp_port = {"HCM":0,"HN":1,"DN":2}[site]
+                ipv6_rows.extend([f"{edge};{cli_port(nodes,edge,edge_port)};{prefix.network_address+1}/64;{prefix};{provider};IPv6 eBGP handoff",
+                                  f"{provider};{cli_port(nodes,provider,isp_port)};{prefix.network_address+2}/64;{prefix};{edge};IPv6 eBGP handoff"])
+        files[folder/"ipv6_interfaces.csv"] = "\n".join(ipv6_rows) + "\n"
     for path, content in files.items():
         if path.exists() and path.read_text(encoding="utf-8") != content:
             raise ValueError(f"Đã có file {path} với nội dung khác. Chọn thư mục export khác để giữ cấu hình bạn đã chỉnh.")
@@ -1664,6 +1980,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__,formatter_class=argparse.RawDescriptionHelpFormatter)
     mode = p.add_mutually_exclusive_group()
     mode.add_argument("--export-config", type=Path, metavar="DIR", help="Xuất baseline HA IPv4, IOS CLI và IP VPCS")
+    mode.add_argument("--export-ipv6-config", type=Path, metavar="DIR", help="Xuất dual-stack IPv4/IPv6 configs plus IPv6 address schema")
     mode.add_argument("--plan",action="store_true",help="Xem toàn bộ dây, subnet và IP VPCS, dùng offline")
     mode.add_argument("--stages",action="store_true",help="Danh sách bài ping, các node và số máy Cisco cần bật")
     mode.add_argument("--inventory",action="store_true",help="Đọc danh sách template và compute")
@@ -1720,20 +2037,21 @@ def main():
         p.error("--skip-suspended dùng cùng --configure")
     if not math.isfinite(args.boot_wait) or args.boot_wait <= 0:
         p.error("--boot-wait phải > 0")
-    if args.ipsec and not args.export_config:
-        p.error("--ipsec dùng cùng --export-config")
-    if args.rubric and not args.export_config:
-        p.error("--rubric dùng cùng --export-config")
+    if args.ipsec and not (args.export_config or args.export_ipv6_config):
+        p.error("--ipsec dùng cùng --export-config hoặc --export-ipv6-config")
+    if args.rubric and not (args.export_config or args.export_ipv6_config):
+        p.error("--rubric dùng cùng --export-config hoặc --export-ipv6-config")
     nodes,wires = topology(args.access,args.nat)
     groups = stages()
     validate(nodes,wires,groups)
-    if args.export_config:
+    if args.export_config or args.export_ipv6_config:
         psk = None
         if args.ipsec:
             psk = os.getenv("TVI_IPSEC_PSK") or getpass("Nhập PSK cho IPsec trong lab: ")
             if not re.fullmatch(r"[!-~]{12,64}", psk):
                 raise ValueError("PSK của lab cần 12–64 ký tự ASCII in được, không có khoảng trắng.")
-        export_configs(args.export_config, args.nat, psk, rubric=args.rubric)
+        export_configs(args.export_ipv6_config or args.export_config, args.nat, psk,
+                       rubric=args.rubric, ipv6=bool(args.export_ipv6_config))
         return
     if args.plan:
         print_plan(nodes,wires)
