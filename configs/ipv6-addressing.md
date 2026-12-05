@@ -40,10 +40,10 @@ All 2001:db8::/32 addresses below are RFC 3849 documentation-only lab prefixes. 
 - Site routers use deterministic IPv4-derived OSPF router IDs; OSPFv3 process 10 runs on routed site links, VLAN SVIs and loopbacks. User-facing VLANs are passive.
 - IPv4 HSRP retains each VLAN ID. IPv6 HSRP uses group `1000 + VLAN` because IOSvL2 requires one address family per group; primary/secondary priorities are 110/100 with preemption. Paired interface addresses are `::2` and `::3`, with virtual default router `::1`; single-homed server VLANs use `::1` directly.
 - Routed physical links use unique `2001:db8:ff00:<link-id>::/64` prefixes. Each IPv4 GRE tunnel pair has a separate IPv6 /64; see `ipv6_interfaces.csv` for device-to-prefix mapping.
-- MP-BGP IPv6 address family exchanges one site /48 summary to the two provider routers and over each IPv6 GRE peer. Only own-site summaries are exported; inbound site summaries and the simulated external /64 are allow-listed. No NAT66 is configured.
+- MP-BGP IPv6 exchanges each site /48 over protected GRE peers. Native ISP peers receive local summaries for the external return path, but only the simulated external /64 is accepted from providers. Remote /48s and the external /64 are redistributed into OSPFv3 through an explicit allow-list with primary/secondary metrics 20/50. ISP-A and ISP-B also peer over IPv6. No NAT66 is configured.
 - VPCS endpoints use static IPv6 assignments alongside existing IPv4 addresses; this avoids assuming a DHCPv6 server exists. Routers advertise their LAN prefix and the HSRP virtual address is the configured VPCS default gateway.
-- IPv6 DNS AAAA records are generated on the HQ DNS router; VPCS native DNS configuration remains IPv4 until its IPv6 DNS command support is confirmed.
-- WAN policies classify IPv6 EF/AF31 DSCP. HQ voice source traffic is marked EF at its gateway if the IOSvL2 QoS image accepts the IPv6 ACL policy.
+- IPv6 DNS AAAA records are generated on the HQ DNS router. Endpoint verification here uses numeric addresses; VPCS supports ip dns6, but a client resolver is not provisioned by these static host files.
+- WAN policies classify both IPv4 and IPv6 EF/AF31 DSCP. Both HQ WAN routers mark IPv6 voice at routed LAN ingress using TVI-LAN-MARK, alongside IPv4 marking. No marking policy is attached to a non-forwarding Core01 Vlan48. Guest/IoT/DMZ IPv6 filters are installed on both HSRP gateways and permit HSRPv6 link-local control traffic.
 - The existing IOSv/IOSvL2 images and VPCS runtime must be checked at the console before claiming live support for OSPFv3, IPv6 HSRP, filters, QoS, and endpoint commands.
 
 ## Loopbacks

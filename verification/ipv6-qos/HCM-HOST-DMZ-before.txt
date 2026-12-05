@@ -1,0 +1,12 @@
+show ip
+
+NAME        : HCM-HOST-DMZ[1]
+IP/MASK     : 10.10.80.10/24
+GATEWAY     : 10.10.80.1
+DNS         : 
+MAC         : 00:50:79:66:68:0f
+LPORT       : 10504
+RHOST:PORT  : 127.0.0.1:10505
+MTU         : 1500
+
+HCM-HOST-DMZ> 

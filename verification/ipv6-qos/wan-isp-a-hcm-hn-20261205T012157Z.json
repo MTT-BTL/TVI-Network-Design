@@ -1,0 +1,169 @@
+{
+  "project_id": "29e8ca61-13ca-4f96-80c2-d24665aadadb",
+  "project": "Main",
+  "started_at_utc": "2026-12-05T01:10:30.832117+00:00",
+  "commands": [
+    {
+      "node": "HCMC-DIST-SW01",
+      "command": "show ipv6 route 2001:db8:20:1::a",
+      "output": "show ipv6 route 2001:db8:20:1::a\r\nRouting entry for 2001:DB8:20::/48\r\n  Known via \"ospf 10\", distance 110, metric 30, type extern 1\r\n  Route count is 1/1, share count 0\r\n  Routing paths:\r\n    FE80::E41:73FF:FE62:0, GigabitEthernet0/0\r\n      From FE80::E41:73FF:FE62:0\r\n      Last updated 00:00:09 ago\r\n\r\nHCMC-DIST-SW01#"
+    },
+    {
+      "node": "HANOI-CORE-SW01",
+      "command": "show ipv6 route 2001:db8:10:2::6",
+      "output": "show ipv6 route 2001:db8:10:2::6\r\nRouting entry for 2001:DB8:10::/48\r\n  Known via \"ospf 10\", distance 110, metric 25, type extern 1\r\n  Route count is 1/1, share count 0\r\n  Routing paths:\r\n    FE80::EF0:1FF:FE23:2, GigabitEthernet0/0\r\n      From FE80::EF0:1FF:FE23:2\r\n      Last updated 00:00:14 ago\r\n\r\nHANOI-CORE-SW01#"
+    },
+    {
+      "node": "HCMC-DIST-SW01",
+      "command": "show ip route 10.20.20.10",
+      "output": "show ip route 10.20.20.10\r\nRouting entry for 10.20.0.0/16\r\n  Known via \"ospf 10\", distance 110, metric 20\r\n  Tag 65120, type extern 2, forward metric 10\r\n  Last update from 10.10.252.2 on GigabitEthernet0/0, 00:00:21 ago\r\n  Routing Descriptor Blocks:\r\n  * 10.10.252.2, from 10.10.255.11, 00:00:21 ago, via GigabitEthernet0/0\r\n      Route metric is 20, traffic share count is 1\r\n      Route tag 65120\r\nHCMC-DIST-SW01#"
+    },
+    {
+      "node": "HANOI-CORE-SW01",
+      "command": "show ip route 10.10.1.70",
+      "output": "show ip route 10.10.1.70\r\nRouting entry for 10.10.0.0/16\r\n  Known via \"ospf 10\", distance 110, metric 20\r\n  Tag 65110, type extern 2, forward metric 5\r\n  Last update from 10.20.252.1 on GigabitEthernet0/0, 00:00:25 ago\r\n  Routing Descriptor Blocks:\r\n  * 10.20.252.1, from 10.20.255.15, 00:00:25 ago, via GigabitEthernet0/0\r\n      Route metric is 20, traffic share count is 1\r\n      Route tag 65110\r\nHANOI-CORE-SW01#"
+    },
+    {
+      "node": "HCM-FIN-1",
+      "command": "ping 2001:db8:20:1::a -c 3 -i 2000 -w 5000",
+      "output": "ping 2001:db8:20:1::a -c 3 -i 2000 -w 5000\r\n\r\n2001:db8:20:1::a icmp6_seq=1 ttl=54 time=778.038 ms\r\n\r\n2001:db8:20:1::a icmp6_seq=2 ttl=54 time=552.916 ms\r\n\r\n2001:db8:20:1::a icmp6_seq=3 ttl=54 time=324.098 ms\r\n\r\n\rHCM-FIN-1> "
+    },
+    {
+      "node": "HCM-FIN-1",
+      "command": "ping 10.20.20.10 -c 3 -i 2000 -w 5000",
+      "output": "ping 10.20.20.10 -c 3 -i 2000 -w 5000\r\n\r\n\r\n10.20.20.10 icmp_seq=1 timeout\r\n84 bytes from 10.20.20.10 icmp_seq=2 ttl=59 time=121.576 ms\r\n84 bytes from 10.20.20.10 icmp_seq=3 ttl=59 time=37.558 ms\r\n\r\n\rHCM-FIN-1> "
+    },
+    {
+      "node": "HCM-FIN-1",
+      "command": "ping 10.20.20.10 -c 3 -i 2000 -w 5000",
+      "output": "ping 10.20.20.10 -c 3 -i 2000 -w 5000\r\n\r\n84 bytes from 10.20.20.10 icmp_seq=1 ttl=59 time=33.030 ms\r\n84 bytes from 10.20.20.10 icmp_seq=2 ttl=59 time=33.629 ms\r\n84 bytes from 10.20.20.10 icmp_seq=3 ttl=59 time=33.139 ms\r\n\r\n\rHCM-FIN-1> "
+    },
+    {
+      "node": "HN-HOST-RND",
+      "command": "ping 2001:db8:10:2::6 -c 3 -i 2000 -w 5000",
+      "output": "ping 2001:db8:10:2::6 -c 3 -i 2000 -w 5000\r\n\r\n2001:db8:10:2::6 icmp6_seq=1 ttl=54 time=50.005 ms\r\n\r\n2001:db8:10:2::6 icmp6_seq=2 ttl=54 time=31.746 ms\r\n\r\n2001:db8:10:2::6 icmp6_seq=3 ttl=54 time=32.404 ms\r\n\r\n\rHN-HOST-RND> "
+    },
+    {
+      "node": "HN-HOST-RND",
+      "command": "ping 10.10.1.70 -c 3 -i 2000 -w 5000",
+      "output": "ping 10.10.1.70 -c 3 -i 2000 -w 5000\r\n\r\n84 bytes from 10.10.1.70 icmp_seq=1 ttl=59 time=30.701 ms\r\n84 bytes from 10.10.1.70 icmp_seq=2 ttl=59 time=30.938 ms\r\n84 bytes from 10.10.1.70 icmp_seq=3 ttl=59 time=30.863 ms\r\n\r\n\rHN-HOST-RND> "
+    },
+    {
+      "node": "HCMC-EDGE-RTR01",
+      "command": "show policy-map interface GigabitEthernet0/0",
+      "output": "show policy-map interface GigabitEthernet0/0\r\n GigabitEthernet0/0 \r\n\r\n  Service-policy output: TVI-WAN-QOS\r\n\r\n    queue stats for all priority classes:\r\n      Queueing\r\n      queue limit 64 packets\r\n      (queue depth/total drops/no-buffer drops) 0/0/0\r\n      (pkts output/bytes output) 0/0\r\n\r\n    Class-map: TVI-VOICE (match-any)  \r\n      0 packets, 0 bytes\r\n      5 minute offered rate 0000 bps, drop rate 0000 bps\r\n      Match:  dscp ef (46)\r\n        0 packets, 0 bytes\r\n        5 minute rate 0 bps\r\n      Priority: 20% (200000 kbps), burst bytes 5000000, b/w exceed drops: 0\r\n      \r\n\r\n    Class-map: TVI-VIDEO (match-any)  \r\n      0 packets, 0 bytes\r\n      5 minute offered rate 0000 bps, drop rate 0000 bps\r\n      Match:  dscp af31 (26)\r\n        0 packets, 0 bytes\r\n        5 minute rate 0 bps\r\n      Queueing\r\n      queue limit 64 packets\r\n      (queue depth/total drops/no-buffer drops) 0/0/0\r\n      (pkts output/bytes output) 0/0\r\n      bandwidth 25% (250000 kbps)\r\n\r\n    Class-map: class-default (match-any)  \r\n      166 packets, 27261 bytes\r\n      5 minute offered rate 0000 bps, drop rate 0000 bps\r\n      Match: any \r\n      Queueing\r\n      queue limit 64 packets\r\n      (queue depth/total drops/no-buffer drops/flowdrops) 0/0/0/0\r\n      (pkts output/bytes output) 166/27737\r\n      Fair-queue: per-flow queue limit 16 packets\r\nHCMC-EDGE-RTR01#"
+    },
+    {
+      "node": "HCM-HOST-VOICE",
+      "command": "ping 2001:db8:20:1::a -c 5 -i 2000 -w 5000",
+      "output": "ping 2001:db8:20:1::a -c 5 -i 2000 -w 5000\r\n\r\n2001:db8:20:1::a icmp6_seq=1 ttl=54 time=66.993 ms\r\n\r\n2001:db8:20:1::a icmp6_seq=2 ttl=54 time=33.817 ms\r\n\r\n2001:db8:20:1::a icmp6_seq=3 ttl=54 time=32.705 ms\r\n\r\n2001:db8:20:1::a icmp6_seq=4 ttl=54 time=33.862 ms\r\n\r\n2001:db8:20:1::a icmp6_seq=5 ttl=54 time=31.700 ms\r\n\r\n\rVPCS> \r\n\rVPCS> "
+    },
+    {
+      "node": "HCMC-EDGE-RTR01",
+      "command": "show policy-map interface GigabitEthernet0/0",
+      "output": "show policy-map interface GigabitEthernet0/0\r\n GigabitEthernet0/0 \r\n\r\n  Service-policy output: TVI-WAN-QOS\r\n\r\n    queue stats for all priority classes:\r\n      Queueing\r\n      queue limit 64 packets\r\n      (queue depth/total drops/no-buffer drops) 0/0/0\r\n      (pkts output/bytes output) 5/910\r\n\r\n    Class-map: TVI-VOICE (match-any)  \r\n      5 packets, 910 bytes\r\n      5 minute offered rate 0000 bps, drop rate 0000 bps\r\n      Match:  dscp ef (46)\r\n        5 packets, 910 bytes\r\n        5 minute rate 0 bps\r\n      Priority: 20% (200000 kbps), burst bytes 5000000, b/w exceed drops: 0\r\n      \r\n\r\n    Class-map: TVI-VIDEO (match-any)  \r\n      0 packets, 0 bytes\r\n      5 minute offered rate 0000 bps, drop rate 0000 bps\r\n      Match:  dscp af31 (26)\r\n        0 packets, 0 bytes\r\n        5 minute rate 0 bps\r\n      Queueing\r\n      queue limit 64 packets\r\n      (queue depth/total drops/no-buffer drops) 0/0/0\r\n      (pkts output/bytes output) 0/0\r\n      bandwidth 25% (250000 kbps)\r\n\r\n    Class-map: class-default (match-any)  \r\n      174 packets, 28775 bytes\r\n      5 minute offered rate 0000 bps, drop rate 0000 bps\r\n      Match: any \r\n      Queueing\r\n      queue limit 64 packets\r\n      (queue depth/total drops/no-buffer drops/flowdrops) 0/0/0/0\r\n      (pkts output/bytes output) 174/29265\r\n      Fair-queue: per-flow queue limit 16 packets\r\nHCMC-EDGE-RTR01#"
+    },
+    {
+      "node": "HCMC-EDGE-RTR01",
+      "command": "show policy-map interface GigabitEthernet0/0",
+      "output": "show policy-map interface GigabitEthernet0/0\r\n GigabitEthernet0/0 \r\n\r\n  Service-policy output: TVI-WAN-QOS\r\n\r\n    queue stats for all priority classes:\r\n      Queueing\r\n      queue limit 64 packets\r\n      (queue depth/total drops/no-buffer drops) 0/0/0\r\n      (pkts output/bytes output) 5/910\r\n\r\n    Class-map: TVI-VOICE (match-any)  \r\n      5 packets, 910 bytes\r\n      5 minute offered rate 0000 bps, drop rate 0000 bps\r\n      Match:  dscp ef (46)\r\n        5 packets, 910 bytes\r\n        5 minute rate 0 bps\r\n      Priority: 20% (200000 kbps), burst bytes 5000000, b/w exceed drops: 0\r\n      \r\n\r\n    Class-map: TVI-VIDEO (match-any)  \r\n      0 packets, 0 bytes\r\n      5 minute offered rate 0000 bps, drop rate 0000 bps\r\n      Match:  dscp af31 (26)\r\n        0 packets, 0 bytes\r\n        5 minute rate 0 bps\r\n      Queueing\r\n      queue limit 64 packets\r\n      (queue depth/total drops/no-buffer drops) 0/0/0\r\n      (pkts output/bytes output) 0/0\r\n      bandwidth 25% (250000 kbps)\r\n\r\n    Class-map: class-default (match-any)  \r\n      177 packets, 29209 bytes\r\n      5 minute offered rate 0000 bps, drop rate 0000 bps\r\n      Match: any \r\n      Queueing\r\n      queue limit 64 packets\r\n      (queue depth/total drops/no-buffer drops/flowdrops) 0/0/0/0\r\n      (pkts output/bytes output) 177/29699\r\n      Fair-queue: per-flow queue limit 16 packets\r\nHCMC-EDGE-RTR01#"
+    },
+    {
+      "node": "HCM-HOST-VOICE",
+      "command": "ping 10.20.20.10 -c 5 -i 2000 -w 5000",
+      "output": "ping 10.20.20.10 -c 5 -i 2000 -w 5000\r\n\r\n84 bytes from 10.20.20.10 icmp_seq=1 ttl=59 time=32.601 ms\r\n84 bytes from 10.20.20.10 icmp_seq=2 ttl=59 time=33.004 ms\r\n84 bytes from 10.20.20.10 icmp_seq=3 ttl=59 time=31.918 ms\r\n84 bytes from 10.20.20.10 icmp_seq=4 ttl=59 time=33.436 ms\r\n84 bytes from 10.20.20.10 icmp_seq=5 ttl=59 time=33.971 ms\r\n\r\n\rVPCS> "
+    },
+    {
+      "node": "HCMC-EDGE-RTR01",
+      "command": "show policy-map interface GigabitEthernet0/0",
+      "output": "show policy-map interface GigabitEthernet0/0\r\n GigabitEthernet0/0 \r\n\r\n  Service-policy output: TVI-WAN-QOS\r\n\r\n    queue stats for all priority classes:\r\n      Queueing\r\n      queue limit 64 packets\r\n      (queue depth/total drops/no-buffer drops) 0/0/0\r\n      (pkts output/bytes output) 10/1740\r\n\r\n    Class-map: TVI-VOICE (match-any)  \r\n      10 packets, 1740 bytes\r\n      5 minute offered rate 0000 bps, drop rate 0000 bps\r\n      Match:  dscp ef (46)\r\n        10 packets, 1740 bytes\r\n        5 minute rate 0 bps\r\n      Priority: 20% (200000 kbps), burst bytes 5000000, b/w exceed drops: 0\r\n      \r\n\r\n    Class-map: TVI-VIDEO (match-any)  \r\n      0 packets, 0 bytes\r\n      5 minute offered rate 0000 bps, drop rate 0000 bps\r\n      Match:  dscp af31 (26)\r\n        0 packets, 0 bytes\r\n        5 minute rate 0 bps\r\n      Queueing\r\n      queue limit 64 packets\r\n      (queue depth/total drops/no-buffer drops) 0/0/0\r\n      (pkts output/bytes output) 0/0\r\n      bandwidth 25% (250000 kbps)\r\n\r\n    Class-map: class-default (match-any)  \r\n      180 packets, 29495 bytes\r\n      5 minute offered rate 0000 bps, drop rate 0000 bps\r\n      Match: any \r\n      Queueing\r\n      queue limit 64 packets\r\n      (queue depth/total drops/no-buffer drops/flowdrops) 0/0/0/0\r\n      (pkts output/bytes output) 180/29985\r\n      Fair-queue: per-flow queue limit 16 packets\r\nHCMC-EDGE-RTR01#"
+    },
+    {
+      "node": "HCMC-EDGE-RTR01",
+      "command": "show bgp ipv6 unicast summary",
+      "output": "show bgp ipv6 unicast summary\r\nBGP router identifier 10.10.255.11, local AS number 65110\r\nBGP table version is 4, main routing table version 4\r\n3 network entries using 504 bytes of memory\r\n3 path entries using 324 bytes of memory\r\n3/3 BGP path/bestpath attribute entries using 480 bytes of memory\r\n2 BGP AS-PATH entries using 48 bytes of memory\r\n0 BGP route-map cache entries using 0 bytes of memory\r\n0 BGP filter-list cache entries using 0 bytes of memory\r\nBGP using 1356 total bytes of memory\r\nBGP activity 18/0 prefixes, 18/0 paths, scan interval 60 secs\r\n\r\nNeighbor        V           AS MsgRcvd MsgSent   TblVer  InQ OutQ Up/Down  State/PfxRcd\r\n2001:DB8:100:10C::2\r\n                4        65120       7       7        4    0    0 00:02:09        1\r\n2001:DB8:100:10D::2\r\n                4        65130       0       0        1    0    0 never    Idle\r\n2001:DB8:101:10::2\r\n                4        65001       9       8        4    0    0 00:04:20        1\r\nHCMC-EDGE-RTR01#"
+    },
+    {
+      "node": "HCMC-EDGE-RTR01",
+      "command": "show crypto ipsec sa",
+      "output": "show crypto ipsec sa\r\n\r\ninterface: Tunnel12\r\n    Crypto map tag: Tunnel12-head-0, local addr 192.0.2.2\r\n\r\n   protected vrf: (none)\r\n   local  ident (addr/mask/prot/port): (192.0.2.2/255.255.255.255/47/0)\r\n   remote ident (addr/mask/prot/port): (192.0.2.6/255.255.255.255/47/0)\r\n   current_peer 192.0.2.6 port 500\r\n     PERMIT, flags={origin_is_acl,}\r\n    #pkts encaps: 80, #pkts encrypt: 80, #pkts digest: 80\r\n    #pkts decaps: 78, #pkts decrypt: 78, #pkts verify: 78\r\n    #pkts compressed: 0, #pkts decompressed: 0\r\n    #pkts not compressed: 0, #pkts compr. failed: 0\r\n    #pkts not decompressed: 0, #pkts decompress failed: 0\r\n    #send errors 0, #recv errors 0\r\n\r\n     local crypto endpt.: 192.0.2.2, remote crypto endpt.: 192.0.2.6\r\n     plaintext mtu 1458, path mtu 1500, ip mtu 1500, ip mtu idb GigabitEthernet0/0\r\n     current outbound spi: 0x75BDF5F1(1975383537)\r\n     PFS (Y/N): N, DH group: none\r\n\r\n     inbound esp sas:\r\n      spi: 0x517EBDA2(1367260578)\r\n        transform: esp-256-aes esp-sha-hmac ,\r\n        in use settings ={Transport, }\r\n        conn id: 1, flow_id: SW:1, sibling_flags 80000000, crypto map: Tunnel12-head-0\r\n        sa timing: remaining key lifetime (k/sec): (4167714/3464)\r\n        IV size: 16 bytes\r\n        replay detection support: Y\r\n        Status: ACTIVE(ACTIVE)\r\n\r\n     inbound ah sas:\r\n\r\n     inbound pcp sas:\r\n\r\n     outbound esp sas:\r\n      spi: 0x75BDF5F1(1975383537)\r\n        transform: esp-256-aes esp-sha-hmac ,\r\n        in use settings ={Transport, }\r\n        conn id: 2, flow_id: SW:2, sibling_flags 80000000, crypto map: Tunnel12-head-0\r\n        sa timing: remaining key lifetime (k/sec): (4167714/3464)\r\n        IV size: 16 bytes\r\n        replay detection support: Y\r\n        Status: ACTIVE(ACTIVE)\r\n\r\n     outbound ah sas:\r\n\r\n     outbound pcp sas:\r\n\r\ninterface: Tunnel13\r\n    Crypto map tag: Tunnel13-head-0, local addr 192.0.2.2\r\n\r\n   protected vrf: (none)\r\n   local  ident (addr/mask/prot/port): (192.0.2.2/255.255.255.255/47/0)\r\n   remote ident (addr/mask/prot/port): (192.0.2.10/255.255.255.255/47/0)\r\n   current_peer 192.0.2.10 port 500\r\n     PERMIT, flags={origin_is_acl,}\r\n    #pkts encaps: 0, #pkts encrypt: 0, #pkts digest: 0\r\n    #pkts decaps: 0, #pkts decrypt: 0, #pkts verify: 0\r\n    #pkts compressed: 0, #pkts decompressed: 0\r\n    #pkts not compressed: 0, #pkts compr. failed: 0\r\n    #pkts not decompressed: 0, #pkts decompress failed: 0\r\n    #send errors 0, #recv errors 0\r\n\r\n     local crypto endpt.: 192.0.2.2, remote crypto endpt.: 192.0.2.10\r\n     plaintext mtu 1500, path mtu 1500, ip mtu 1500, ip mtu idb GigabitEthernet0/0\r\n     current outbound spi: 0x0(0)\r\n     PFS (Y/N): N, DH group: none\r\n\r\n     inbound esp sas:\r\n\r\n     inbound ah sas:\r\n\r\n     inbound pcp sas:\r\n\r\n     outbound esp sas:\r\n\r\n     outbound ah sas:\r\n\r\n     outbound pcp sas:\r\nHCMC-EDGE-RTR01#"
+    },
+    {
+      "node": "HANOI-EDGE-RTR01",
+      "command": "show bgp ipv6 unicast summary",
+      "output": "show bgp ipv6 unicast summary\r\nBGP router identifier 10.20.255.15, local AS number 65120\r\nBGP table version is 4, main routing table version 4\r\n3 network entries using 504 bytes of memory\r\n3 path entries using 324 bytes of memory\r\n3/3 BGP path/bestpath attribute entries using 480 bytes of memory\r\n2 BGP AS-PATH entries using 48 bytes of memory\r\n0 BGP route-map cache entries using 0 bytes of memory\r\n0 BGP filter-list cache entries using 0 bytes of memory\r\nBGP using 1356 total bytes of memory\r\nBGP activity 13/0 prefixes, 13/0 paths, scan interval 60 secs\r\n\r\nNeighbor        V           AS MsgRcvd MsgSent   TblVer  InQ OutQ Up/Down  State/PfxRcd\r\n2001:DB8:100:10C::1\r\n                4        65110       7       7        4    0    0 00:02:17        1\r\n2001:DB8:100:117::2\r\n                4        65130       0       0        1    0    0 never    Idle\r\n2001:DB8:101:20::2\r\n                4        65001      10       8        4    0    0 00:04:27        1\r\nHANOI-EDGE-RTR01#"
+    },
+    {
+      "node": "HANOI-EDGE-RTR01",
+      "command": "show crypto ipsec sa",
+      "output": "show crypto ipsec sa\r\n\r\ninterface: Tunnel12\r\n    Crypto map tag: Tunnel12-head-0, local addr 192.0.2.6\r\n\r\n   protected vrf: (none)\r\n   local  ident (addr/mask/prot/port): (192.0.2.6/255.255.255.255/47/0)\r\n   remote ident (addr/mask/prot/port): (192.0.2.2/255.255.255.255/47/0)\r\n   current_peer 192.0.2.2 port 500\r\n     PERMIT, flags={origin_is_acl,}\r\n    #pkts encaps: 78, #pkts encrypt: 78, #pkts digest: 78\r\n    #pkts decaps: 79, #pkts decrypt: 79, #pkts verify: 79\r\n    #pkts compressed: 0, #pkts decompressed: 0\r\n    #pkts not compressed: 0, #pkts compr. failed: 0\r\n    #pkts not decompressed: 0, #pkts decompress failed: 0\r\n    #send errors 0, #recv errors 0\r\n\r\n     local crypto endpt.: 192.0.2.6, remote crypto endpt.: 192.0.2.2\r\n     plaintext mtu 1458, path mtu 1500, ip mtu 1500, ip mtu idb GigabitEthernet0/0\r\n     current outbound spi: 0x517EBDA2(1367260578)\r\n     PFS (Y/N): N, DH group: none\r\n\r\n     inbound esp sas:\r\n      spi: 0x75BDF5F1(1975383537)\r\n        transform: esp-256-aes esp-sha-hmac ,\r\n        in use settings ={Transport, }\r\n        conn id: 4, flow_id: SW:4, sibling_flags 80000000, crypto map: Tunnel12-head-0\r\n        sa timing: remaining key lifetime (k/sec): (4199886/3457)\r\n        IV size: 16 bytes\r\n        replay detection support: Y\r\n        Status: ACTIVE(ACTIVE)\r\n\r\n     inbound ah sas:\r\n\r\n     inbound pcp sas:\r\n\r\n     outbound esp sas:\r\n      spi: 0x517EBDA2(1367260578)\r\n        transform: esp-256-aes esp-sha-hmac ,\r\n        in use settings ={Transport, }\r\n        conn id: 3, flow_id: SW:3, sibling_flags 80000000, crypto map: Tunnel12-head-0\r\n        sa timing: remaining key lifetime (k/sec): (4199886/3457)\r\n        IV size: 16 bytes\r\n        replay detection support: Y\r\n        Status: ACTIVE(ACTIVE)\r\n\r\n     outbound ah sas:\r\n\r\n     outbound pcp sas:\r\n\r\ninterface: Tunnel23\r\n    Crypto map tag: Tunnel23-head-0, local addr 192.0.2.6\r\n\r\n   protected vrf: (none)\r\n   local  ident (addr/mask/prot/port): (192.0.2.6/255.255.255.255/47/0)\r\n   remote ident (addr/mask/prot/port): (192.0.2.10/255.255.255.255/47/0)\r\n   current_peer 192.0.2.10 port 500\r\n     PERMIT, flags={origin_is_acl,}\r\n    #pkts encaps: 0, #pkts encrypt: 0, #pkts digest: 0\r\n    #pkts decaps: 0, #pkts decrypt: 0, #pkts verify: 0\r\n    #pkts compressed: 0, #pkts decompressed: 0\r\n    #pkts not compressed: 0, #pkts compr. failed: 0\r\n    #pkts not decompressed: 0, #pkts decompress failed: 0\r\n    #send errors 0, #recv errors 0\r\n\r\n     local crypto endpt.: 192.0.2.6, remote crypto endpt.: 192.0.2.10\r\n     plaintext mtu 1500, path mtu 1500, ip mtu 1500, ip mtu idb GigabitEthernet0/0\r\n     current outbound spi: 0x0(0)\r\n     PFS (Y/N): N, DH group: none\r\n\r\n     inbound esp sas:\r\n\r\n     inbound ah sas:\r\n\r\n     inbound pcp sas:\r\n\r\n     outbound esp sas:\r\n\r\n     outbound ah sas:\r\n\r\n     outbound pcp sas:\r\nHANOI-EDGE-RTR01#"
+    }
+  ],
+  "verification_selection": {
+    "cases": [
+      "intersite",
+      "security-failover",
+      "gateway"
+    ],
+    "wan_providers": [
+      "ISP-A",
+      "ISP-B"
+    ],
+    "wan_pairs": [
+      "HCM-HN",
+      "HCM-DN",
+      "HN-DN"
+    ],
+    "converge_wait_seconds": 240
+  },
+  "resource_samples": [
+    {
+      "phase": "intersite",
+      "provider": "ISP-A",
+      "sites": [
+        "HCM",
+        "HN"
+      ],
+      "statistics": [
+        {
+          "compute_id": "local",
+          "compute_name": "nackerboss (controller)",
+          "statistics": {
+            "memory_total": 7951708160,
+            "memory_free": 1580609536,
+            "memory_used": 6371098624,
+            "swap_total": 6609170432,
+            "swap_free": 6373916672,
+            "swap_used": 235253760,
+            "cpu_usage_percent": 99,
+            "memory_usage_percent": 80,
+            "swap_usage_percent": 3,
+            "disk_usage_percent": 3,
+            "load_average_percent": [
+              218,
+              195,
+              141
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "wan_results": [
+    {
+      "provider": "ISP-A",
+      "sites": [
+        "HCM",
+        "HN"
+      ],
+      "result": "PASS"
+    }
+  ],
+  "result": "PASS",
+  "wan_provider": "ISP-A",
+  "wan_sites": [
+    "HCM",
+    "HN"
+  ],
+  "finished_at_utc": "2026-12-05T01:21:57.188368+00:00"
+}

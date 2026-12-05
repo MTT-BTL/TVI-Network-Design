@@ -1,0 +1,18 @@
+{
+  "project_id": "29e8ca61-13ca-4f96-80c2-d24665aadadb",
+  "project": "Main",
+  "started_at_utc": "2026-12-04T10:06:14.776066+00:00",
+  "commands": [
+    {
+      "node": "HCM-HOST-VOICE",
+      "command": "ip ?",
+      "output": "ip ?\r\n\r\nip ARG ... [OPTION]\r\n  Configure the current VPC's IP settings\r\n    ARG ...:\r\n    address [mask] [gateway]\r\n    address [gateway] [mask]\r\n                   Set the VPC's ip, default gateway ip and network mask\r\n                   Default IPv4 mask is /24, IPv6 is /64. Example:\r\n                   ip 10.1.1.70/26 10.1.1.65 set the VPC's ip to 10.1.1.70,\r\n                   the gateway to 10.1.1.65, the netmask to 255.255.255.192.\r\n                   In tap mode, the ip of the tapx is the maximum host ID\r\n                   of the subnet. In the example above the tapx ip would be \r\n                   10.1.1.126\r\n                   mask may be written as /26, 26 or 255.255.255.192\r\n    auto           Attempt to obtain IPv6 address, mask and gateway using SLAAC\r\n    dhcp [OPTION]  Attempt to obtain IPv4 address, mask, gateway, DNS via DHCP\r\n          -d         Show DHCP packet decode\r\n          -r         Renew DHCP lease\r\n          -x         Release DHCP lease\r\n    dns ip         Set DNS server ip, delete if ip is '0'\r\n    dns6 ipv6      Set DNS server ipv6, delete if ipv6 is '0'\r\n    domain NAME    Set local domain name to NAME\r\n\r\n\rVPCS> "
+    },
+    {
+      "node": "HCM-HOST-VOICE",
+      "command": "ping ?",
+      "output": "ping ?\r\n\r\nping HOST [OPTION ...]\r\n  Ping the network HOST. HOST can be an ip address or name\r\n    Options:\r\n     -1             ICMP mode, default\r\n     -2             UDP mode\r\n     -3             TCP mode\r\n     -c count       Packet count, default 5\r\n     -D             Set the Don't Fragment bit\r\n     -f FLAG        Tcp header FLAG |C|E|U|A|P|R|S|F|\r\n                               bits |7 6 5 4 3 2 1 0|\r\n     -i ms          Wait ms milliseconds between sending each packet\r\n     -l size        Data size\r\n     -P protocol    Use IP protocol in ping packets\r\n                      1 - ICMP (default), 17 - UDP, 6 - TCP\r\n     -p port        Destination port\r\n     -s port        Source port\r\n     -T ttl         Set ttl, default 64\r\n     -t             Send packets until interrupted by Ctrl+C\r\n     -w ms          Wait ms milliseconds to receive the response\r\n\r\n  Notes: 1. Using names requires DNS to be set.\r\n         2. Use Ctrl+C to stop the command.\r\n\r\n\rVPCS> "
+    }
+  ],
+  "finished_at_utc": "2026-12-04T10:06:19.599059+00:00"
+}

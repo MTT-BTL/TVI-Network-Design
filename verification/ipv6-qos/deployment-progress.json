@@ -1,0 +1,46 @@
+[
+  {
+    "node": "ISP-A",
+    "result": "PASS"
+  },
+  {
+    "node": "HCMC-DIST-SW01",
+    "result": "PASS"
+  },
+  {
+    "node": "HCMC-BORDER-LEAF01",
+    "result": "PASS"
+  },
+  {
+    "node": "DANANG-CORE-SW01",
+    "result": "PASS"
+  },
+  {
+    "node": "HCMC-EDGE-RTR01",
+    "result": "PASS"
+  },
+  {
+    "node": "HCMC-EDGE-RTR02",
+    "result": "PASS"
+  },
+  {
+    "node": "HANOI-CORE-SW01",
+    "result": "PASS"
+  },
+  {
+    "node": "HCMC-BORDER-LEAF02",
+    "result": "PASS"
+  },
+  {
+    "node": "DANANG-CORE-SW02",
+    "result": "PASS"
+  },
+  {
+    "node": "HCMC-DIST-SW02",
+    "result": "PASS"
+  },
+  {
+    "node": "HANOI-CORE-SW02",
+    "result": "PASS"
+  }
+]

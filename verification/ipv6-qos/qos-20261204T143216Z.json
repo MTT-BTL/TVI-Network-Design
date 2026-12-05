@@ -1,0 +1,55 @@
+{
+  "project_id": "29e8ca61-13ca-4f96-80c2-d24665aadadb",
+  "project": "Main",
+  "started_at_utc": "2026-12-04T14:24:11.831660+00:00",
+  "commands": [
+    {
+      "node": "HCM-HOST-VOICE",
+      "command": "ping 203.0.113.10 -c 3 -i 2000 -w 5000",
+      "output": "ping 203.0.113.10 -c 3 -i 2000 -w 5000\r\n\r\n84 bytes from 203.0.113.10 icmp_seq=1 ttl=60 time=122.100 ms\r\n84 bytes from 203.0.113.10 icmp_seq=2 ttl=60 time=76.188 ms\r\n84 bytes from 203.0.113.10 icmp_seq=3 ttl=60 time=18.710 ms\r\n\r\n\rVPCS> "
+    },
+    {
+      "node": "HCM-HOST-VOICE",
+      "command": "ping 2001:db8:ffff:1::a -c 3 -i 2000 -w 5000",
+      "output": "ping 2001:db8:ffff:1::a -c 3 -i 2000 -w 5000\r\n\r\n2001:db8:ffff:1::a icmp6_seq=1 timeout\r\n2001:db8:ffff:1::a icmp6_seq=2 ttl=56 time=14.200 ms\r\n\r\n2001:db8:ffff:1::a icmp6_seq=3 ttl=56 time=12.133 ms\r\n\r\n\rVPCS> "
+    },
+    {
+      "node": "HCM-HOST-VOICE",
+      "command": "ping 2001:db8:ffff:1::a -c 3 -i 2000 -w 5000",
+      "output": "ping 2001:db8:ffff:1::a -c 3 -i 2000 -w 5000\r\n\r\n2001:db8:ffff:1::a icmp6_seq=1 ttl=56 time=14.056 ms\r\n2001:db8:ffff:1::a icmp6_seq=2 ttl=56 time=12.157 ms\r\n\r\n2001:db8:ffff:1::a icmp6_seq=3 ttl=56 time=11.605 ms\r\n\r\n\rVPCS> "
+    },
+    {
+      "node": "HCMC-EDGE-RTR01",
+      "command": "show policy-map interface GigabitEthernet0/2",
+      "output": "show policy-map interface GigabitEthernet0/2\r\n GigabitEthernet0/2 \r\n\r\n  Service-policy input: TVI-LAN-MARK\r\n\r\n    Class-map: TVI-VOICE-SRC (match-all)  \r\n      3 packets, 294 bytes\r\n      5 minute offered rate 0000 bps, drop rate 0000 bps\r\n      Match: access-group name TVI-VOICE-ACL\r\n      QoS Set\r\n        dscp ef\r\n          Packets marked 3\r\n\r\n    Class-map: TVI-VOICE6-SRC (match-all)  \r\n      6 packets, 708 bytes\r\n      5 minute offered rate 0000 bps, drop rate 0000 bps\r\n      Match: access-group name TVI-VOICE6-SRC\r\n      QoS Set\r\n        dscp ef\r\n          Packets marked 6\r\n\r\n    Class-map: class-default (match-any)  \r\n      90 packets, 10088 bytes\r\n      5 minute offered rate 0000 bps, drop rate 0000 bps\r\n      Match: any \r\nHCMC-EDGE-RTR01#"
+    },
+    {
+      "node": "HCMC-EDGE-RTR01",
+      "command": "show policy-map interface GigabitEthernet0/0",
+      "output": "show policy-map interface GigabitEthernet0/0\r\n GigabitEthernet0/0 \r\n\r\n  Service-policy output: TVI-WAN-QOS\r\n\r\n    queue stats for all priority classes:\r\n      Queueing\r\n      queue limit 64 packets\r\n      (queue depth/total drops/no-buffer drops) 0/0/0\r\n      (pkts output/bytes output) 9/1002\r\n\r\n    Class-map: TVI-VOICE (match-any)  \r\n      9 packets, 1002 bytes\r\n      5 minute offered rate 0000 bps, drop rate 0000 bps\r\n      Match:  dscp ef (46)\r\n        9 packets, 1002 bytes\r\n        5 minute rate 0 bps\r\n      Priority: 20% (200000 kbps), burst bytes 5000000, b/w exceed drops: 0\r\n      \r\n\r\n    Class-map: TVI-VIDEO (match-any)  \r\n      0 packets, 0 bytes\r\n      5 minute offered rate 0000 bps, drop rate 0000 bps\r\n      Match:  dscp af31 (26)\r\n        0 packets, 0 bytes\r\n        5 minute rate 0 bps\r\n      Queueing\r\n      queue limit 64 packets\r\n      (queue depth/total drops/no-buffer drops) 0/0/0\r\n      (pkts output/bytes output) 0/0\r\n      bandwidth 25% (250000 kbps)\r\n\r\n    Class-map: class-default (match-any)  \r\n      78 packets, 12076 bytes\r\n      5 minute offered rate 0000 bps, drop rate 0000 bps\r\n      Match: any \r\n      Queueing\r\n      queue limit 64 packets\r\n      (queue depth/total drops/no-buffer drops/flowdrops) 0/0/0/0\r\n      (pkts output/bytes output) 78/12468\r\n      Fair-queue: per-flow queue limit 16 packets\r\nHCMC-EDGE-RTR01#"
+    },
+    {
+      "node": "HCM-HOST-VOICE",
+      "command": "ping 203.0.113.10 -c 8 -i 2000 -w 5000",
+      "output": "ping 203.0.113.10 -c 8 -i 2000 -w 5000\r\n\r\n84 bytes from 203.0.113.10 icmp_seq=1 ttl=60 time=12.717 ms\r\n84 bytes from 203.0.113.10 icmp_seq=2 ttl=60 time=24.929 ms\r\n84 bytes from 203.0.113.10 icmp_seq=3 ttl=60 time=11.926 ms\r\n84 bytes from 203.0.113.10 icmp_seq=4 ttl=60 time=13.278 ms\r\n84 bytes from 203.0.113.10 icmp_seq=5 ttl=60 time=11.926 ms\r\n84 bytes from 203.0.113.10 icmp_seq=6 ttl=60 time=11.670 ms\r\n84 bytes from 203.0.113.10 icmp_seq=7 ttl=60 time=12.333 ms\r\n84 bytes from 203.0.113.10 icmp_seq=8 ttl=60 time=12.165 ms\r\n\r\n\rVPCS> "
+    },
+    {
+      "node": "HCM-HOST-VOICE",
+      "command": "ping 2001:db8:ffff:1::a -c 8 -i 2000 -w 5000",
+      "output": "ping 2001:db8:ffff:1::a -c 8 -i 2000 -w 5000\r\n\r\n2001:db8:ffff:1::a icmp6_seq=1 timeout\r\n\r\n2001:db8:ffff:1::a icmp6_seq=2 ttl=56 time=11.607 ms\r\n\r\n2001:db8:ffff:1::a icmp6_seq=3 ttl=56 time=12.623 ms\r\n\r\n2001:db8:ffff:1::a icmp6_seq=4 ttl=56 time=11.637 ms\r\n2001:db8:ffff:1::a icmp6_seq=5 ttl=56 time=11.818 ms\r\n\r\n2001:db8:ffff:1::a icmp6_seq=6 ttl=56 time=14.567 ms\r\n2001:db8:ffff:1::a icmp6_seq=7 ttl=56 time=11.717 ms\r\n\r\n\r\n2001:db8:ffff:1::a icmp6_seq=8 timeout\r\n\r\n\rVPCS> \r\n\rVPCS> "
+    },
+    {
+      "node": "HCM-HOST-VOICE",
+      "command": "ping 2001:db8:ffff:1::a -c 8 -i 2000 -w 5000",
+      "output": "ping 2001:db8:ffff:1::a -c 8 -i 2000 -w 5000\r\n\r\n2001:db8:ffff:1::a icmp6_seq=1 ttl=56 time=12.380 ms\r\n2001:db8:ffff:1::a icmp6_seq=2 ttl=56 time=13.104 ms\r\n\r\n2001:db8:ffff:1::a icmp6_seq=3 ttl=56 time=12.052 ms\r\n\r\n2001:db8:ffff:1::a icmp6_seq=4 ttl=56 time=12.184 ms\r\n\r\n2001:db8:ffff:1::a icmp6_seq=5 ttl=56 time=11.957 ms\r\n\r\n\r\n2001:db8:ffff:1::a icmp6_seq=6 timeout\r\n2001:db8:ffff:1::a icmp6_seq=7 ttl=56 time=12.163 ms\r\n2001:db8:ffff:1::a icmp6_seq=8 ttl=56 time=12.341 ms\r\n\r\n\rVPCS> \r\n\rVPCS> "
+    },
+    {
+      "node": "HCM-HOST-VOICE",
+      "command": "ping 2001:db8:ffff:1::a -c 8 -i 2000 -w 5000",
+      "output": "ping 2001:db8:ffff:1::a -c 8 -i 2000 -w 5000\r\n\r\n2001:db8:ffff:1::a icmp6_seq=1 ttl=56 time=12.680 ms\r\n\r\n2001:db8:ffff:1::a icmp6_seq=2 ttl=56 time=11.931 ms\r\n2001:db8:ffff:1::a icmp6_seq=3 ttl=56 time=11.799 ms\r\n\r\n\r\n2001:db8:ffff:1::a icmp6_seq=4 timeout\r\n\r\n2001:db8:ffff:1::a icmp6_seq=5 ttl=56 time=12.470 ms\r\n2001:db8:ffff:1::a icmp6_seq=6 ttl=56 time=11.889 ms\r\n\r\n2001:db8:ffff:1::a icmp6_seq=7 ttl=56 time=11.981 ms\r\n\r\n2001:db8:ffff:1::a icmp6_seq=8 ttl=56 time=15.232 ms\r\n\r\n\rVPCS> \r\n\rVPCS> "
+    }
+  ],
+  "result": "FAIL",
+  "error": "Expected reply=True: HCM-HOST-VOICE -> 2001:db8:ffff:1::a: ping 2001:db8:ffff:1::a -c 8 -i 2000 -w 5000\r\n\r\n2001:db8:ffff:1::a icmp6_seq=1 ttl=56 time=12.680 ms\r\n\r\n2001:db8:ffff:1::a icmp6_seq=2 ttl=56 time=11.931 ms\r\n2001:db8:ffff:1::a icmp6_seq=3 ttl=56 time=11.799 ms\r\n\r\n\r\n2001:db8:ffff:1::a icmp6_seq=4 timeout\r\n\r\n2001:db8:ffff:1::a icmp6_seq=5 ttl=56 time=12.470 ms\r\n2001:db8:ffff:1::a icmp6_seq=6 ttl=56 time=11.889 ms\r\n\r\n2001:db8:ffff:1::a icmp6_seq=7 ttl=56 time=11.981 ms\r\n\r\n2001:db8:ffff:1::a icmp6_seq=8 ttl=56 time=15.232 ms\r\n\r\n\rVPCS> \r\n\rVPCS> ",
+  "finished_at_utc": "2026-12-04T14:32:16.386014+00:00"
+}

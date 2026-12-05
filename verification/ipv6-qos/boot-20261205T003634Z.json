@@ -1,0 +1,13 @@
+{
+  "project_id": "29e8ca61-13ca-4f96-80c2-d24665aadadb",
+  "project": "Main",
+  "started_at_utc": "2026-12-05T00:36:26.767840+00:00",
+  "commands": [
+    {
+      "node": "HCMC-EDGE-RTR01",
+      "command": "console boot tail",
+      "output": "��\u0001��\u0003��\u0000��\u0000l TVI-BASE\r\n!\r\ncrypto ikev2 keyring TVI-12\r\n peer REMOTE\r\n  address 192.0.2.6\r\n  pre-shared-key TVI-LAB-594f4212017c4816e638829b2023926a7120939a\r\n !\r\n!\r\ncrypto ikev2 keyring TVI-13\r\n peer REMOTE\r\n  address 192.0.2.10\r\n  pre-shared-key TVI-LAB-594f4212017c4816e638829b2023926a7120939a\r\n !\r\n!\r\n!\r\ncrypto ikev2 profile TVI-12\r\n match identity remote address 192.0.2.6 255.255.255.255 \r\n authentication remote pre-share\r\n authentication local pre-shar"
+    }
+  ],
+  "finished_at_utc": "2026-12-05T00:36:34.921498+00:00"
+}

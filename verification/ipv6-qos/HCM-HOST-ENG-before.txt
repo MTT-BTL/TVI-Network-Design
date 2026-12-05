@@ -1,0 +1,12 @@
+show ip
+
+NAME        : HCM-HOST-ENG[1]
+IP/MASK     : 10.10.2.10/25
+GATEWAY     : 10.10.2.1
+DNS         : 
+MAC         : 00:50:79:66:68:0b
+LPORT       : 10488
+RHOST:PORT  : 127.0.0.1:10489
+MTU         : 1500
+
+HCM-HOST-ENG> 

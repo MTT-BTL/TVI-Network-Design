@@ -1,0 +1,14 @@
+[
+  {
+    "case": "dmz-failover",
+    "result": "PASS"
+  },
+  {
+    "case": "dc-security",
+    "result": "PASS"
+  },
+  {
+    "case": "gateway",
+    "result": "PASS"
+  }
+]

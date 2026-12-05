@@ -1,0 +1,319 @@
+{
+  "project_id": "29e8ca61-13ca-4f96-80c2-d24665aadadb",
+  "project": "Main",
+  "started_at_utc": "2026-12-05T00:42:54.006066+00:00",
+  "commands": [
+    {
+      "node": "HCM-FIN-1",
+      "command": "ping 2001:db8:10:2::1 -c 3 -i 2000 -w 5000",
+      "output": "ping 2001:db8:10:2::1 -c 3 -i 2000 -w 5000\r\n\r\n2001:db8:10:2::1 icmp6_seq=1 ttl=64 time=222.837 ms\r\n\r\n2001:db8:10:2::1 icmp6_seq=2 ttl=64 time=92.104 ms\r\n\r\n2001:db8:10:2::1 icmp6_seq=3 ttl=64 time=148.583 ms\r\n\r\n\rHCM-FIN-1> "
+    },
+    {
+      "node": "HCM-FIN-1",
+      "command": "ping 10.10.1.65 -c 3 -i 2000 -w 5000",
+      "output": "ping 10.10.1.65 -c 3 -i 2000 -w 5000\r\n\r\n10.10.1.65 icmp_seq=1 timeout\r\n84 bytes from 10.10.1.65 icmp_seq=2 ttl=255 time=195.806 ms\r\n84 bytes from 10.10.1.65 icmp_seq=3 ttl=255 time=90.841 ms\r\n\r\n\rHCM-FIN-1> "
+    },
+    {
+      "node": "HCM-FIN-1",
+      "command": "ping 10.10.1.65 -c 3 -i 2000 -w 5000",
+      "output": "ping 10.10.1.65 -c 3 -i 2000 -w 5000\r\n\r\n84 bytes from 10.10.1.65 icmp_seq=1 ttl=255 time=38.277 ms\r\n84 bytes from 10.10.1.65 icmp_seq=2 ttl=255 time=6.146 ms\r\n84 bytes from 10.10.1.65 icmp_seq=3 ttl=255 time=6.138 ms\r\n\r\n\rHCM-FIN-1> "
+    },
+    {
+      "node": "HCM-FIN-1",
+      "command": "ping 2001:db8:10:2::7 -c 3 -i 2000 -w 5000",
+      "output": "ping 2001:db8:10:2::7 -c 3 -i 2000 -w 5000\r\n\r\n2001:db8:10:2::7 icmp6_seq=1 ttl=64 time=7.154 ms\r\n2001:db8:10:2::7 icmp6_seq=2 ttl=64 time=3.874 ms\r\n\r\n2001:db8:10:2::7 icmp6_seq=3 ttl=64 time=3.506 ms\r\n\r\n\rHCM-FIN-1> "
+    },
+    {
+      "node": "HCM-FIN-1",
+      "command": "ping 10.10.1.71 -c 3 -i 2000 -w 5000",
+      "output": "ping 10.10.1.71 -c 3 -i 2000 -w 5000\r\n\r\n84 bytes from 10.10.1.71 icmp_seq=1 ttl=64 time=3.521 ms\r\n84 bytes from 10.10.1.71 icmp_seq=2 ttl=64 time=3.824 ms\r\n84 bytes from 10.10.1.71 icmp_seq=3 ttl=64 time=3.723 ms\r\n\r\n\rHCM-FIN-1> "
+    },
+    {
+      "node": "HCM-FIN-2",
+      "command": "ping 2001:db8:10:2::1 -c 3 -i 2000 -w 5000",
+      "output": "ping 2001:db8:10:2::1 -c 3 -i 2000 -w 5000\r\n\r\n2001:db8:10:2::1 icmp6_seq=1 ttl=64 time=8.542 ms\r\n2001:db8:10:2::1 icmp6_seq=2 ttl=64 time=5.900 ms\r\n\r\n2001:db8:10:2::1 icmp6_seq=3 ttl=64 time=5.758 ms\r\n\r\n\rHCM-FIN-2> "
+    },
+    {
+      "node": "HCM-FIN-2",
+      "command": "ping 10.10.1.65 -c 3 -i 2000 -w 5000",
+      "output": "ping 10.10.1.65 -c 3 -i 2000 -w 5000\r\n\r\n10.10.1.65 icmp_seq=1 timeout\r\n84 bytes from 10.10.1.65 icmp_seq=2 ttl=255 time=6.140 ms\r\n84 bytes from 10.10.1.65 icmp_seq=3 ttl=255 time=6.153 ms\r\n\r\n\rHCM-FIN-2> "
+    },
+    {
+      "node": "HCM-FIN-2",
+      "command": "ping 10.10.1.65 -c 3 -i 2000 -w 5000",
+      "output": "ping 10.10.1.65 -c 3 -i 2000 -w 5000\r\n\r\n84 bytes from 10.10.1.65 icmp_seq=1 ttl=255 time=5.898 ms\r\n84 bytes from 10.10.1.65 icmp_seq=2 ttl=255 time=5.861 ms\r\n84 bytes from 10.10.1.65 icmp_seq=3 ttl=255 time=5.967 ms\r\n\r\n\rHCM-FIN-2> "
+    },
+    {
+      "node": "HCM-FIN-2",
+      "command": "ping 2001:db8:10:2::6 -c 3 -i 2000 -w 5000",
+      "output": "ping 2001:db8:10:2::6 -c 3 -i 2000 -w 5000\r\n\r\n2001:db8:10:2::6 icmp6_seq=1 ttl=64 time=3.536 ms\r\n2001:db8:10:2::6 icmp6_seq=2 ttl=64 time=3.535 ms\r\n\r\n2001:db8:10:2::6 icmp6_seq=3 ttl=64 time=3.870 ms\r\n\r\n\rHCM-FIN-2> "
+    },
+    {
+      "node": "HCM-FIN-2",
+      "command": "ping 10.10.1.70 -c 3 -i 2000 -w 5000",
+      "output": "ping 10.10.1.70 -c 3 -i 2000 -w 5000\r\n\r\n84 bytes from 10.10.1.70 icmp_seq=1 ttl=64 time=3.916 ms\r\n84 bytes from 10.10.1.70 icmp_seq=2 ttl=64 time=3.744 ms\r\n84 bytes from 10.10.1.70 icmp_seq=3 ttl=64 time=3.686 ms\r\n\r\n\rHCM-FIN-2> "
+    },
+    {
+      "node": "HCM-HOST-VOICE",
+      "command": "ping 203.0.113.10 -c 3 -i 2000 -w 5000",
+      "output": "ping 203.0.113.10 -c 3 -i 2000 -w 5000\r\n\r\n84 bytes from 203.0.113.10 icmp_seq=1 ttl=60 time=175.273 ms\r\n84 bytes from 203.0.113.10 icmp_seq=2 ttl=60 time=16.669 ms\r\n84 bytes from 203.0.113.10 icmp_seq=3 ttl=60 time=16.813 ms\r\n\r\n\rVPCS> "
+    },
+    {
+      "node": "HCM-HOST-VOICE",
+      "command": "ping 2001:db8:ffff:1::a -c 3 -i 2000 -w 5000",
+      "output": "ping 2001:db8:ffff:1::a -c 3 -i 2000 -w 5000\r\n\r\n2001:db8:ffff:1::a icmp6_seq=1 ttl=56 time=55.137 ms\r\n\r\n2001:db8:ffff:1::a icmp6_seq=2 ttl=56 time=17.252 ms\r\n2001:db8:ffff:1::a icmp6_seq=3 ttl=56 time=12.203 ms\r\n\r\n\rVPCS> "
+    },
+    {
+      "node": "HCMC-EDGE-RTR01",
+      "command": "show policy-map interface GigabitEthernet0/2",
+      "output": "show policy-map interface GigabitEthernet0/2\r\n GigabitEthernet0/2 \r\n\r\n  Service-policy input: TVI-LAN-MARK\r\n\r\n    Class-map: TVI-VOICE-SRC (match-all)  \r\n      3 packets, 294 bytes\r\n      5 minute offered rate 0000 bps, drop rate 0000 bps\r\n      Match: access-group name TVI-VOICE-ACL\r\n      QoS Set\r\n        dscp ef\r\n          Packets marked 3\r\n\r\n    Class-map: TVI-VOICE6-SRC (match-all)  \r\n      3 packets, 354 bytes\r\n      5 minute offered rate 0000 bps, drop rate 0000 bps\r\n      Match: access-group name TVI-VOICE6-SRC\r\n      QoS Set\r\n        dscp ef\r\n          Packets marked 3\r\n\r\n    Class-map: class-default (match-any)  \r\n      65 packets, 7362 bytes\r\n      5 minute offered rate 0000 bps, drop rate 0000 bps\r\n      Match: any \r\nHCMC-EDGE-RTR01#"
+    },
+    {
+      "node": "HCMC-EDGE-RTR01",
+      "command": "show policy-map interface GigabitEthernet0/0",
+      "output": "show policy-map interface GigabitEthernet0/0\r\n GigabitEthernet0/0 \r\n\r\n  Service-policy output: TVI-WAN-QOS\r\n\r\n    queue stats for all priority classes:\r\n      Queueing\r\n      queue limit 64 packets\r\n      (queue depth/total drops/no-buffer drops) 0/0/0\r\n      (pkts output/bytes output) 6/648\r\n\r\n    Class-map: TVI-VOICE (match-any)  \r\n      6 packets, 648 bytes\r\n      5 minute offered rate 0000 bps, drop rate 0000 bps\r\n      Match:  dscp ef (46)\r\n        6 packets, 648 bytes\r\n        5 minute rate 0 bps\r\n      Priority: 20% (200000 kbps), burst bytes 5000000, b/w exceed drops: 0\r\n      \r\n\r\n    Class-map: TVI-VIDEO (match-any)  \r\n      0 packets, 0 bytes\r\n      5 minute offered rate 0000 bps, drop rate 0000 bps\r\n      Match:  dscp af31 (26)\r\n        0 packets, 0 bytes\r\n        5 minute rate 0 bps\r\n      Queueing\r\n      queue limit 64 packets\r\n      (queue depth/total drops/no-buffer drops) 0/0/0\r\n      (pkts output/bytes output) 0/0\r\n      bandwidth 25% (250000 kbps)\r\n\r\n    Class-map: class-default (match-any)  \r\n      60 packets, 8528 bytes\r\n      5 minute offered rate 0000 bps, drop rate 0000 bps\r\n      Match: any \r\n      Queueing\r\n      queue limit 64 packets\r\n      (queue depth/total drops/no-buffer drops/flowdrops) 0/0/0/0\r\n      (pkts output/bytes output) 60/8864\r\n      Fair-queue: per-flow queue limit 16 packets\r\nHCMC-EDGE-RTR01#"
+    },
+    {
+      "node": "HCM-HOST-VOICE",
+      "command": "ping 203.0.113.10 -c 8 -i 2000 -w 5000",
+      "output": "ping 203.0.113.10 -c 8 -i 2000 -w 5000\r\n\r\n84 bytes from 203.0.113.10 icmp_seq=1 ttl=60 time=79.188 ms\r\n84 bytes from 203.0.113.10 icmp_seq=2 ttl=60 time=12.768 ms\r\n84 bytes from 203.0.113.10 icmp_seq=3 ttl=60 time=17.397 ms\r\n84 bytes from 203.0.113.10 icmp_seq=4 ttl=60 time=12.182 ms\r\n84 bytes from 203.0.113.10 icmp_seq=5 ttl=60 time=12.661 ms\r\n84 bytes from 203.0.113.10 icmp_seq=6 ttl=60 time=13.073 ms\r\n84 bytes from 203.0.113.10 icmp_seq=7 ttl=60 time=12.158 ms\r\n84 bytes from 203.0.113.10 icmp_seq=8 ttl=60 time=14.341 ms\r\n\r\n\rVPCS> "
+    },
+    {
+      "node": "HCM-HOST-VOICE",
+      "command": "ping 2001:db8:ffff:1::a -c 8 -i 2000 -w 5000",
+      "output": "ping 2001:db8:ffff:1::a -c 8 -i 2000 -w 5000\r\n\r\n2001:db8:ffff:1::a icmp6_seq=1 ttl=56 time=31.718 ms\r\n2001:db8:ffff:1::a icmp6_seq=2 ttl=56 time=11.881 ms\r\n\r\n2001:db8:ffff:1::a icmp6_seq=3 ttl=56 time=11.898 ms\r\n2001:db8:ffff:1::a icmp6_seq=4 ttl=56 time=11.820 ms\r\n\r\n2001:db8:ffff:1::a icmp6_seq=5 ttl=56 time=11.853 ms\r\n\r\n2001:db8:ffff:1::a icmp6_seq=6 ttl=56 time=12.075 ms\r\n2001:db8:ffff:1::a icmp6_seq=7 ttl=56 time=11.809 ms\r\n\r\n2001:db8:ffff:1::a icmp6_seq=8 ttl=56 time=11.678 ms\r\n\r\n\rVPCS> \r\n\rVPCS> "
+    },
+    {
+      "node": "HCMC-EDGE-RTR01",
+      "command": "show policy-map interface GigabitEthernet0/2",
+      "output": "show policy-map interface GigabitEthernet0/2\r\n GigabitEthernet0/2 \r\n\r\n  Service-policy input: TVI-LAN-MARK\r\n\r\n    Class-map: TVI-VOICE-SRC (match-all)  \r\n      11 packets, 1078 bytes\r\n      5 minute offered rate 0000 bps, drop rate 0000 bps\r\n      Match: access-group name TVI-VOICE-ACL\r\n      QoS Set\r\n        dscp ef\r\n          Packets marked 11\r\n\r\n    Class-map: TVI-VOICE6-SRC (match-all)  \r\n      11 packets, 1298 bytes\r\n      5 minute offered rate 0000 bps, drop rate 0000 bps\r\n      Match: access-group name TVI-VOICE6-SRC\r\n      QoS Set\r\n        dscp ef\r\n          Packets marked 11\r\n\r\n    Class-map: class-default (match-any)  \r\n      88 packets, 9496 bytes\r\n      5 minute offered rate 0000 bps, drop rate 0000 bps\r\n      Match: any \r\nHCMC-EDGE-RTR01#"
+    },
+    {
+      "node": "HCMC-EDGE-RTR01",
+      "command": "show policy-map interface GigabitEthernet0/0",
+      "output": "show policy-map interface GigabitEthernet0/0\r\n GigabitEthernet0/0 \r\n\r\n  Service-policy output: TVI-WAN-QOS\r\n\r\n    queue stats for all priority classes:\r\n      Queueing\r\n      queue limit 64 packets\r\n      (queue depth/total drops/no-buffer drops) 0/0/0\r\n      (pkts output/bytes output) 22/2376\r\n\r\n    Class-map: TVI-VOICE (match-any)  \r\n      22 packets, 2376 bytes\r\n      5 minute offered rate 0000 bps, drop rate 0000 bps\r\n      Match:  dscp ef (46)\r\n        22 packets, 2376 bytes\r\n        5 minute rate 0 bps\r\n      Priority: 20% (200000 kbps), burst bytes 5000000, b/w exceed drops: 0\r\n      \r\n\r\n    Class-map: TVI-VIDEO (match-any)  \r\n      0 packets, 0 bytes\r\n      5 minute offered rate 0000 bps, drop rate 0000 bps\r\n      Match:  dscp af31 (26)\r\n        0 packets, 0 bytes\r\n        5 minute rate 0 bps\r\n      Queueing\r\n      queue limit 64 packets\r\n      (queue depth/total drops/no-buffer drops) 0/0/0\r\n      (pkts output/bytes output) 0/0\r\n      bandwidth 25% (250000 kbps)\r\n\r\n    Class-map: class-default (match-any)  \r\n      75 packets, 10888 bytes\r\n      5 minute offered rate 0000 bps, drop rate 0000 bps\r\n      Match: any \r\n      Queueing\r\n      queue limit 64 packets\r\n      (queue depth/total drops/no-buffer drops/flowdrops) 0/0/0/0\r\n      (pkts output/bytes output) 75/11280\r\n      Fair-queue: per-flow queue limit 16 packets\r\nHCMC-EDGE-RTR01#"
+    },
+    {
+      "node": "HCM-HOST-VOICE",
+      "command": "ping 203.0.113.10 -c 3 -i 2000 -w 5000",
+      "output": "ping 203.0.113.10 -c 3 -i 2000 -w 5000\r\n\r\n*10.10.32.2 icmp_seq=1 ttl=255 time=15.800 ms (ICMP type:3, code:1, Destination host unreachable)\r\n*10.10.32.2 icmp_seq=2 ttl=255 time=10.239 ms (ICMP type:3, code:1, Destination host unreachable)\r\n*10.10.32.2 icmp_seq=3 ttl=255 time=9.002 ms (ICMP type:3, code:1, Destination host unreachable)\r\n\r\n\rVPCS> "
+    },
+    {
+      "node": "HCM-HOST-VOICE",
+      "command": "ping 203.0.113.10 -c 3 -i 2000 -w 5000",
+      "output": "ping 203.0.113.10 -c 3 -i 2000 -w 5000\r\n\r\n*10.10.32.2 icmp_seq=1 ttl=255 time=8.398 ms (ICMP type:3, code:1, Destination host unreachable)\r\n*10.10.32.2 icmp_seq=2 ttl=255 time=9.434 ms (ICMP type:3, code:1, Destination host unreachable)\r\n*10.10.32.2 icmp_seq=3 ttl=255 time=9.113 ms (ICMP type:3, code:1, Destination host unreachable)\r\n\r\n\rVPCS> "
+    },
+    {
+      "node": "HCM-HOST-VOICE",
+      "command": "ping 203.0.113.10 -c 3 -i 2000 -w 5000",
+      "output": "ping 203.0.113.10 -c 3 -i 2000 -w 5000\r\n\r\n84 bytes from 203.0.113.10 icmp_seq=1 ttl=59 time=62.169 ms\r\n84 bytes from 203.0.113.10 icmp_seq=2 ttl=59 time=18.507 ms\r\n84 bytes from 203.0.113.10 icmp_seq=3 ttl=59 time=17.640 ms\r\n\r\n\rVPCS> "
+    },
+    {
+      "node": "HCM-HOST-VOICE",
+      "command": "ping 2001:db8:ffff:1::a -c 3 -i 2000 -w 5000",
+      "output": "ping 2001:db8:ffff:1::a -c 3 -i 2000 -w 5000\r\n\r\n2001:db8:ffff:1::a icmp6_seq=1 timeout\r\n\r\n\r\n2001:db8:ffff:1::a icmp6_seq=2 timeout\r\n\r\n2001:db8:ffff:1::a icmp6_seq=3 ttl=54 time=22.614 ms\r\n\r\n\rVPCS> \r\n\rVPCS> "
+    },
+    {
+      "node": "HCM-HOST-VOICE",
+      "command": "ping 2001:db8:ffff:1::a -c 3 -i 2000 -w 5000",
+      "output": "ping 2001:db8:ffff:1::a -c 3 -i 2000 -w 5000\r\n\r\n2001:db8:ffff:1::a icmp6_seq=1 ttl=54 time=37.248 ms\r\n2001:db8:ffff:1::a icmp6_seq=2 ttl=54 time=14.294 ms\r\n\r\n2001:db8:ffff:1::a icmp6_seq=3 ttl=54 time=13.546 ms\r\n\r\n\rVPCS> "
+    },
+    {
+      "node": "HCMC-EDGE-RTR02",
+      "command": "show policy-map interface GigabitEthernet0/2",
+      "output": "show policy-map interface GigabitEthernet0/2\r\n GigabitEthernet0/2 \r\n\r\n  Service-policy input: TVI-LAN-MARK\r\n\r\n    Class-map: TVI-VOICE-SRC (match-all)  \r\n      3 packets, 294 bytes\r\n      5 minute offered rate 0000 bps, drop rate 0000 bps\r\n      Match: access-group name TVI-VOICE-ACL\r\n      QoS Set\r\n        dscp ef\r\n          Packets marked 3\r\n\r\n    Class-map: TVI-VOICE6-SRC (match-all)  \r\n      6 packets, 708 bytes\r\n      5 minute offered rate 0000 bps, drop rate 0000 bps\r\n      Match: access-group name TVI-VOICE6-SRC\r\n      QoS Set\r\n        dscp ef\r\n          Packets marked 6\r\n\r\n    Class-map: class-default (match-any)  \r\n      54 packets, 6660 bytes\r\n      5 minute offered rate 0000 bps, drop rate 0000 bps\r\n      Match: any \r\nHCMC-EDGE-RTR02#"
+    },
+    {
+      "node": "HCMC-EDGE-RTR02",
+      "command": "show policy-map interface GigabitEthernet0/1",
+      "output": "show policy-map interface GigabitEthernet0/1\r\n GigabitEthernet0/1 \r\n\r\n  Service-policy output: TVI-WAN-QOS\r\n\r\n    queue stats for all priority classes:\r\n      Queueing\r\n      queue limit 64 packets\r\n      (queue depth/total drops/no-buffer drops) 0/0/0\r\n      (pkts output/bytes output) 9/1002\r\n\r\n    Class-map: TVI-VOICE (match-any)  \r\n      9 packets, 1002 bytes\r\n      5 minute offered rate 0000 bps, drop rate 0000 bps\r\n      Match:  dscp ef (46)\r\n        9 packets, 1002 bytes\r\n        5 minute rate 0 bps\r\n      Priority: 20% (200000 kbps), burst bytes 5000000, b/w exceed drops: 0\r\n      \r\n\r\n    Class-map: TVI-VIDEO (match-any)  \r\n      0 packets, 0 bytes\r\n      5 minute offered rate 0000 bps, drop rate 0000 bps\r\n      Match:  dscp af31 (26)\r\n        0 packets, 0 bytes\r\n        5 minute rate 0 bps\r\n      Queueing\r\n      queue limit 64 packets\r\n      (queue depth/total drops/no-buffer drops) 0/0/0\r\n      (pkts output/bytes output) 0/0\r\n      bandwidth 25% (250000 kbps)\r\n\r\n    Class-map: class-default (match-any)  \r\n      70 packets, 10157 bytes\r\n      5 minute offered rate 1000 bps, drop rate 0000 bps\r\n      Match: any \r\n      Queueing\r\n      queue limit 64 packets\r\n      (queue depth/total drops/no-buffer drops/flowdrops) 0/0/0/0\r\n      (pkts output/bytes output) 70/10535\r\n      Fair-queue: per-flow queue limit 16 packets\r\nHCMC-EDGE-RTR02#"
+    },
+    {
+      "node": "HCM-HOST-VOICE",
+      "command": "ping 203.0.113.10 -c 8 -i 2000 -w 5000",
+      "output": "ping 203.0.113.10 -c 8 -i 2000 -w 5000\r\n\r\n84 bytes from 203.0.113.10 icmp_seq=1 ttl=59 time=136.863 ms\r\n84 bytes from 203.0.113.10 icmp_seq=2 ttl=59 time=13.869 ms\r\n84 bytes from 203.0.113.10 icmp_seq=3 ttl=59 time=14.205 ms\r\n84 bytes from 203.0.113.10 icmp_seq=4 ttl=59 time=14.321 ms\r\n84 bytes from 203.0.113.10 icmp_seq=5 ttl=59 time=14.484 ms\r\n84 bytes from 203.0.113.10 icmp_seq=6 ttl=59 time=14.441 ms\r\n84 bytes from 203.0.113.10 icmp_seq=7 ttl=59 time=13.988 ms\r\n84 bytes from 203.0.113.10 icmp_seq=8 ttl=59 time=14.482 ms\r\n\r\n\rVPCS> "
+    },
+    {
+      "node": "HCM-HOST-VOICE",
+      "command": "ping 2001:db8:ffff:1::a -c 8 -i 2000 -w 5000",
+      "output": "ping 2001:db8:ffff:1::a -c 8 -i 2000 -w 5000\r\n\r\n2001:db8:ffff:1::a icmp6_seq=1 ttl=54 time=13.786 ms\r\n2001:db8:ffff:1::a icmp6_seq=2 ttl=54 time=13.632 ms\r\n\r\n2001:db8:ffff:1::a icmp6_seq=3 ttl=54 time=13.768 ms\r\n\r\n2001:db8:ffff:1::a icmp6_seq=4 ttl=54 time=13.293 ms\r\n\r\n2001:db8:ffff:1::a icmp6_seq=5 ttl=54 time=13.963 ms\r\n2001:db8:ffff:1::a icmp6_seq=6 ttl=54 time=13.872 ms\r\n\r\n2001:db8:ffff:1::a icmp6_seq=7 ttl=54 time=13.527 ms\r\n\r\n2001:db8:ffff:1::a icmp6_seq=8 ttl=54 time=14.141 ms\r\n\r\n\rVPCS> \r\n\rVPCS> "
+    },
+    {
+      "node": "HCMC-EDGE-RTR02",
+      "command": "show policy-map interface GigabitEthernet0/2",
+      "output": "show policy-map interface GigabitEthernet0/2\r\n GigabitEthernet0/2 \r\n\r\n  Service-policy input: TVI-LAN-MARK\r\n\r\n    Class-map: TVI-VOICE-SRC (match-all)  \r\n      11 packets, 1078 bytes\r\n      5 minute offered rate 0000 bps, drop rate 0000 bps\r\n      Match: access-group name TVI-VOICE-ACL\r\n      QoS Set\r\n        dscp ef\r\n          Packets marked 11\r\n\r\n    Class-map: TVI-VOICE6-SRC (match-all)  \r\n      14 packets, 1652 bytes\r\n      5 minute offered rate 0000 bps, drop rate 0000 bps\r\n      Match: access-group name TVI-VOICE6-SRC\r\n      QoS Set\r\n        dscp ef\r\n          Packets marked 14\r\n\r\n    Class-map: class-default (match-any)  \r\n      66 packets, 7788 bytes\r\n      5 minute offered rate 0000 bps, drop rate 0000 bps\r\n      Match: any \r\nHCMC-EDGE-RTR02#"
+    },
+    {
+      "node": "HCMC-EDGE-RTR02",
+      "command": "show policy-map interface GigabitEthernet0/1",
+      "output": "show policy-map interface GigabitEthernet0/1\r\n GigabitEthernet0/1 \r\n\r\n  Service-policy output: TVI-WAN-QOS\r\n\r\n    queue stats for all priority classes:\r\n      Queueing\r\n      queue limit 64 packets\r\n      (queue depth/total drops/no-buffer drops) 0/0/0\r\n      (pkts output/bytes output) 25/2730\r\n\r\n    Class-map: TVI-VOICE (match-any)  \r\n      25 packets, 2730 bytes\r\n      5 minute offered rate 0000 bps, drop rate 0000 bps\r\n      Match:  dscp ef (46)\r\n        25 packets, 2730 bytes\r\n        5 minute rate 0 bps\r\n      Priority: 20% (200000 kbps), burst bytes 5000000, b/w exceed drops: 0\r\n      \r\n\r\n    Class-map: TVI-VIDEO (match-any)  \r\n      0 packets, 0 bytes\r\n      5 minute offered rate 0000 bps, drop rate 0000 bps\r\n      Match:  dscp af31 (26)\r\n        0 packets, 0 bytes\r\n        5 minute rate 0 bps\r\n      Queueing\r\n      queue limit 64 packets\r\n      (queue depth/total drops/no-buffer drops) 0/0/0\r\n      (pkts output/bytes output) 0/0\r\n      bandwidth 25% (250000 kbps)\r\n\r\n    Class-map: class-default (match-any)  \r\n      88 packets, 14703 bytes\r\n      5 minute offered rate 1000 bps, drop rate 0000 bps\r\n      Match: any \r\n      Queueing\r\n      queue limit 64 packets\r\n      (queue depth/total drops/no-buffer drops/flowdrops) 0/0/0/0\r\n      (pkts output/bytes output) 88/15151\r\n      Fair-queue: per-flow queue limit 16 packets\r\nHCMC-EDGE-RTR02#"
+    },
+    {
+      "node": "HCM-FIN-1",
+      "command": "ping 2001:db8:20:1::a -c 3 -i 2000 -w 5000",
+      "output": "ping 2001:db8:20:1::a -c 3 -i 2000 -w 5000\r\n\r\n*2001:db8:10:2::2 icmp6_seq=1 ttl=64 time=36.162 ms (ICMP type:1, code:0, No route to destination)\r\n*2001:db8:10:2::2 icmp6_seq=2 ttl=64 time=14.319 ms (ICMP type:1, code:0, No route to destination)\r\n\r\n\r\n*2001:db8:10:2::2 icmp6_seq=3 ttl=64 time=29.481 ms (ICMP type:1, code:0, No route to destination)\r\n\r\n\rHCM-FIN-1> "
+    },
+    {
+      "node": "HCM-FIN-1",
+      "command": "ping 2001:db8:20:1::a -c 3 -i 2000 -w 5000",
+      "output": "ping 2001:db8:20:1::a -c 3 -i 2000 -w 5000\r\n\r\n*2001:db8:10:2::2 icmp6_seq=1 ttl=64 time=11.116 ms (ICMP type:1, code:0, No route to destination)\r\n\r\n*2001:db8:10:2::2 icmp6_seq=2 ttl=64 time=10.778 ms (ICMP type:1, code:0, No route to destination)\r\n*2001:db8:10:2::2 icmp6_seq=3 ttl=64 time=9.503 ms (ICMP type:1, code:0, No route to destination)\r\n\r\n\rHCM-FIN-1> "
+    },
+    {
+      "node": "HCM-FIN-1",
+      "command": "ping 2001:db8:20:1::a -c 3 -i 2000 -w 5000",
+      "output": "ping 2001:db8:20:1::a -c 3 -i 2000 -w 5000\r\n\r\n2001:db8:20:1::a icmp6_seq=1 ttl=54 time=671.073 ms\r\n\r\n2001:db8:20:1::a icmp6_seq=2 ttl=54 time=466.672 ms\r\n\r\n2001:db8:20:1::a icmp6_seq=3 ttl=54 time=516.636 ms\r\n\r\n\rHCM-FIN-1> "
+    },
+    {
+      "node": "HCM-FIN-1",
+      "command": "ping 10.20.20.10 -c 3 -i 2000 -w 5000",
+      "output": "ping 10.20.20.10 -c 3 -i 2000 -w 5000\r\n\r\n10.20.20.10 icmp_seq=1 timeout\r\n\r\n84 bytes from 10.20.20.10 icmp_seq=2 ttl=59 time=603.598 ms\r\n84 bytes from 10.20.20.10 icmp_seq=3 ttl=59 time=553.891 ms\r\n\r\n\rHCM-FIN-1> "
+    },
+    {
+      "node": "HCM-FIN-1",
+      "command": "ping 10.20.20.10 -c 3 -i 2000 -w 5000",
+      "output": "ping 10.20.20.10 -c 3 -i 2000 -w 5000\r\n\r\n84 bytes from 10.20.20.10 icmp_seq=1 ttl=59 time=60.464 ms\r\n84 bytes from 10.20.20.10 icmp_seq=2 ttl=59 time=32.850 ms\r\n84 bytes from 10.20.20.10 icmp_seq=3 ttl=59 time=32.222 ms\r\n\r\n\rHCM-FIN-1> "
+    },
+    {
+      "node": "HN-HOST-RND",
+      "command": "ping 2001:db8:10:2::6 -c 3 -i 2000 -w 5000",
+      "output": "ping 2001:db8:10:2::6 -c 3 -i 2000 -w 5000\r\n\r\n2001:db8:10:2::6 icmp6_seq=1 ttl=54 time=63.491 ms\r\n\r\n2001:db8:10:2::6 icmp6_seq=2 ttl=54 time=33.043 ms\r\n\r\n2001:db8:10:2::6 icmp6_seq=3 ttl=54 time=32.406 ms\r\n\r\n\rHN-HOST-RND> "
+    },
+    {
+      "node": "HN-HOST-RND",
+      "command": "ping 10.10.1.70 -c 3 -i 2000 -w 5000",
+      "output": "ping 10.10.1.70 -c 3 -i 2000 -w 5000\r\n\r\n84 bytes from 10.10.1.70 icmp_seq=1 ttl=59 time=31.969 ms\r\n84 bytes from 10.10.1.70 icmp_seq=2 ttl=59 time=31.344 ms\r\n84 bytes from 10.10.1.70 icmp_seq=3 ttl=59 time=30.509 ms\r\n\r\n\rHN-HOST-RND> "
+    },
+    {
+      "node": "HCMC-EDGE-RTR01",
+      "command": "show policy-map interface GigabitEthernet0/0",
+      "output": "show policy-map interface GigabitEthernet0/0\r\n GigabitEthernet0/0 \r\n\r\n  Service-policy output: TVI-WAN-QOS\r\n\r\n    queue stats for all priority classes:\r\n      Queueing\r\n      queue limit 64 packets\r\n      (queue depth/total drops/no-buffer drops) 0/0/0\r\n      (pkts output/bytes output) 0/0\r\n\r\n    Class-map: TVI-VOICE (match-any)  \r\n      0 packets, 0 bytes\r\n      5 minute offered rate 0000 bps, drop rate 0000 bps\r\n      Match:  dscp ef (46)\r\n        0 packets, 0 bytes\r\n        5 minute rate 0 bps\r\n      Priority: 20% (200000 kbps), burst bytes 5000000, b/w exceed drops: 0\r\n      \r\n\r\n    Class-map: TVI-VIDEO (match-any)  \r\n      0 packets, 0 bytes\r\n      5 minute offered rate 0000 bps, drop rate 0000 bps\r\n      Match:  dscp af31 (26)\r\n        0 packets, 0 bytes\r\n        5 minute rate 0 bps\r\n      Queueing\r\n      queue limit 64 packets\r\n      (queue depth/total drops/no-buffer drops) 0/0/0\r\n      (pkts output/bytes output) 0/0\r\n      bandwidth 25% (250000 kbps)\r\n\r\n    Class-map: class-default (match-any)  \r\n      159 packets, 25590 bytes\r\n      5 minute offered rate 1000 bps, drop rate 0000 bps\r\n      Match: any \r\n      Queueing\r\n      queue limit 64 packets\r\n      (queue depth/total drops/no-buffer drops/flowdrops) 0/0/0/0\r\n      (pkts output/bytes output) 159/26038\r\n      Fair-queue: per-flow queue limit 16 packets\r\nHCMC-EDGE-RTR01#"
+    },
+    {
+      "node": "HCM-HOST-VOICE",
+      "command": "ping 2001:db8:20:1::a -c 5 -i 2000 -w 5000",
+      "output": "ping 2001:db8:20:1::a -c 5 -i 2000 -w 5000\r\n\r\n2001:db8:20:1::a icmp6_seq=1 ttl=54 time=41.554 ms\r\n\r\n2001:db8:20:1::a icmp6_seq=2 ttl=54 time=36.261 ms\r\n\r\n2001:db8:20:1::a icmp6_seq=3 ttl=54 time=34.250 ms\r\n\r\n2001:db8:20:1::a icmp6_seq=4 ttl=54 time=32.917 ms\r\n\r\n2001:db8:20:1::a icmp6_seq=5 ttl=54 time=32.918 ms\r\n\r\n\rVPCS> \r\n\rVPCS> "
+    },
+    {
+      "node": "HCMC-EDGE-RTR01",
+      "command": "show policy-map interface GigabitEthernet0/0",
+      "output": "show policy-map interface GigabitEthernet0/0\r\n GigabitEthernet0/0 \r\n\r\n  Service-policy output: TVI-WAN-QOS\r\n\r\n    queue stats for all priority classes:\r\n      Queueing\r\n      queue limit 64 packets\r\n      (queue depth/total drops/no-buffer drops) 0/0/0\r\n      (pkts output/bytes output) 5/910\r\n\r\n    Class-map: TVI-VOICE (match-any)  \r\n      5 packets, 910 bytes\r\n      5 minute offered rate 0000 bps, drop rate 0000 bps\r\n      Match:  dscp ef (46)\r\n        5 packets, 910 bytes\r\n        5 minute rate 0 bps\r\n      Priority: 20% (200000 kbps), burst bytes 5000000, b/w exceed drops: 0\r\n      \r\n\r\n    Class-map: TVI-VIDEO (match-any)  \r\n      0 packets, 0 bytes\r\n      5 minute offered rate 0000 bps, drop rate 0000 bps\r\n      Match:  dscp af31 (26)\r\n        0 packets, 0 bytes\r\n        5 minute rate 0 bps\r\n      Queueing\r\n      queue limit 64 packets\r\n      (queue depth/total drops/no-buffer drops) 0/0/0\r\n      (pkts output/bytes output) 0/0\r\n      bandwidth 25% (250000 kbps)\r\n\r\n    Class-map: class-default (match-any)  \r\n      171 packets, 27597 bytes\r\n      5 minute offered rate 0000 bps, drop rate 0000 bps\r\n      Match: any \r\n      Queueing\r\n      queue limit 64 packets\r\n      (queue depth/total drops/no-buffer drops/flowdrops) 0/0/0/0\r\n      (pkts output/bytes output) 171/28073\r\n      Fair-queue: per-flow queue limit 16 packets\r\nHCMC-EDGE-RTR01#"
+    },
+    {
+      "node": "HCMC-EDGE-RTR01",
+      "command": "show policy-map interface GigabitEthernet0/0",
+      "output": "show policy-map interface GigabitEthernet0/0\r\n GigabitEthernet0/0 \r\n\r\n  Service-policy output: TVI-WAN-QOS\r\n\r\n    queue stats for all priority classes:\r\n      Queueing\r\n      queue limit 64 packets\r\n      (queue depth/total drops/no-buffer drops) 0/0/0\r\n      (pkts output/bytes output) 5/910\r\n\r\n    Class-map: TVI-VOICE (match-any)  \r\n      5 packets, 910 bytes\r\n      5 minute offered rate 0000 bps, drop rate 0000 bps\r\n      Match:  dscp ef (46)\r\n        5 packets, 910 bytes\r\n        5 minute rate 0 bps\r\n      Priority: 20% (200000 kbps), burst bytes 5000000, b/w exceed drops: 0\r\n      \r\n\r\n    Class-map: TVI-VIDEO (match-any)  \r\n      0 packets, 0 bytes\r\n      5 minute offered rate 0000 bps, drop rate 0000 bps\r\n      Match:  dscp af31 (26)\r\n        0 packets, 0 bytes\r\n        5 minute rate 0 bps\r\n      Queueing\r\n      queue limit 64 packets\r\n      (queue depth/total drops/no-buffer drops) 0/0/0\r\n      (pkts output/bytes output) 0/0\r\n      bandwidth 25% (250000 kbps)\r\n\r\n    Class-map: class-default (match-any)  \r\n      171 packets, 27597 bytes\r\n      5 minute offered rate 0000 bps, drop rate 0000 bps\r\n      Match: any \r\n      Queueing\r\n      queue limit 64 packets\r\n      (queue depth/total drops/no-buffer drops/flowdrops) 0/0/0/0\r\n      (pkts output/bytes output) 171/28073\r\n      Fair-queue: per-flow queue limit 16 packets\r\nHCMC-EDGE-RTR01#"
+    },
+    {
+      "node": "HCM-HOST-VOICE",
+      "command": "ping 10.20.20.10 -c 5 -i 2000 -w 5000",
+      "output": "ping 10.20.20.10 -c 5 -i 2000 -w 5000\r\n\r\n84 bytes from 10.20.20.10 icmp_seq=1 ttl=59 time=33.758 ms\r\n84 bytes from 10.20.20.10 icmp_seq=2 ttl=59 time=43.707 ms\r\n84 bytes from 10.20.20.10 icmp_seq=3 ttl=59 time=32.639 ms\r\n84 bytes from 10.20.20.10 icmp_seq=4 ttl=59 time=44.681 ms\r\n84 bytes from 10.20.20.10 icmp_seq=5 ttl=59 time=31.639 ms\r\n\r\n\rVPCS> "
+    },
+    {
+      "node": "HCMC-EDGE-RTR01",
+      "command": "show policy-map interface GigabitEthernet0/0",
+      "output": "show policy-map interface GigabitEthernet0/0\r\n GigabitEthernet0/0 \r\n\r\n  Service-policy output: TVI-WAN-QOS\r\n\r\n    queue stats for all priority classes:\r\n      Queueing\r\n      queue limit 64 packets\r\n      (queue depth/total drops/no-buffer drops) 0/0/0\r\n      (pkts output/bytes output) 10/1740\r\n\r\n    Class-map: TVI-VOICE (match-any)  \r\n      10 packets, 1740 bytes\r\n      5 minute offered rate 0000 bps, drop rate 0000 bps\r\n      Match:  dscp ef (46)\r\n        10 packets, 1740 bytes\r\n        5 minute rate 0 bps\r\n      Priority: 20% (200000 kbps), burst bytes 5000000, b/w exceed drops: 0\r\n      \r\n\r\n    Class-map: TVI-VIDEO (match-any)  \r\n      0 packets, 0 bytes\r\n      5 minute offered rate 0000 bps, drop rate 0000 bps\r\n      Match:  dscp af31 (26)\r\n        0 packets, 0 bytes\r\n        5 minute rate 0 bps\r\n      Queueing\r\n      queue limit 64 packets\r\n      (queue depth/total drops/no-buffer drops) 0/0/0\r\n      (pkts output/bytes output) 0/0\r\n      bandwidth 25% (250000 kbps)\r\n\r\n    Class-map: class-default (match-any)  \r\n      177 packets, 28778 bytes\r\n      5 minute offered rate 0000 bps, drop rate 0000 bps\r\n      Match: any \r\n      Queueing\r\n      queue limit 64 packets\r\n      (queue depth/total drops/no-buffer drops/flowdrops) 0/0/0/0\r\n      (pkts output/bytes output) 177/29268\r\n      Fair-queue: per-flow queue limit 16 packets\r\nHCMC-EDGE-RTR01#"
+    },
+    {
+      "node": "HCMC-EDGE-RTR01",
+      "command": "show bgp ipv6 unicast summary",
+      "output": "show bgp ipv6 unicast summary\r\nBGP router identifier 10.10.255.11, local AS number 65110\r\nBGP table version is 4, main routing table version 4\r\n3 network entries using 504 bytes of memory\r\n3 path entries using 324 bytes of memory\r\n3/3 BGP path/bestpath attribute entries using 480 bytes of memory\r\n2 BGP AS-PATH entries using 48 bytes of memory\r\n0 BGP route-map cache entries using 0 bytes of memory\r\n0 BGP filter-list cache entries using 0 bytes of memory\r\nBGP using 1356 total bytes of memory\r\nBGP activity 18/0 prefixes, 18/0 paths, scan interval 60 secs\r\n\r\nNeighbor        V           AS MsgRcvd MsgSent   TblVer  InQ OutQ Up/Down  State/PfxRcd\r\n2001:DB8:100:10C::2\r\n                4        65120       7       7        4    0    0 00:01:50        1\r\n2001:DB8:100:10D::2\r\n                4        65130       0       0        1    0    0 never    Idle\r\n2001:DB8:101:10::2\r\n                4        65001      10       8        4    0    0 00:04:03        1\r\nHCMC-EDGE-RTR01#"
+    },
+    {
+      "node": "HCMC-EDGE-RTR01",
+      "command": "show crypto ipsec sa",
+      "output": "show crypto ipsec sa\r\n\r\ninterface: Tunnel12\r\n    Crypto map tag: Tunnel12-head-0, local addr 192.0.2.2\r\n\r\n   protected vrf: (none)\r\n   local  ident (addr/mask/prot/port): (192.0.2.2/255.255.255.255/47/0)\r\n   remote ident (addr/mask/prot/port): (192.0.2.6/255.255.255.255/47/0)\r\n   current_peer 192.0.2.6 port 500\r\n     PERMIT, flags={origin_is_acl,}\r\n    #pkts encaps: 77, #pkts encrypt: 77, #pkts digest: 77\r\n    #pkts decaps: 76, #pkts decrypt: 76, #pkts verify: 76\r\n    #pkts compressed: 0, #pkts decompressed: 0\r\n    #pkts not compressed: 0, #pkts compr. failed: 0\r\n    #pkts not decompressed: 0, #pkts decompress failed: 0\r\n    #send errors 0, #recv errors 0\r\n\r\n     local crypto endpt.: 192.0.2.2, remote crypto endpt.: 192.0.2.6\r\n     plaintext mtu 1458, path mtu 1500, ip mtu 1500, ip mtu idb GigabitEthernet0/0\r\n     current outbound spi: 0xED579BD1(3981941713)\r\n     PFS (Y/N): N, DH group: none\r\n\r\n     inbound esp sas:\r\n      spi: 0xCA3EB750(3393107792)\r\n        transform: esp-256-aes esp-sha-hmac ,\r\n        in use settings ={Transport, }\r\n        conn id: 3, flow_id: SW:3, sibling_flags 80000000, crypto map: Tunnel12-head-0\r\n        sa timing: remaining key lifetime (k/sec): (4318488/3484)\r\n        IV size: 16 bytes\r\n        replay detection support: Y\r\n        Status: ACTIVE(ACTIVE)\r\n\r\n     inbound ah sas:\r\n\r\n     inbound pcp sas:\r\n\r\n     outbound esp sas:\r\n      spi: 0xED579BD1(3981941713)\r\n        transform: esp-256-aes esp-sha-hmac ,\r\n        in use settings ={Transport, }\r\n        conn id: 4, flow_id: SW:4, sibling_flags 80000000, crypto map: Tunnel12-head-0\r\n        sa timing: remaining key lifetime (k/sec): (4318488/3484)\r\n        IV size: 16 bytes\r\n        replay detection support: Y\r\n        Status: ACTIVE(ACTIVE)\r\n\r\n     outbound ah sas:\r\n\r\n     outbound pcp sas:\r\n\r\ninterface: Tunnel13\r\n    Crypto map tag: Tunnel13-head-0, local addr 192.0.2.2\r\n\r\n   protected vrf: (none)\r\n   local  ident (addr/mask/prot/port): (192.0.2.2/255.255.255.255/47/0)\r\n   remote ident (addr/mask/prot/port): (192.0.2.10/255.255.255.255/47/0)\r\n   current_peer 192.0.2.10 port 500\r\n     PERMIT, flags={origin_is_acl,}\r\n    #pkts encaps: 0, #pkts encrypt: 0, #pkts digest: 0\r\n    #pkts decaps: 0, #pkts decrypt: 0, #pkts verify: 0\r\n    #pkts compressed: 0, #pkts decompressed: 0\r\n    #pkts not compressed: 0, #pkts compr. failed: 0\r\n    #pkts not decompressed: 0, #pkts decompress failed: 0\r\n    #send errors 0, #recv errors 0\r\n\r\n     local crypto endpt.: 192.0.2.2, remote crypto endpt.: 192.0.2.10\r\n     plaintext mtu 1500, path mtu 1500, ip mtu 1500, ip mtu idb GigabitEthernet0/0\r\n     current outbound spi: 0x0(0)\r\n     PFS (Y/N): N, DH group: none\r\n\r\n     inbound esp sas:\r\n\r\n     inbound ah sas:\r\n\r\n     inbound pcp sas:\r\n\r\n     outbound esp sas:\r\n\r\n     outbound ah sas:\r\n\r\n     outbound pcp sas:\r\nHCMC-EDGE-RTR01#"
+    },
+    {
+      "node": "HANOI-EDGE-RTR01",
+      "command": "show bgp ipv6 unicast summary",
+      "output": "show bgp ipv6 unicast summary\r\nBGP router identifier 10.20.255.15, local AS number 65120\r\nBGP table version is 4, main routing table version 4\r\n3 network entries using 504 bytes of memory\r\n3 path entries using 324 bytes of memory\r\n3/3 BGP path/bestpath attribute entries using 480 bytes of memory\r\n2 BGP AS-PATH entries using 48 bytes of memory\r\n0 BGP route-map cache entries using 0 bytes of memory\r\n0 BGP filter-list cache entries using 0 bytes of memory\r\nBGP using 1356 total bytes of memory\r\nBGP activity 16/3 prefixes, 16/3 paths, scan interval 60 secs\r\n\r\nNeighbor        V           AS MsgRcvd MsgSent   TblVer  InQ OutQ Up/Down  State/PfxRcd\r\n2001:DB8:100:10C::1\r\n                4        65110       7       7        4    0    0 00:01:58        1\r\n2001:DB8:100:117::2\r\n                4        65130       0       0        1    0    0 never    Idle\r\n2001:DB8:101:20::2\r\n                4        65001      12       8        4    0    0 00:04:01        1\r\nHANOI-EDGE-RTR01#"
+    },
+    {
+      "node": "HANOI-EDGE-RTR01",
+      "command": "show crypto ipsec sa",
+      "output": "show crypto ipsec sa\r\n\r\ninterface: Tunnel12\r\n    Crypto map tag: Tunnel12-head-0, local addr 192.0.2.6\r\n\r\n   protected vrf: (none)\r\n   local  ident (addr/mask/prot/port): (192.0.2.6/255.255.255.255/47/0)\r\n   remote ident (addr/mask/prot/port): (192.0.2.2/255.255.255.255/47/0)\r\n   current_peer 192.0.2.2 port 500\r\n     PERMIT, flags={origin_is_acl,}\r\n    #pkts encaps: 76, #pkts encrypt: 76, #pkts digest: 76\r\n    #pkts decaps: 77, #pkts decrypt: 77, #pkts verify: 77\r\n    #pkts compressed: 0, #pkts decompressed: 0\r\n    #pkts not compressed: 0, #pkts compr. failed: 0\r\n    #pkts not decompressed: 0, #pkts decompress failed: 0\r\n    #send errors 0, #recv errors 0\r\n\r\n     local crypto endpt.: 192.0.2.6, remote crypto endpt.: 192.0.2.2\r\n     plaintext mtu 1458, path mtu 1500, ip mtu 1500, ip mtu idb GigabitEthernet0/0\r\n     current outbound spi: 0xCA3EB750(3393107792)\r\n     PFS (Y/N): N, DH group: none\r\n\r\n     inbound esp sas:\r\n      spi: 0xED579BD1(3981941713)\r\n        transform: esp-256-aes esp-sha-hmac ,\r\n        in use settings ={Transport, }\r\n        conn id: 4, flow_id: SW:4, sibling_flags 80000000, crypto map: Tunnel12-head-0\r\n        sa timing: remaining key lifetime (k/sec): (4332057/3477)\r\n        IV size: 16 bytes\r\n        replay detection support: Y\r\n        Status: ACTIVE(ACTIVE)\r\n\r\n     inbound ah sas:\r\n\r\n     inbound pcp sas:\r\n\r\n     outbound esp sas:\r\n      spi: 0xCA3EB750(3393107792)\r\n        transform: esp-256-aes esp-sha-hmac ,\r\n        in use settings ={Transport, }\r\n        conn id: 3, flow_id: SW:3, sibling_flags 80000000, crypto map: Tunnel12-head-0\r\n        sa timing: remaining key lifetime (k/sec): (4332057/3477)\r\n        IV size: 16 bytes\r\n        replay detection support: Y\r\n        Status: ACTIVE(ACTIVE)\r\n\r\n     outbound ah sas:\r\n\r\n     outbound pcp sas:\r\n\r\ninterface: Tunnel23\r\n    Crypto map tag: Tunnel23-head-0, local addr 192.0.2.6\r\n\r\n   protected vrf: (none)\r\n   local  ident (addr/mask/prot/port): (192.0.2.6/255.255.255.255/47/0)\r\n   remote ident (addr/mask/prot/port): (192.0.2.10/255.255.255.255/47/0)\r\n   current_peer 192.0.2.10 port 500\r\n     PERMIT, flags={origin_is_acl,}\r\n    #pkts encaps: 0, #pkts encrypt: 0, #pkts digest: 0\r\n    #pkts decaps: 0, #pkts decrypt: 0, #pkts verify: 0\r\n    #pkts compressed: 0, #pkts decompressed: 0\r\n    #pkts not compressed: 0, #pkts compr. failed: 0\r\n    #pkts not decompressed: 0, #pkts decompress failed: 0\r\n    #send errors 0, #recv errors 0\r\n\r\n     local crypto endpt.: 192.0.2.6, remote crypto endpt.: 192.0.2.10\r\n     plaintext mtu 1500, path mtu 1500, ip mtu 1500, ip mtu idb GigabitEthernet0/0\r\n     current outbound spi: 0x0(0)\r\n     PFS (Y/N): N, DH group: none\r\n\r\n     inbound esp sas:\r\n\r\n     inbound ah sas:\r\n\r\n     inbound pcp sas:\r\n\r\n     outbound esp sas:\r\n\r\n     outbound ah sas:\r\n\r\n     outbound pcp sas:\r\nHANOI-EDGE-RTR01#"
+    },
+    {
+      "node": "HCM-FIN-1",
+      "command": "ping 2001:db8:30:1::a -c 3 -i 2000 -w 5000",
+      "output": "ping 2001:db8:30:1::a -c 3 -i 2000 -w 5000\r\n\r\n*2001:db8:10:2::2 icmp6_seq=1 ttl=64 time=14.034 ms (ICMP type:1, code:0, No route to destination)\r\n*2001:db8:10:2::2 icmp6_seq=2 ttl=64 time=11.064 ms (ICMP type:1, code:0, No route to destination)\r\n\r\n*2001:db8:10:2::2 icmp6_seq=3 ttl=64 time=11.634 ms (ICMP type:1, code:0, No route to destination)\r\n\r\n\rHCM-FIN-1> "
+    },
+    {
+      "node": "HCM-FIN-1",
+      "command": "ping 2001:db8:30:1::a -c 3 -i 2000 -w 5000",
+      "output": "ping 2001:db8:30:1::a -c 3 -i 2000 -w 5000\r\n\r\n*2001:db8:10:2::2 icmp6_seq=1 ttl=64 time=14.979 ms (ICMP type:1, code:0, No route to destination)\r\n*2001:db8:10:2::2 icmp6_seq=2 ttl=64 time=10.611 ms (ICMP type:1, code:0, No route to destination)\r\n\r\n*2001:db8:10:2::2 icmp6_seq=3 ttl=64 time=11.855 ms (ICMP type:1, code:0, No route to destination)\r\n\r\n\rHCM-FIN-1> "
+    },
+    {
+      "node": "HCM-FIN-1",
+      "command": "ping 2001:db8:30:1::a -c 3 -i 2000 -w 5000",
+      "output": "ping 2001:db8:30:1::a -c 3 -i 2000 -w 5000\r\n\r\n2001:db8:30:1::a icmp6_seq=1 timeout\r\n\r\n\r\n2001:db8:30:1::a icmp6_seq=2 ttl=54 time=411.793 ms\r\n\r\n2001:db8:30:1::a icmp6_seq=3 ttl=54 time=424.182 ms\r\n\r\n\rHCM-FIN-1> \r\n\rHCM-FIN-1> "
+    }
+  ],
+  "result": "FAIL",
+  "finished_at_utc": "2026-12-05T01:08:34.688686+00:00",
+  "resource_samples": [
+    {
+      "phase": "intersite",
+      "provider": "ISP-A",
+      "sites": [
+        "HCM",
+        "HN"
+      ],
+      "statistics": [
+        {
+          "compute_id": "local",
+          "compute_name": "nackerboss (controller)",
+          "statistics": {
+            "memory_total": 7951708160,
+            "memory_free": 1626722304,
+            "memory_used": 6324985856,
+            "swap_total": 6609170432,
+            "swap_free": 6373867520,
+            "swap_used": 235302912,
+            "cpu_usage_percent": 56,
+            "memory_usage_percent": 79,
+            "swap_usage_percent": 3,
+            "disk_usage_percent": 3,
+            "load_average_percent": [
+              178,
+              120,
+              87
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "phase": "intersite",
+      "provider": "ISP-A",
+      "sites": [
+        "HCM",
+        "DN"
+      ],
+      "statistics": [
+        {
+          "compute_id": "local",
+          "compute_name": "nackerboss (controller)",
+          "statistics": {
+            "memory_total": 7951708160,
+            "memory_free": 1609625600,
+            "memory_used": 6342082560,
+            "swap_total": 6609170432,
+            "swap_free": 6373888000,
+            "swap_used": 235282432,
+            "cpu_usage_percent": 64,
+            "memory_usage_percent": 79,
+            "swap_usage_percent": 3,
+            "disk_usage_percent": 3,
+            "load_average_percent": [
+              123,
+              105,
+              89
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "error": "Expected reply=True: HCM-FIN-1 -> 2001:db8:30:1::a: ping 2001:db8:30:1::a -c 3 -i 2000 -w 5000\r\n\r\n2001:db8:30:1::a icmp6_seq=1 timeout\r\n\r\n\r\n2001:db8:30:1::a icmp6_seq=2 ttl=54 time=411.793 ms\r\n\r\n2001:db8:30:1::a icmp6_seq=3 ttl=54 time=424.182 ms\r\n\r\n\rHCM-FIN-1> \r\n\rHCM-FIN-1> "
+}

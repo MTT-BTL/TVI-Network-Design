@@ -1,0 +1,12 @@
+show ip
+
+NAME        : HCM-HOST-DB[1]
+IP/MASK     : 10.10.72.10/27
+GATEWAY     : 10.10.72.1
+DNS         : 
+MAC         : 00:50:79:66:68:15
+LPORT       : 10502
+RHOST:PORT  : 127.0.0.1:10503
+MTU         : 1500
+
+HCM-HOST-DB> 

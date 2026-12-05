@@ -1,0 +1,45 @@
+{
+  "result": "INTERRUPTED",
+  "project_id": "29e8ca61-13ca-4f96-80c2-d24665aadadb",
+  "passed_phase_evidence": {
+    "ospfv3": "ospfv3-20261204T140403Z.json",
+    "provider_bgp": "provider-bgp-20261204T141300Z.json",
+    "finance_access": "finance-access-20261205T004653Z.json",
+    "qos": "qos-20261205T005700Z.json",
+    "intersite": "intersite-20261205T015258Z.json"
+  },
+  "inter_site_cases_passed": 6,
+  "security_checks_observed_pass_in_console": [
+    "HCM Guest primary and backup",
+    "HN Guest primary and backup",
+    "DN Guest primary and backup",
+    "DN IoT primary and backup"
+  ],
+  "security_evidence_note": "The interrupted security phase did not finish its JSON artifact; observations above are from console output.",
+  "remaining_checks": [
+    "HCM DMZ ACL and gateway failover",
+    "DC APP/DB policy and alternate spine path",
+    "All VLAN gateways after the VPCS neighbor overlay"
+  ],
+  "saved_vpcs_neighbors": {
+    "hosts": 22,
+    "gateways": 11,
+    "bindings": 40,
+    "inventory": "../../configs/vpcs-neighbors/inventory.json",
+    "deployment_evidence": "deployment-20261205T004231Z.json"
+  },
+  "last_offline_test_run": {
+    "tests": 26,
+    "result": "PASS"
+  },
+  "diff_check": "PASS",
+  "final_power_state": {
+    "project_id": "29e8ca61-13ca-4f96-80c2-d24665aadadb",
+    "auto_close": true,
+    "node_count": 63,
+    "running_nodes": []
+  },
+  "power_state_evidence": "power-state-20261205T030641Z.json",
+  "backup_notes": "backup-notes.json",
+  "qos_scope": "DSCP marking and priority/class counters with IPv4/IPv6 pings; congestion latency was not measured."
+}

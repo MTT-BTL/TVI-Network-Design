@@ -1,0 +1,164 @@
+{
+  "result": "PASS",
+  "project_id": "29e8ca61-13ca-4f96-80c2-d24665aadadb",
+  "completed_at_utc": "2026-12-05T03:55:38.925430+00:00",
+  "scope": "IPv6 reachability/policies and QoS classification/marking in the existing GNS3 topology",
+  "phase_evidence": {
+    "ospfv3": "ospfv3-20261204T140403Z.json",
+    "provider-bgp": "provider-bgp-20261204T141300Z.json",
+    "finance-access": "finance-access-20261205T004653Z.json",
+    "qos": "qos-20261205T005700Z.json",
+    "dmz-failover": "dmz-failover-20261205T031853Z.json",
+    "dc-security": "dc-security-20261205T032525Z.json",
+    "intersite": "intersite-20261205T015258Z.json",
+    "gateway": "gateway-20261205T035515Z.json"
+  },
+  "strict_reply_recheck": {
+    "result": "PASS",
+    "method": "Reject ICMP errors; require every requested sequence number or IOS 100% success in a successful attempt",
+    "artifacts": {
+      "ospfv3": {
+        "result": "PASS",
+        "probe_runs_checked": 27
+      },
+      "provider-bgp": {
+        "result": "PASS",
+        "probe_runs_checked": 45
+      },
+      "finance-access": {
+        "result": "PASS",
+        "probe_runs_checked": 8
+      },
+      "qos": {
+        "result": "PASS",
+        "probe_runs_checked": 16
+      },
+      "dmz-failover": {
+        "result": "PASS",
+        "probe_runs_checked": 8
+      },
+      "dc-security": {
+        "result": "PASS",
+        "probe_runs_checked": 16
+      },
+      "intersite": {
+        "result": "PASS",
+        "probe_runs_checked": 32
+      },
+      "gateway": {
+        "result": "PASS",
+        "probe_runs_checked": 58
+      }
+    }
+  },
+  "gateway": {
+    "vlans": 20,
+    "internal_hosts": 21,
+    "ipv4_ipv6_logical_checks": 42,
+    "all_first_recorded_attempts_passed": false,
+    "runtime_macs_matched_saved_overlay": 21
+  },
+  "wan": [
+    {
+      "provider": "ISP-A",
+      "sites": [
+        "HCM",
+        "HN"
+      ],
+      "result": "PASS"
+    },
+    {
+      "provider": "ISP-A",
+      "sites": [
+        "HCM",
+        "DN"
+      ],
+      "result": "PASS"
+    },
+    {
+      "provider": "ISP-A",
+      "sites": [
+        "HN",
+        "DN"
+      ],
+      "result": "PASS"
+    },
+    {
+      "provider": "ISP-B",
+      "sites": [
+        "HN",
+        "DN"
+      ],
+      "result": "PASS"
+    },
+    {
+      "provider": "ISP-B",
+      "sites": [
+        "HCM",
+        "DN"
+      ],
+      "result": "PASS"
+    },
+    {
+      "provider": "ISP-B",
+      "sites": [
+        "HCM",
+        "HN"
+      ],
+      "result": "PASS"
+    }
+  ],
+  "hq_voice_qos": [
+    {
+      "node": "HCMC-EDGE-RTR01",
+      "ipv4_marked_delta": 8,
+      "ipv6_marked_delta": 8,
+      "ef_egress_delta": 16
+    },
+    {
+      "node": "HCMC-EDGE-RTR02",
+      "ipv4_marked_delta": 8,
+      "ipv6_marked_delta": 8,
+      "ef_egress_delta": 16
+    }
+  ],
+  "guest_iot_checks": {
+    "result": "PASS_OBSERVED",
+    "cases": [
+      "HCM Guest primary and backup",
+      "HN Guest primary and backup",
+      "DN Guest primary and backup",
+      "DN IoT primary and backup"
+    ],
+    "evidence": "interruption-summary.json",
+    "note": "The interrupted security phase did not finish its JSON artifact; observations above are from console output."
+  },
+  "vpcs_neighbor_overlay": {
+    "hosts": 22,
+    "gateways": 11,
+    "bindings": 40,
+    "deployment_evidence": "deployment-20261205T004231Z.json"
+  },
+  "temporary_interface_shutdowns_restored": true,
+  "test_interface_changes_saved": false,
+  "offline_validation": {
+    "tests": 27,
+    "result": "PASS",
+    "evidence": "offline-tests.txt"
+  },
+  "final_power_state": {
+    "project_id": "29e8ca61-13ca-4f96-80c2-d24665aadadb",
+    "auto_close": true,
+    "node_count": 63,
+    "running_nodes": []
+  },
+  "power_state_evidence": "power-state-20261205T035538Z.json",
+  "backup_notes": "backup-notes.json",
+  "qos_validation_scope": "DSCP marking and EF/AF31 class counters; configured priority 20%; no congestion latency measurement",
+  "topology_validation": {
+    "nodes": 63,
+    "links": 102,
+    "result": "PASS"
+  },
+  "diff_check": "PASS"
+}

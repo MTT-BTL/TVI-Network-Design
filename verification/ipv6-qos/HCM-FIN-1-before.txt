@@ -1,0 +1,12 @@
+show ip
+
+NAME        : HCM-FIN-1[1]
+IP/MASK     : 10.10.1.70/26
+GATEWAY     : 10.10.1.65
+DNS         : 
+MAC         : 00:50:79:66:68:08
+LPORT       : 10484
+RHOST:PORT  : 127.0.0.1:10485
+MTU         : 1500
+
+HCM-FIN-1> 

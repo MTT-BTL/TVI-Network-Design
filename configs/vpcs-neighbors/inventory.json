@@ -1,0 +1,399 @@
+{
+  "project_id": "29e8ca61-13ca-4f96-80c2-d24665aadadb",
+  "hosts": {
+    "HCM-HOST-EXEC": {
+      "node_id": "5a47aadc-77ff-402d-8b40-3d4d498940e3",
+      "mac": "0050.7966.6801"
+    },
+    "HCM-FIN-1": {
+      "node_id": "05c398ac-99ed-4c59-b5a5-20a5f91f69e1",
+      "mac": "0050.7966.6804"
+    },
+    "HCM-FIN-2": {
+      "node_id": "b055f75d-b5c7-4918-b190-b3124a948bed",
+      "mac": "0050.7966.6805"
+    },
+    "HCM-HOST-ENG": {
+      "node_id": "1c584cd2-b36b-4447-8c31-b408eba77120",
+      "mac": "0050.7966.6803"
+    },
+    "HCM-HOST-RESEARCH": {
+      "node_id": "16da8263-e8e2-4adb-8dfb-8432261458ab",
+      "mac": "0050.7966.6812"
+    },
+    "HCM-HOST-OFFICE": {
+      "node_id": "b2dbc168-8b66-4acc-84bf-8b74900a0726",
+      "mac": "0050.7966.680d"
+    },
+    "HCM-HOST-VOICE": {
+      "node_id": "aca85ee8-0f5b-4843-a8b6-a602cdef9e37",
+      "mac": "0050.7966.6809"
+    },
+    "HCM-HOST-GUEST": {
+      "node_id": "00be4b2e-fa71-4a1c-9684-ac22bcb87a45",
+      "mac": "0050.7966.6806"
+    },
+    "HCM-HOST-MGMT": {
+      "node_id": "75420564-4682-46d0-b0c9-cf3cd624fc05",
+      "mac": "0050.7966.680f"
+    },
+    "HCM-HOST-INFRA": {
+      "node_id": "b2e713ef-1b3d-4626-84b9-ca5edc5b9134",
+      "mac": "0050.7966.680e"
+    },
+    "HCM-HOST-APP": {
+      "node_id": "3260f1bf-756e-44f1-a380-5d2aeffe621d",
+      "mac": "0050.7966.6810"
+    },
+    "HCM-HOST-DB": {
+      "node_id": "4802eb4c-61c9-4a60-86c3-c34ed999d44b",
+      "mac": "0050.7966.6814"
+    },
+    "HCM-HOST-DMZ": {
+      "node_id": "b2a4d76f-6e75-455b-bbc2-d866b843964b",
+      "mac": "0050.7966.680b"
+    },
+    "DN-HOST-LOG": {
+      "node_id": "5c796523-cabb-469d-a726-1b96d1ecf332",
+      "mac": "0050.7966.6815"
+    },
+    "DN-HOST-IOT": {
+      "node_id": "e527dfda-ba58-4f09-9335-615cbd362fde",
+      "mac": "0050.7966.680c"
+    },
+    "DN-HOST-GUEST": {
+      "node_id": "f9fa1e71-05ad-42d3-851e-afb0ff46582d",
+      "mac": "0050.7966.680a"
+    },
+    "DN-HOST-MGMT": {
+      "node_id": "9948e3d1-556e-4f5d-8b22-c716f2441e73",
+      "mac": "0050.7966.6800"
+    },
+    "HN-HOST-RND": {
+      "node_id": "4a3e7d8e-746d-4951-8e3c-b0008c029eb7",
+      "mac": "0050.7966.6802"
+    },
+    "HN-HOST-AI": {
+      "node_id": "48741ec7-5f82-49e2-84bf-3b10bf65d476",
+      "mac": "0050.7966.6813"
+    },
+    "HN-HOST-GUEST": {
+      "node_id": "ed089848-0aed-4765-bf7c-935fa41459f8",
+      "mac": "0050.7966.6807"
+    },
+    "HN-HOST-MGMT": {
+      "node_id": "93bf46c4-909d-4938-a3e2-34644433d294",
+      "mac": "0050.7966.6811"
+    },
+    "EXT-PC": {
+      "node_id": "95cf43a0-bcc3-477f-9a09-1f71041df953",
+      "mac": "0050.7966.6808"
+    }
+  },
+  "bindings": [
+    {
+      "host": "HCM-HOST-EXEC",
+      "gateway": "HCMC-DIST-SW01",
+      "interface": "Vlan10",
+      "address": "2001:db8:10:1::a"
+    },
+    {
+      "host": "HCM-HOST-EXEC",
+      "gateway": "HCMC-DIST-SW02",
+      "interface": "Vlan10",
+      "address": "2001:db8:10:1::a"
+    },
+    {
+      "host": "HCM-FIN-1",
+      "gateway": "HCMC-DIST-SW01",
+      "interface": "Vlan11",
+      "address": "2001:db8:10:2::6"
+    },
+    {
+      "host": "HCM-FIN-2",
+      "gateway": "HCMC-DIST-SW01",
+      "interface": "Vlan11",
+      "address": "2001:db8:10:2::7"
+    },
+    {
+      "host": "HCM-FIN-1",
+      "gateway": "HCMC-DIST-SW02",
+      "interface": "Vlan11",
+      "address": "2001:db8:10:2::6"
+    },
+    {
+      "host": "HCM-FIN-2",
+      "gateway": "HCMC-DIST-SW02",
+      "interface": "Vlan11",
+      "address": "2001:db8:10:2::7"
+    },
+    {
+      "host": "HCM-HOST-ENG",
+      "gateway": "HCMC-DIST-SW01",
+      "interface": "Vlan20",
+      "address": "2001:db8:10:3::a"
+    },
+    {
+      "host": "HCM-HOST-ENG",
+      "gateway": "HCMC-DIST-SW02",
+      "interface": "Vlan20",
+      "address": "2001:db8:10:3::a"
+    },
+    {
+      "host": "HCM-HOST-RESEARCH",
+      "gateway": "HCMC-DIST-SW01",
+      "interface": "Vlan22",
+      "address": "2001:db8:10:4::a"
+    },
+    {
+      "host": "HCM-HOST-RESEARCH",
+      "gateway": "HCMC-DIST-SW02",
+      "interface": "Vlan22",
+      "address": "2001:db8:10:4::a"
+    },
+    {
+      "host": "HCM-HOST-OFFICE",
+      "gateway": "HCMC-DIST-SW01",
+      "interface": "Vlan21",
+      "address": "2001:db8:10:5::a"
+    },
+    {
+      "host": "HCM-HOST-OFFICE",
+      "gateway": "HCMC-DIST-SW02",
+      "interface": "Vlan21",
+      "address": "2001:db8:10:5::a"
+    },
+    {
+      "host": "HCM-HOST-VOICE",
+      "gateway": "HCMC-DIST-SW01",
+      "interface": "Vlan48",
+      "address": "2001:db8:10:6::a"
+    },
+    {
+      "host": "HCM-HOST-VOICE",
+      "gateway": "HCMC-DIST-SW02",
+      "interface": "Vlan48",
+      "address": "2001:db8:10:6::a"
+    },
+    {
+      "host": "HCM-HOST-GUEST",
+      "gateway": "HCMC-DIST-SW01",
+      "interface": "Vlan60",
+      "address": "2001:db8:10:7::a"
+    },
+    {
+      "host": "HCM-HOST-GUEST",
+      "gateway": "HCMC-DIST-SW02",
+      "interface": "Vlan60",
+      "address": "2001:db8:10:7::a"
+    },
+    {
+      "host": "HCM-HOST-MGMT",
+      "gateway": "HCMC-DIST-SW01",
+      "interface": "Vlan99",
+      "address": "2001:db8:10:8::a"
+    },
+    {
+      "host": "HCM-HOST-MGMT",
+      "gateway": "HCMC-DIST-SW02",
+      "interface": "Vlan99",
+      "address": "2001:db8:10:8::a"
+    },
+    {
+      "host": "HCM-HOST-INFRA",
+      "gateway": "HCMC-BORDER-LEAF01",
+      "interface": "Vlan50",
+      "address": "2001:db8:10:9::a"
+    },
+    {
+      "host": "HCM-HOST-APP",
+      "gateway": "HCMC-BORDER-LEAF01",
+      "interface": "Vlan61",
+      "address": "2001:db8:10:a::a"
+    },
+    {
+      "host": "HCM-HOST-DB",
+      "gateway": "HCMC-BORDER-LEAF02",
+      "interface": "Vlan62",
+      "address": "2001:db8:10:b::a"
+    },
+    {
+      "host": "HCM-HOST-DMZ",
+      "gateway": "HCMC-EDGE-RTR01",
+      "interface": "GigabitEthernet0/3",
+      "address": "2001:db8:10:c::a"
+    },
+    {
+      "host": "HCM-HOST-DMZ",
+      "gateway": "HCMC-EDGE-RTR02",
+      "interface": "GigabitEthernet0/3",
+      "address": "2001:db8:10:c::a"
+    },
+    {
+      "host": "DN-HOST-LOG",
+      "gateway": "DANANG-CORE-SW01",
+      "interface": "Vlan30",
+      "address": "2001:db8:30:1::a"
+    },
+    {
+      "host": "DN-HOST-LOG",
+      "gateway": "DANANG-CORE-SW02",
+      "interface": "Vlan30",
+      "address": "2001:db8:30:1::a"
+    },
+    {
+      "host": "DN-HOST-IOT",
+      "gateway": "DANANG-CORE-SW01",
+      "interface": "Vlan40",
+      "address": "2001:db8:30:2::a"
+    },
+    {
+      "host": "DN-HOST-IOT",
+      "gateway": "DANANG-CORE-SW02",
+      "interface": "Vlan40",
+      "address": "2001:db8:30:2::a"
+    },
+    {
+      "host": "DN-HOST-GUEST",
+      "gateway": "DANANG-CORE-SW01",
+      "interface": "Vlan60",
+      "address": "2001:db8:30:3::a"
+    },
+    {
+      "host": "DN-HOST-GUEST",
+      "gateway": "DANANG-CORE-SW02",
+      "interface": "Vlan60",
+      "address": "2001:db8:30:3::a"
+    },
+    {
+      "host": "DN-HOST-MGMT",
+      "gateway": "DANANG-CORE-SW01",
+      "interface": "Vlan99",
+      "address": "2001:db8:30:4::a"
+    },
+    {
+      "host": "DN-HOST-MGMT",
+      "gateway": "DANANG-CORE-SW02",
+      "interface": "Vlan99",
+      "address": "2001:db8:30:4::a"
+    },
+    {
+      "host": "HN-HOST-RND",
+      "gateway": "HANOI-CORE-SW01",
+      "interface": "Vlan20",
+      "address": "2001:db8:20:1::a"
+    },
+    {
+      "host": "HN-HOST-RND",
+      "gateway": "HANOI-CORE-SW02",
+      "interface": "Vlan20",
+      "address": "2001:db8:20:1::a"
+    },
+    {
+      "host": "HN-HOST-AI",
+      "gateway": "HANOI-CORE-SW01",
+      "interface": "Vlan25",
+      "address": "2001:db8:20:2::a"
+    },
+    {
+      "host": "HN-HOST-AI",
+      "gateway": "HANOI-CORE-SW02",
+      "interface": "Vlan25",
+      "address": "2001:db8:20:2::a"
+    },
+    {
+      "host": "HN-HOST-GUEST",
+      "gateway": "HANOI-CORE-SW01",
+      "interface": "Vlan60",
+      "address": "2001:db8:20:3::a"
+    },
+    {
+      "host": "HN-HOST-GUEST",
+      "gateway": "HANOI-CORE-SW02",
+      "interface": "Vlan60",
+      "address": "2001:db8:20:3::a"
+    },
+    {
+      "host": "HN-HOST-MGMT",
+      "gateway": "HANOI-CORE-SW01",
+      "interface": "Vlan99",
+      "address": "2001:db8:20:4::a"
+    },
+    {
+      "host": "HN-HOST-MGMT",
+      "gateway": "HANOI-CORE-SW02",
+      "interface": "Vlan99",
+      "address": "2001:db8:20:4::a"
+    },
+    {
+      "host": "EXT-PC",
+      "gateway": "ISP-A",
+      "interface": "GigabitEthernet0/3",
+      "address": "2001:db8:ffff:1::a"
+    }
+  ],
+  "commands": {
+    "HCMC-DIST-SW01": [
+      "ipv6 neighbor 2001:db8:10:1::a Vlan10 0050.7966.6801",
+      "ipv6 neighbor 2001:db8:10:2::6 Vlan11 0050.7966.6804",
+      "ipv6 neighbor 2001:db8:10:2::7 Vlan11 0050.7966.6805",
+      "ipv6 neighbor 2001:db8:10:3::a Vlan20 0050.7966.6803",
+      "ipv6 neighbor 2001:db8:10:4::a Vlan22 0050.7966.6812",
+      "ipv6 neighbor 2001:db8:10:5::a Vlan21 0050.7966.680d",
+      "ipv6 neighbor 2001:db8:10:6::a Vlan48 0050.7966.6809",
+      "ipv6 neighbor 2001:db8:10:7::a Vlan60 0050.7966.6806",
+      "ipv6 neighbor 2001:db8:10:8::a Vlan99 0050.7966.680f"
+    ],
+    "HCMC-DIST-SW02": [
+      "ipv6 neighbor 2001:db8:10:1::a Vlan10 0050.7966.6801",
+      "ipv6 neighbor 2001:db8:10:2::6 Vlan11 0050.7966.6804",
+      "ipv6 neighbor 2001:db8:10:2::7 Vlan11 0050.7966.6805",
+      "ipv6 neighbor 2001:db8:10:3::a Vlan20 0050.7966.6803",
+      "ipv6 neighbor 2001:db8:10:4::a Vlan22 0050.7966.6812",
+      "ipv6 neighbor 2001:db8:10:5::a Vlan21 0050.7966.680d",
+      "ipv6 neighbor 2001:db8:10:6::a Vlan48 0050.7966.6809",
+      "ipv6 neighbor 2001:db8:10:7::a Vlan60 0050.7966.6806",
+      "ipv6 neighbor 2001:db8:10:8::a Vlan99 0050.7966.680f"
+    ],
+    "HCMC-BORDER-LEAF01": [
+      "ipv6 neighbor 2001:db8:10:9::a Vlan50 0050.7966.680e",
+      "ipv6 neighbor 2001:db8:10:a::a Vlan61 0050.7966.6810"
+    ],
+    "HCMC-BORDER-LEAF02": [
+      "ipv6 neighbor 2001:db8:10:b::a Vlan62 0050.7966.6814"
+    ],
+    "HCMC-EDGE-RTR01": [
+      "ipv6 neighbor 2001:db8:10:c::a GigabitEthernet0/3 0050.7966.680b"
+    ],
+    "HCMC-EDGE-RTR02": [
+      "ipv6 neighbor 2001:db8:10:c::a GigabitEthernet0/3 0050.7966.680b"
+    ],
+    "DANANG-CORE-SW01": [
+      "ipv6 neighbor 2001:db8:30:1::a Vlan30 0050.7966.6815",
+      "ipv6 neighbor 2001:db8:30:2::a Vlan40 0050.7966.680c",
+      "ipv6 neighbor 2001:db8:30:3::a Vlan60 0050.7966.680a",
+      "ipv6 neighbor 2001:db8:30:4::a Vlan99 0050.7966.6800"
+    ],
+    "DANANG-CORE-SW02": [
+      "ipv6 neighbor 2001:db8:30:1::a Vlan30 0050.7966.6815",
+      "ipv6 neighbor 2001:db8:30:2::a Vlan40 0050.7966.680c",
+      "ipv6 neighbor 2001:db8:30:3::a Vlan60 0050.7966.680a",
+      "ipv6 neighbor 2001:db8:30:4::a Vlan99 0050.7966.6800"
+    ],
+    "HANOI-CORE-SW01": [
+      "ipv6 neighbor 2001:db8:20:1::a Vlan20 0050.7966.6802",
+      "ipv6 neighbor 2001:db8:20:2::a Vlan25 0050.7966.6813",
+      "ipv6 neighbor 2001:db8:20:3::a Vlan60 0050.7966.6807",
+      "ipv6 neighbor 2001:db8:20:4::a Vlan99 0050.7966.6811"
+    ],
+    "HANOI-CORE-SW02": [
+      "ipv6 neighbor 2001:db8:20:1::a Vlan20 0050.7966.6802",
+      "ipv6 neighbor 2001:db8:20:2::a Vlan25 0050.7966.6813",
+      "ipv6 neighbor 2001:db8:20:3::a Vlan60 0050.7966.6807",
+      "ipv6 neighbor 2001:db8:20:4::a Vlan99 0050.7966.6811"
+    ],
+    "ISP-A": [
+      "ipv6 neighbor 2001:db8:ffff:1::a GigabitEthernet0/3 0050.7966.6808"
+    ]
+  }
+}

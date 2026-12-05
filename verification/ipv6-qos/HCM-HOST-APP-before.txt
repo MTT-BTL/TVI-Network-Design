@@ -1,0 +1,12 @@
+show ip
+
+NAME        : HCM-HOST-APP[1]
+IP/MASK     : 10.10.68.10/26
+GATEWAY     : 10.10.68.1
+DNS         : 
+MAC         : 00:50:79:66:68:02
+LPORT       : 10500
+RHOST:PORT  : 127.0.0.1:10501
+MTU         : 1500
+
+HCM-HOST-APP> 

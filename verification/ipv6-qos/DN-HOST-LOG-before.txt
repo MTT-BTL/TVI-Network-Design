@@ -1,0 +1,12 @@
+show ip
+
+NAME        : DN-HOST-LOG[1]
+IP/MASK     : 10.30.30.10/24
+GATEWAY     : 10.30.30.1
+DNS         : 
+MAC         : 00:50:79:66:68:07
+LPORT       : 10506
+RHOST:PORT  : 127.0.0.1:10507
+MTU         : 1500
+
+DN-HOST-LOG> 

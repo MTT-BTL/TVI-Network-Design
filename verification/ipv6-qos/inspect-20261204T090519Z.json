@@ -1,0 +1,63 @@
+{
+  "project_id": "29e8ca61-13ca-4f96-80c2-d24665aadadb",
+  "project": "Main",
+  "started_at_utc": "2026-12-04T09:02:12.078469+00:00",
+  "commands": [
+    {
+      "node": "HCMC-EDGE-RTR01",
+      "command": "show version",
+      "output": "show version\r\nCisco IOS Software, IOSv Software (VIOS-ADVENTERPRISEK9-M), Version 15.9(3)M8, RELEASE SOFTWARE (fc1)\r\nTechnical Support: http://www.cisco.com/techsupport\r\nCopyright (c) 1986-2023 by Cisco Systems, Inc.\r\nCompiled Tue 08-Aug-23 10:17 by mcpre\r\n\r\n\r\nROM: Bootstrap program is IOSv\r\n\r\nHCMC-EDGE-RTR01 uptime is 2 minutes\r\nSystem returned to ROM by reload\r\nSystem restarted at 09:02:54 UTC Fri Dec 4 2026\r\nSystem image file is \"flash0:/vios-adventerprisek9-m\"\r\nLast reload reason: Unknown reason\r\n\r\n\r\n\r\nThis product contains cryptographic features and is subject to United\r\nStates and local country laws governing import, export, transfer and\r\nuse. Delivery of Cisco cryptographic products does not imply\r\nthird-party authority to import, export, distribute or use encryption.\r\nImporters, exporters, distributors and users are responsible for\r\ncompliance with U.S. and local country laws. By using this product you\r\nagree to comply with applicable laws and regulations. If you are unable\r\nto comply with U.S. and local laws, return this product immediately.\r\n\r\nA summary of U.S. laws governing Cisco cryptographic products may be found at:\r\nhttp://www.cisco.com/wwl/export/crypto/tool/stqrg.html\r\n\r\nIf you require further assistance please contact us by sending email to\r\nexport@cisco.com.\r\n\r\nCisco IOSv (revision 1.0) with  with 435433K/87040K bytes of memory.\r\nProcessor board ID 93BD8WJDSXEXBHAIU2D27\r\n6 Gigabit Ethernet interfaces\r\nDRAM configuration is 72 bits wide with parity disabled.\r\n256K bytes of non-volatile configuration memory.\r\n2097152K bytes of ATA System CompactFlash 0 (Read/Write)\r\n0K bytes of ATA CompactFlash 1 (Read/Write)\r\n1024K bytes of ATA CompactFlash 2 (Read/Write)\r\n0K bytes of ATA CompactFlash 3 (Read/Write)\r\n\r\n\r\n\r\nConfiguration register is 0x0\r\n\r\nHCMC-EDGE-RTR01#\r\nDec  4 09:05:06.864: %PLATFORM-5-SIGNATURE_VERIFIED: Image 'flash0:/vios-adventerprisek9-m' passed code signing verification\r\nHCMC-EDGE-RTR01#"
+    },
+    {
+      "node": "HCMC-EDGE-RTR01",
+      "command": "show ipv6 interface brief",
+      "output": "show ipv6 interface brief\r\nGigabitEthernet0/0     [up/up]\r\n    unassigned\r\nGigabitEthernet0/1     [administratively down/down]\r\n    unassigned\r\nGigabitEthernet0/2     [up/up]\r\n    unassigned\r\nGigabitEthernet0/3     [up/up]\r\n    unassigned\r\nGigabitEthernet0/4     [up/up]\r\n    unassigned\r\nGigabitEthernet0/5     [up/up]\r\n    unassigned\r\nLoopback0              [up/up]\r\n    unassigned\r\nNVI0                   [up/up]\r\n    unassigned\r\nTunnel12               [up/down]\r\n    unassigned\r\nTunnel13               [up/down]\r\n    unassigned\r\nHCMC-EDGE-RTR01#"
+    },
+    {
+      "node": "HCMC-EDGE-RTR01",
+      "command": "show ipv6 route",
+      "output": "show ipv6 route\r\nHCMC-EDGE-RTR01#"
+    },
+    {
+      "node": "HCMC-EDGE-RTR01",
+      "command": "show policy-map interface",
+      "output": "show policy-map interface\r\n GigabitEthernet0/0 \r\n\r\n  Service-policy output: TVI-WAN-QOS\r\n\r\n    queue stats for all priority classes:\r\n      Queueing\r\n      queue limit 64 packets\r\n      (queue depth/total drops/no-buffer drops) 0/0/0\r\n      (pkts output/bytes output) 0/0\r\n\r\n    Class-map: TVI-VOICE (match-any)  \r\n      0 packets, 0 bytes\r\n      5 minute offered rate 0000 bps, drop rate 0000 bps\r\n      Match: ip dscp ef (46)\r\n        0 packets, 0 bytes\r\n        5 minute rate 0 bps\r\n      Priority: 20% (200000 kbps), burst bytes 5000000, b/w exceed drops: 0\r\n      \r\n\r\n    Class-map: TVI-VIDEO (match-any)  \r\n      0 packets, 0 bytes\r\n      5 minute offered rate 0000 bps, drop rate 0000 bps\r\n      Match: ip dscp af31 (26)\r\n        0 packets, 0 bytes\r\n        5 minute rate 0 bps\r\n      Queueing\r\n      queue limit 64 packets\r\n      (queue depth/total drops/no-buffer drops) 0/0/0\r\n      (pkts output/bytes output) 0/0\r\n      bandwidth 25% (250000 kbps)\r\n\r\n    Class-map: class-default (match-any)  \r\n      32 packets, 5272 bytes\r\n      5 minute offered rate 0000 bps, drop rate 0000 bps\r\n      Match: any \r\n      Queueing\r\n      queue limit 64 packets\r\n      (queue depth/total drops/no-buffer drops/flowdrops) 0/0/0/0\r\n      (pkts output/bytes output) 32/5272\r\n      Fair-queue: per-flow queue limit 16 packets\r\n GigabitEthernet0/2 \r\n\r\n  Service-policy input: TVI-LAN-MARK\r\n\r\n    Class-map: TVI-VOICE-SRC (match-all)  \r\n      0 packets, 0 bytes\r\n      5 minute offered rate 0000 bps, drop rate 0000 bps\r\n      Match: access-group name TVI-VOICE-ACL\r\n      QoS Set\r\n        dscp ef\r\n          Packets marked 0\r\n\r\n    Class-map: class-default (match-any)  \r\n      0 packets, 0 bytes\r\n      5 minute offered rate 0000 bps, drop rate 0000 bps\r\n      Match: any \r\n GigabitEthernet0/5 \r\n\r\n  Service-policy input: TVI-LAN-MARK\r\n\r\n    Class-map: TVI-VOICE-SRC (match-all)  \r\n      0 packets, 0 bytes\r\n      5 minute offered rate 0000 bps, drop rate 0000 bps\r\n      Match: access-group name TVI-VOICE-ACL\r\n      QoS Set\r\n        dscp ef\r\n          Packets marked 0\r\n\r\n    Class-map: class-default (match-any)  \r\n      0 packets, 0 bytes\r\n      5 minute offered rate 0000 bps, drop rate 0000 bps\r\n      Match: any \r\nHCMC-EDGE-RTR01#"
+    },
+    {
+      "node": "HCMC-DIST-SW01",
+      "command": "show version",
+      "output": "show version\r\nCisco IOS Software, vios_l2 Software (vios_l2-ADVENTERPRISEK9-M), Experimental Version 15.2(20200924:215240) [sweickge-sep24-2020-l2iol-release 135]\r\nCopyright (c) 1986-2020 by Cisco Systems, Inc.\r\nCompiled Tue 29-Sep-20 11:53 by sweickge\r\n\r\n\r\nROM: Bootstrap program is IOSv\r\n\r\nHCMC-DIST-SW01 uptime is 2 minutes\r\nSystem returned to ROM by reload\r\nSystem image file is \"flash0:/vios_l2-adventerprisek9-m\"\r\nLast reload reason: Unknown reason\r\n\r\n\r\n\r\nThis product contains cryptographic features and is subject to United\r\nStates and local country laws governing import, export, transfer and\r\nuse. Delivery of Cisco cryptographic products does not imply\r\nthird-party authority to import, export, distribute or use encryption.\r\nImporters, exporters, distributors and users are responsible for\r\ncompliance with U.S. and local country laws. By using this product you\r\nagree to comply with applicable laws and regulations. If you are unable\r\nto comply with U.S. and local laws, return this product immediately.\r\n\r\nA summary of U.S. laws governing Cisco cryptographic products may be found at:\r\nhttp://www.cisco.com/wwl/export/crypto/tool/stqrg.html\r\n\r\nIf you require further assistance please contact us by sending email to\r\nexport@cisco.com.\r\n\r\nCisco IOSv () processor (revision 1.0) with 910581K/136192K bytes of memory.\r\nProcessor board ID 9PA0I5M35W8\r\n8 Virtual Ethernet interfaces\r\n11 Gigabit Ethernet interfaces\r\nDRAM configuration is 72 bits wide with parity disabled.\r\n256K bytes of non-volatile configuration memory.\r\n0K bytes of ATA System CompactFlash 0 (Read/Write)\r\n0K bytes of ATA CompactFlash 1 (Read/Write)\r\n0K bytes of ATA CompactFlash 2 (Read/Write)\r\n0K bytes of ATA CompactFlash 3 (Read/Write)\r\n\r\nConfiguration register is 0x101\r\n\r\nHCMC-DIST-SW01#"
+    },
+    {
+      "node": "HCMC-DIST-SW01",
+      "command": "show ipv6 interface brief",
+      "output": "show ipv6 interface brief\r\nGigabitEthernet0/0     [up/up]\r\n    unassigned\r\nGigabitEthernet0/1     [up/up]\r\n    unassigned\r\nGigabitEthernet0/2     [up/up]\r\n    unassigned\r\nGigabitEthernet0/3     [up/up]\r\n    unassigned\r\nGigabitEthernet1/0     [up/up]\r\n    unassigned\r\nGigabitEthernet1/1     [up/up]\r\n    unassigned\r\nGigabitEthernet1/2     [up/up]\r\n    unassigned\r\nGigabitEthernet1/3     [up/up]\r\n    unassigned\r\nGigabitEthernet2/0     [up/up]\r\n    unassigned\r\nGigabitEthernet2/1     [up/up]\r\n    unassigned\r\nLoopback0              [up/up]\r\n    unassigned\r\nVlan10                 [up/up]\r\n    unassigned\r\nVlan11                 [up/up]\r\n    unassigned\r\nVlan20                 [up/up]\r\n    unassigned\r\nVlan21                 [up/up]\r\n    unassigned\r\nVlan22                 [up/up]\r\n    unassigned\r\nVlan48                 [up/up]\r\n    unassigned\r\nVlan60                 [up/up]\r\n    unassigned\r\nVlan99                 [up/up]\r\n    unassigned\r\nHCMC-DIST-SW01#"
+    },
+    {
+      "node": "HCMC-DIST-SW01",
+      "command": "show ipv6 route",
+      "output": "show ipv6 route\r\nHCMC-DIST-SW01#"
+    },
+    {
+      "node": "HCMC-DIST-SW01",
+      "command": "show policy-map interface",
+      "output": "show policy-map interface\r\nHCMC-DIST-SW01#"
+    },
+    {
+      "node": "HCM-HOST-VOICE",
+      "command": "show ip",
+      "output": "\r\n\rVPCS> "
+    },
+    {
+      "node": "HCM-HOST-VOICE",
+      "command": "show ipv6",
+      "output": "show ipv6\r\n\r\nNAME              : VPCS[1]\r\nLINK-LOCAL SCOPE  : fe80::250:79ff:fe66:6813/64\r\nGLOBAL SCOPE      : \r\nDNS               : \r\nROUTER LINK-LAYER : \r\nMAC               : 00:50:79:66:68:13\r\nLPORT             : 10236\r\nRHOST:PORT        : 127.0.0.1:10237\r\nMTU:              : 1500\r\n\r\n\rVPCS> "
+    },
+    {
+      "node": "HCM-HOST-VOICE",
+      "command": "help ping",
+      "output": "help ping\r\n\r\n?                        Print help\r\narp                        Shortcut for: show arp. Show arp table\r\nclear ARG                Clear IPv4/IPv6, arp/neighbor cache, command history\r\ndhcp [OPTION]            Shortcut for: ip dhcp. Get IPv4 address via DHCP\r\ndisconnect               Exit the telnet session (daemon mode)\r\r\necho TEXT                Display TEXT in output. See also  set echo ?\r\nhelp                     Print help\r\nhistory                  Shortcut for: show history. List the command history\r\nip ARG ... [OPTION]      Configure the current VPC's IP settings. See ip ?\r\nload [FILENAME]          Load the configuration/script from the file FILENAME\r\nping HOST [OPTION ...]   Ping HOST with ICMP (default) or TCP/UDP. See ping ?\r\nquit                     Quit program\r\nrelay ARG ...            Configure packet relay between UDP ports. See relay ?\r\nrlogin [ip] port         Telnet to port on host at ip (relative to host PC)\r\nsave [FILENAME]          Save the configuration to the file FILENAME\r\nset ARG ...              Set VPC name and other options. Try set ?\r\nshow [ARG ...]           Print the information of VPCs (default). See show ?\r\nsleep [seconds] [TEXT]   Print TEXT and pause running script for seconds\r\ntrace HOST [OPTION ...]  Print the path packets take to network HOST\r\nversion                  Shortcut for: show version\r\n\r\nTo get command syntax help, please enter '?' as an argument of the command.\r\n\r\n\rVPCS> "
+    }
+  ],
+  "finished_at_utc": "2026-12-04T09:05:19.532930+00:00"
+}

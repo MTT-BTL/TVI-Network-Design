@@ -1,0 +1,13 @@
+{
+  "project_id": "29e8ca61-13ca-4f96-80c2-d24665aadadb",
+  "project": "Main",
+  "started_at_utc": "2026-12-04T14:23:14.544931+00:00",
+  "commands": [
+    {
+      "node": "HCM-HOST-VOICE",
+      "command": "ping ?",
+      "output": "ping ?\r\n\r\nping HOST [OPTION ...]\r\n  Ping the network HOST. HOST can be an ip address or name\r\n    Options:\r\n     -1             ICMP mode, default\r\n     -2             UDP mode\r\n     -3             TCP mode\r\n     -c count       Packet count, default 5\r\n     -D             Set the Don't Fragment bit\r\n     -f FLAG        Tcp header FLAG |C|E|U|A|P|R|S|F|\r\n                               bits |7 6 5 4 3 2 1 0|\r\n     -i ms          Wait ms milliseconds between sending each packet\r\n     -l size        Data size\r\n     -P protocol    Use IP protocol in ping packets\r\n                      1 - ICMP (default), 17 - UDP, 6 - TCP\r\n     -p port        Destination port\r\n     -s port        Source port\r\n     -T ttl         Set ttl, default 64\r\n     -t             Send packets until interrupted by Ctrl+C\r\n     -w ms          Wait ms milliseconds to receive the response\r\n\r\n  Notes: 1. Using names requires DNS to be set.\r\n         2. Use Ctrl+C to stop the command.\r\n\r\n\rVPCS> "
+    }
+  ],
+  "finished_at_utc": "2026-12-04T14:23:18.631416+00:00"
+}

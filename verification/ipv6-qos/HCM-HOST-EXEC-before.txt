@@ -1,0 +1,12 @@
+show ip
+
+NAME        : VPCS[1]
+IP/MASK     : 10.10.1.10/26
+GATEWAY     : 10.10.1.1
+DNS         : 
+MAC         : 00:50:79:66:68:00
+LPORT       : 10482
+RHOST:PORT  : 127.0.0.1:10483
+MTU         : 1500
+
+VPCS> 

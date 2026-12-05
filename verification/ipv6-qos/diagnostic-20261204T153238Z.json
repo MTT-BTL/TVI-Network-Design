@@ -1,0 +1,53 @@
+{
+  "project_id": "29e8ca61-13ca-4f96-80c2-d24665aadadb",
+  "project": "Main",
+  "started_at_utc": "2026-12-04T14:33:03.942162+00:00",
+  "commands": [
+    {
+      "node": "HCM-HOST-VOICE",
+      "command": "show ip",
+      "output": "show ip\r\n\r\nNAME        : VPCS[1]\r\nIP/MASK     : 10.10.32.10/24\r\nGATEWAY     : 10.10.32.1\r\nDNS         : \r\nMAC         : 00:50:79:66:68:09\r\nLPORT       : 10330\r\nRHOST:PORT  : 127.0.0.1:10331\r\nMTU         : 1500\r\n\r\n\rVPCS> "
+    },
+    {
+      "node": "HCM-HOST-VOICE",
+      "command": "show ipv6",
+      "output": "show ipv6\r\n\r\nNAME              : VPCS[1]\r\nLINK-LOCAL SCOPE  : fe80::250:79ff:fe66:6809/64\r\nGLOBAL SCOPE      : 2001:db8:10:6::a/64\r\nDNS               : \r\nROUTER LINK-LAYER : 00:05:73:a0:04:18\r\nMAC               : 00:50:79:66:68:09\r\nLPORT             : 10330\r\nRHOST:PORT        : 127.0.0.1:10331\r\nMTU:              : 1500\r\n\r\n\rVPCS> "
+    },
+    {
+      "node": "EXT-PC",
+      "command": "show ip",
+      "output": "show ip\r\n\r\nNAME        : EXT-PC[1]\r\nIP/MASK     : 203.0.113.10/27\r\nGATEWAY     : 203.0.113.1\r\nDNS         : \r\nMAC         : 00:50:79:66:68:08\r\nLPORT       : 10840\r\nRHOST:PORT  : 127.0.0.1:10841\r\nMTU         : 1500\r\n\r\n\rEXT-PC> "
+    },
+    {
+      "node": "HCMC-DIST-SW01",
+      "command": "show ipv6 neighbors",
+      "output": "show ipv6 neighbors\r\nIPv6 Address                              Age Link-layer Addr State Interface\r\nFE80::E41:73FF:FE62:0                      55 0c41.7362.0000  STALE Gi0/0\r\n\r\nHCMC-DIST-SW01#"
+    },
+    {
+      "node": "ISP-A",
+      "command": "show ipv6 neighbors",
+      "output": "show ipv6 neighbors\r\nIPv6 Address                              Age Link-layer Addr State Interface\r\n2001:DB8:101:10::1                          0 0cd7.0679.0000  REACH Gi0/0\r\nFE80::ED7:6FF:FE79:0                       54 0cd7.0679.0000  STALE Gi0/0\r\n2001:DB8:101:30::1                          0 -               INCMP Gi0/2\r\n\r\nISP-A#"
+    },
+    {
+      "node": "HCMC-EDGE-RTR01",
+      "command": "show policy-map interface",
+      "output": "show policy-map interface\r\n GigabitEthernet0/0 \r\n\r\n  Service-policy output: TVI-WAN-QOS\r\n\r\n    queue stats for all priority classes:\r\n      Queueing\r\n      queue limit 64 packets\r\n      (queue depth/total drops/no-buffer drops) 0/0/0\r\n      (pkts output/bytes output) 0/0\r\n\r\n    Class-map: TVI-VOICE (match-any)  \r\n      0 packets, 0 bytes\r\n      5 minute offered rate 0000 bps, drop rate 0000 bps\r\n      Match:  dscp ef (46)\r\n        0 packets, 0 bytes\r\n        5 minute rate 0 bps\r\n      Priority: 20% (200000 kbps), burst bytes 5000000, b/w exceed drops: 0\r\n      \r\n\r\n    Class-map: TVI-VIDEO (match-any)  \r\n      0 packets, 0 bytes\r\n      5 minute offered rate 0000 bps, drop rate 0000 bps\r\n      Match:  dscp af31 (26)\r\n        0 packets, 0 bytes\r\n        5 minute rate 0 bps\r\n      Queueing\r\n      queue limit 64 packets\r\n      (queue depth/total drops/no-buffer drops) 0/0/0\r\n      (pkts output/bytes output) 0/0\r\n      bandwidth 25% (250000 kbps)\r\n\r\n    Class-map: class-default (match-any)  \r\n      957 packets, 215922 bytes\r\n      5 minute offered rate 0000 bps, drop rate 0000 bps\r\n      Match: any \r\n      Queueing\r\n      queue limit 64 packets\r\n      (queue depth/total drops/no-buffer drops/flowdrops) 0/0/0/0\r\n      (pkts output/bytes output) 957/218176\r\n      Fair-queue: per-flow queue limit 16 packets\r\n GigabitEthernet0/2 \r\n\r\n  Service-policy input: TVI-LAN-MARK\r\n\r\n    Class-map: TVI-VOICE-SRC (match-all)  \r\n      0 packets, 0 bytes\r\n      5 minute offered rate 0000 bps, drop rate 0000 bps\r\n      Match: access-group name TVI-VOICE-ACL\r\n      QoS Set\r\n        dscp ef\r\n          Packets marked 0\r\n\r\n    Class-map: TVI-VOICE6-SRC (match-all)  \r\n      0 packets, 0 bytes\r\n      5 minute offered rate 0000 bps, drop rate 0000 bps\r\n      Match: access-group name TVI-VOICE6-SRC\r\n      QoS Set\r\n        dscp ef\r\n          Packets marked 0\r\n\r\n    Class-map: class-default (match-any)  \r\n      890 packets, 86556 bytes\r\n      5 minute offered rate 0000 bps, drop rate 0000 bps\r\n      Match: any \r\n GigabitEthernet0/5 \r\n\r\n  Service-policy input: TVI-LAN-MARK\r\n\r\n    Class-map: TVI-VOICE-SRC (match-all)  \r\n      0 packets, 0 bytes\r\n      5 minute offered rate 0000 bps, drop rate 0000 bps\r\n      Match: access-group name TVI-VOICE-ACL\r\n      QoS Set\r\n        dscp ef\r\n          Packets marked 0\r\n\r\n    Class-map: TVI-VOICE6-SRC (match-all)  \r\n      0 packets, 0 bytes\r\n      5 minute offered rate 0000 bps, drop rate 0000 bps\r\n      Match: access-group name TVI-VOICE6-SRC\r\n      QoS Set\r\n        dscp ef\r\n          Packets marked 0\r\n\r\n    Class-map: class-default (match-any)  \r\n      0 packets, 0 bytes\r\n      5 minute offered rate 0000 bps, drop rate 0000 bps\r\n      Match: any \r\nHCMC-EDGE-RTR01#"
+    },
+    {
+      "node": "HCM-HOST-VOICE",
+      "command": "ping 2001:db8:10:6::1 -c 10 -w 3000",
+      "output": "ping 2001:db8:10:6::1 -c 10 -w 3000\r\n\r\n2001:db8:10:6::1 icmp6_seq=1 ttl=64 time=14.783 ms\r\n2001:db8:10:6::1 icmp6_seq=2 ttl=64 time=6.661 ms\r\n2001:db8:10:6::1 icmp6_seq=3 ttl=64 time=6.444 ms\r\n2001:db8:10:6::1 icmp6_seq=4 ttl=64 time=26.996 ms\r\n2001:db8:10:6::1 icmp6_seq=5 ttl=64 time=8.192 ms\r\n2001:db8:10:6::1 icmp6_seq=6 ttl=64 time=6.542 ms\r\n2001:db8:10:6::1 icmp6_seq=7 ttl=64 time=6.365 ms\r\n2001:db8:10:6::1 icmp6_seq=8 ttl=64 time=6.894 ms\r\n2001:db8:10:6::1 icmp6_seq=9 ttl=64 time=6.400 ms\r\n2001:db8:10:6::1 icmp6_seq=10 ttl=64 time=9.928 ms\r\n\r\n\rVPCS> "
+    },
+    {
+      "node": "HCMC-DIST-SW01",
+      "command": "show ipv6 neighbors",
+      "output": "show ipv6 neighbors\r\nIPv6 Address                              Age Link-layer Addr State Interface\r\nFE80::E41:73FF:FE62:0                      56 0c41.7362.0000  STALE Gi0/0\r\n2001:DB8:10:6::A                            0 0050.7966.6809  REACH Vl48\r\n\r\nHCMC-DIST-SW01#"
+    },
+    {
+      "node": "HCM-HOST-VOICE",
+      "command": "ping 2001:db8:ffff:1::a -c 10 -w 3000",
+      "output": "ping 2001:db8:ffff:1::a -c 10 -w 3000\r\n\r\n2001:db8:ffff:1::a icmp6_seq=1 ttl=56 time=54.958 ms\r\n2001:db8:ffff:1::a icmp6_seq=2 ttl=56 time=27.154 ms\r\n2001:db8:ffff:1::a icmp6_seq=3 ttl=56 time=16.281 ms\r\n2001:db8:ffff:1::a icmp6_seq=4 ttl=56 time=12.050 ms\r\n2001:db8:ffff:1::a icmp6_seq=5 ttl=56 time=12.022 ms\r\n2001:db8:ffff:1::a icmp6_seq=6 ttl=56 time=21.267 ms\r\n2001:db8:ffff:1::a icmp6_seq=7 ttl=56 time=11.905 ms\r\n\r\n2001:db8:ffff:1::a icmp6_seq=8 timeout\r\n2001:db8:ffff:1::a icmp6_seq=9 ttl=56 time=12.322 ms\r\n2001:db8:ffff:1::a icmp6_seq=10 ttl=56 time=11.680 ms\r\n\r\n\rVPCS> "
+    }
+  ],
+  "finished_at_utc": "2026-12-04T15:32:38.994017+00:00"
+}

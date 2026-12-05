@@ -1,0 +1,12 @@
+show ip
+
+NAME        : EXT-PC[1]
+IP/MASK     : 203.0.113.10/27
+GATEWAY     : 203.0.113.1
+DNS         : 
+MAC         : 00:50:79:66:68:04
+LPORT       : 10480
+RHOST:PORT  : 127.0.0.1:10481
+MTU         : 1500
+
+EXT-PC> 

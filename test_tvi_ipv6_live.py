@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Small, reversible IPv6 checks against an already configured dev-ipv6 lab."""
+"""Small, reversible IPv6 checks against an explicitly selected GNS3 lab."""
 import argparse
 import json
 import os
@@ -16,8 +16,6 @@ for _stream in (sys.stdout, sys.stderr):
     if hasattr(_stream, "reconfigure"):
         _stream.reconfigure(encoding="utf-8", errors="backslashreplace")
 
-PROJECT_ID = "e280e0e3-086a-4e41-9128-cfab1c1af2ea"
-PROJECT_NAME = "dev-ipv6"
 CASES = {
     "gateway": ("HCM-FIN-1", "HCM-ASW-FIN", "HCMC-DIST-SW01"),
     "ospfv3": ("HCMC-DIST-SW01", "HCMC-CORE-SW01"),
@@ -43,14 +41,15 @@ def _vpcs(node, host, command):
 
 
 def _has_reply(output, target):
-    return bool(re.search(r"(?i)" + re.escape(target) + r"\s+(?:icmp6_seq=\d+|icmp_seq=\d+|is alive)", output)
-                or re.search(r"(?i)bytes from\s+" + re.escape(target), output))
+    from test_tvi_ipv6_qos_live import has_reply
+    return has_reply(output, target)
 
 
 def run_case(api, path, case, host, budget):
     required = CASES[case]
     power = b.LabPower(api, path)
-    data = {"case": case, "project": PROJECT_NAME, "project_id": PROJECT_ID,
+    project = api.req("GET", path)
+    data = {"case": case, "project": project["name"], "project_id": project["project_id"],
             "started_at_utc": datetime.now(timezone.utc).isoformat(), "nodes": list(required), "commands": {}}
     try:
         nodes = power.select(required, budget, pause=2)
@@ -88,12 +87,11 @@ def run_case(api, path, case, host, budget):
         elif case == "provider-bgp":
             for name in required:
                 data["commands"][name + "_bgp_ipv6"] = _ios(nodes[name], host, "show bgp ipv6 unicast summary")
-            if not any(re.search(r"\bEstablished\b|\s+\d+\s+\d+\s+\d+\s+\d+\s+\S+\s+\d+\s+\d+\s+\S+\s+\S+\s+\d+\s+\d+", value, re.I)
-                       for value in data["commands"].values()):
-                # IOS 15 commonly shows the received-prefix count in the final column.
-                if not any(re.search(r"(?m)^\s*2001:db8:101:10::1\s+\d+\s+\d+\s+\d+\s+\d+\s+\S+\s+\d+", value)
-                           for value in data["commands"].values()):
-                    raise RuntimeError("No IPv6 BGP neighbor summary row found")
+            state = _ios(nodes["HCMC-EDGE-RTR01"], host,
+                         "show bgp ipv6 unicast neighbors 2001:db8:101:10::2")
+            data["commands"]["provider_neighbor_state"] = state
+            if not re.search(r"BGP state\s*=\s*Established", state):
+                raise RuntimeError("The selected IPv6 provider neighbor is not Established")
         filename = _save_evidence(case, data)
         print("PASS", case, "evidence", filename.resolve())
         return True
@@ -119,7 +117,7 @@ def main():
     parser.add_argument("--host", default="10.8.0.1")
     parser.add_argument("--port", type=int, default=3080)
     parser.add_argument("--console-host")
-    parser.add_argument("--project-id", default=PROJECT_ID)
+    parser.add_argument("--project-id", required=True)
     parser.add_argument("--case", choices=CASES, required=True)
     parser.add_argument("--budget-mib", type=int, default=4096)
     parser.add_argument("--user", default="admin")
@@ -128,10 +126,10 @@ def main():
     args = parser.parse_args()
     api = b.GNS3Client(args.host, args.port, args.user, args.password, args.token, api_version="auto")
     project = api.req("GET", "/projects/" + args.project_id)
-    if project.get("name") != PROJECT_NAME or project.get("project_id") != PROJECT_ID:
-        raise RuntimeError("Refusing to test a project other than the verified dev-ipv6 UUID")
+    if project.get("project_id") != args.project_id:
+        raise RuntimeError("Project UUID mismatch")
     if project.get("status") != "opened":
-        raise RuntimeError("Open dev-ipv6 in GNS3 before running these live checks")
+        raise RuntimeError("Open the selected project in GNS3 before running these live checks")
     return 0 if run_case(api, "/projects/" + args.project_id, args.case,
                          args.console_host or args.host, args.budget_mib) else 1
 

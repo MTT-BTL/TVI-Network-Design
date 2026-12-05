@@ -1,0 +1,10 @@
+{
+  "node": "HCMC-SPINE02",
+  "invalid_capture": "HCMC-SPINE02-20261204T102014Z-before.invalid-console.txt",
+  "reason": "The pre-change console capture contains terminal length 0 instead of show running-config due to the command-response alignment bug. It is not a configuration backup. The collector now requires the requested command echo and backup hostname validation.",
+  "pre_change_configuration_recovered": false,
+  "post_change_configuration": "configs/HCMC-SPINE02.cfg",
+  "post_change_live_snapshot": "HCMC-SPINE02-20261205T013423Z-after.cfg",
+  "post_change_evidence": "inspect-20261205T013423Z.json",
+  "post_change_startup_ipv6_verified": true
+}

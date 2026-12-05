@@ -1,0 +1,480 @@
+{
+  "project_id": "29e8ca61-13ca-4f96-80c2-d24665aadadb",
+  "project": "Main",
+  "started_at_utc": "2026-12-04T12:55:25.602600+00:00",
+  "commands": [
+    {
+      "node": "HCM-HOST-EXEC",
+      "command": "show ipv6",
+      "output": "show ipv6\r\n\r\nNAME              : VPCS[1]\r\nLINK-LOCAL SCOPE  : fe80::250:79ff:fe66:6801/64\r\nGLOBAL SCOPE      : 2001:db8:10:1::a/64\r\nDNS               : \r\nROUTER LINK-LAYER : 00:05:73:a0:03:f2\r\nMAC               : 00:50:79:66:68:01\r\nLPORT             : 10240\r\nRHOST:PORT        : 127.0.0.1:10241\r\nMTU:              : 1500\r\n\r\n\rVPCS> "
+    },
+    {
+      "node": "HCM-HOST-EXEC",
+      "command": "ping 2001:db8:10:1::1 -c 3 -w 3000",
+      "output": "ping 2001:db8:10:1::1 -c 3 -w 3000\r\n\r\n2001:db8:10:1::1 icmp6_seq=1 ttl=64 time=23.354 ms\r\n2001:db8:10:1::1 icmp6_seq=2 ttl=64 time=7.090 ms\r\n2001:db8:10:1::1 icmp6_seq=3 ttl=64 time=7.323 ms\r\n\r\n\rVPCS> "
+    },
+    {
+      "node": "HCM-HOST-EXEC",
+      "command": "ping 10.10.1.1 -c 3 -w 3000",
+      "output": "ping 10.10.1.1 -c 3 -w 3000\r\n\r\n84 bytes from 10.10.1.1 icmp_seq=1 ttl=255 time=44.437 ms\r\n84 bytes from 10.10.1.1 icmp_seq=2 ttl=255 time=18.240 ms\r\n84 bytes from 10.10.1.1 icmp_seq=3 ttl=255 time=6.910 ms\r\n\r\n\rVPCS> "
+    },
+    {
+      "node": "HCM-FIN-1",
+      "command": "show ipv6",
+      "output": "show ipv6\r\n\r\nNAME              : HCM-FIN-1[1]\r\nLINK-LOCAL SCOPE  : fe80::250:79ff:fe66:6804/64\r\nGLOBAL SCOPE      : 2001:db8:10:2::6/64\r\nDNS               : \r\nROUTER LINK-LAYER : 00:05:73:a0:03:f3\r\nMAC               : 00:50:79:66:68:04\r\nLPORT             : 10258\r\nRHOST:PORT        : 127.0.0.1:10259\r\nMTU:              : 1500\r\n\r\n\rHCM-FIN-1> "
+    },
+    {
+      "node": "HCM-FIN-1",
+      "command": "ping 2001:db8:10:2::1 -c 3 -w 3000",
+      "output": "ping 2001:db8:10:2::1 -c 3 -w 3000\r\n\r\n2001:db8:10:2::1 icmp6_seq=1 ttl=64 time=12.971 ms\r\n2001:db8:10:2::1 icmp6_seq=2 ttl=64 time=8.431 ms\r\n2001:db8:10:2::1 icmp6_seq=3 ttl=64 time=7.156 ms\r\n\r\n\rHCM-FIN-1> "
+    },
+    {
+      "node": "HCM-FIN-1",
+      "command": "ping 10.10.1.65 -c 3 -w 3000",
+      "output": "ping 10.10.1.65 -c 3 -w 3000\r\n\r\n84 bytes from 10.10.1.65 icmp_seq=1 ttl=255 time=7.524 ms\r\n84 bytes from 10.10.1.65 icmp_seq=2 ttl=255 time=6.928 ms\r\n84 bytes from 10.10.1.65 icmp_seq=3 ttl=255 time=6.774 ms\r\n\r\n\rHCM-FIN-1> "
+    },
+    {
+      "node": "HCM-HOST-ENG",
+      "command": "show ipv6",
+      "output": "show ipv6\r\n\r\nNAME              : HCM-HOST-ENG[1]\r\nLINK-LOCAL SCOPE  : fe80::250:79ff:fe66:6803/64\r\nGLOBAL SCOPE      : 2001:db8:10:3::a/64\r\nDNS               : \r\nROUTER LINK-LAYER : 00:05:73:a0:03:fc\r\nMAC               : 00:50:79:66:68:03\r\nLPORT             : 10276\r\nRHOST:PORT        : 127.0.0.1:10277\r\nMTU:              : 1500\r\n\r\n\rHCM-HOST-ENG> "
+    },
+    {
+      "node": "HCM-HOST-ENG",
+      "command": "ping 2001:db8:10:3::1 -c 3 -w 3000",
+      "output": "ping 2001:db8:10:3::1 -c 3 -w 3000\r\n\r\n2001:db8:10:3::1 icmp6_seq=1 ttl=64 time=11.783 ms\r\n2001:db8:10:3::1 icmp6_seq=2 ttl=64 time=8.504 ms\r\n2001:db8:10:3::1 icmp6_seq=3 ttl=64 time=7.122 ms\r\n\r\n\rHCM-HOST-ENG> "
+    },
+    {
+      "node": "HCM-HOST-ENG",
+      "command": "ping 10.10.2.1 -c 3 -w 3000",
+      "output": "ping 10.10.2.1 -c 3 -w 3000\r\n\r\n84 bytes from 10.10.2.1 icmp_seq=1 ttl=255 time=7.409 ms\r\n84 bytes from 10.10.2.1 icmp_seq=2 ttl=255 time=7.194 ms\r\n84 bytes from 10.10.2.1 icmp_seq=3 ttl=255 time=6.655 ms\r\n\r\n\rHCM-HOST-ENG> "
+    },
+    {
+      "node": "HCM-HOST-RESEARCH",
+      "command": "show ipv6",
+      "output": "show ipv6\r\n\r\nNAME              : VPCS[1]\r\nLINK-LOCAL SCOPE  : fe80::250:79ff:fe66:6812/64\r\nGLOBAL SCOPE      : 2001:db8:10:4::a/64\r\nDNS               : \r\nROUTER LINK-LAYER : 00:05:73:a0:03:fe\r\nMAC               : 00:50:79:66:68:12\r\nLPORT             : 10294\r\nRHOST:PORT        : 127.0.0.1:10295\r\nMTU:              : 1500\r\n\r\n\rVPCS> "
+    },
+    {
+      "node": "HCM-HOST-RESEARCH",
+      "command": "ping 2001:db8:10:4::1 -c 3 -w 3000",
+      "output": "ping 2001:db8:10:4::1 -c 3 -w 3000\r\n\r\n2001:db8:10:4::1 icmp6_seq=1 ttl=64 time=11.861 ms\r\n2001:db8:10:4::1 icmp6_seq=2 ttl=64 time=8.650 ms\r\n2001:db8:10:4::1 icmp6_seq=3 ttl=64 time=7.186 ms\r\n\r\n\rVPCS> "
+    },
+    {
+      "node": "HCM-HOST-RESEARCH",
+      "command": "ping 10.10.2.129 -c 3 -w 3000",
+      "output": "ping 10.10.2.129 -c 3 -w 3000\r\n\r\n84 bytes from 10.10.2.129 icmp_seq=1 ttl=255 time=7.482 ms\r\n84 bytes from 10.10.2.129 icmp_seq=2 ttl=255 time=7.105 ms\r\n84 bytes from 10.10.2.129 icmp_seq=3 ttl=255 time=7.025 ms\r\n\r\n\rVPCS> "
+    },
+    {
+      "node": "HCM-HOST-OFFICE",
+      "command": "show ipv6",
+      "output": "show ipv6\r\n\r\nNAME              : VPCS[1]\r\nLINK-LOCAL SCOPE  : fe80::250:79ff:fe66:680d/64\r\nGLOBAL SCOPE      : 2001:db8:10:5::a/64\r\nDNS               : \r\nROUTER LINK-LAYER : 00:05:73:a0:03:fd\r\nMAC               : 00:50:79:66:68:0d\r\nLPORT             : 10312\r\nRHOST:PORT        : 127.0.0.1:10313\r\nMTU:              : 1500\r\n\r\n\rVPCS> "
+    },
+    {
+      "node": "HCM-HOST-OFFICE",
+      "command": "ping 2001:db8:10:5::1 -c 3 -w 3000",
+      "output": "ping 2001:db8:10:5::1 -c 3 -w 3000\r\n\r\n2001:db8:10:5::1 icmp6_seq=1 ttl=64 time=18.337 ms\r\n2001:db8:10:5::1 icmp6_seq=2 ttl=64 time=11.743 ms\r\n2001:db8:10:5::1 icmp6_seq=3 ttl=64 time=9.997 ms\r\n\r\n\rVPCS> "
+    },
+    {
+      "node": "HCM-HOST-OFFICE",
+      "command": "ping 10.10.16.1 -c 3 -w 3000",
+      "output": "ping 10.10.16.1 -c 3 -w 3000\r\n\r\n84 bytes from 10.10.16.1 icmp_seq=1 ttl=255 time=9.962 ms\r\n84 bytes from 10.10.16.1 icmp_seq=2 ttl=255 time=8.755 ms\r\n84 bytes from 10.10.16.1 icmp_seq=3 ttl=255 time=8.196 ms\r\n\r\n\rVPCS> "
+    },
+    {
+      "node": "HCM-HOST-VOICE",
+      "command": "show ipv6",
+      "output": "show ipv6\r\n\r\nNAME              : VPCS[1]\r\nLINK-LOCAL SCOPE  : fe80::250:79ff:fe66:6809/64\r\nGLOBAL SCOPE      : 2001:db8:10:6::a/64\r\nDNS               : \r\nROUTER LINK-LAYER : 00:05:73:a0:04:18\r\nMAC               : 00:50:79:66:68:09\r\nLPORT             : 10330\r\nRHOST:PORT        : 127.0.0.1:10331\r\nMTU:              : 1500\r\n\r\n\rVPCS> "
+    },
+    {
+      "node": "HCM-HOST-VOICE",
+      "command": "ping 2001:db8:10:6::1 -c 3 -w 3000",
+      "output": "ping 2001:db8:10:6::1 -c 3 -w 3000\r\n\r\n2001:db8:10:6::1 icmp6_seq=1 ttl=64 time=8.680 ms\r\n2001:db8:10:6::1 icmp6_seq=2 ttl=64 time=8.688 ms\r\n2001:db8:10:6::1 icmp6_seq=3 ttl=64 time=8.125 ms\r\n\r\n\rVPCS> "
+    },
+    {
+      "node": "HCM-HOST-VOICE",
+      "command": "ping 10.10.32.1 -c 3 -w 3000",
+      "output": "ping 10.10.32.1 -c 3 -w 3000\r\n\r\n84 bytes from 10.10.32.1 icmp_seq=1 ttl=255 time=8.431 ms\r\n84 bytes from 10.10.32.1 icmp_seq=2 ttl=255 time=8.410 ms\r\n84 bytes from 10.10.32.1 icmp_seq=3 ttl=255 time=8.949 ms\r\n\r\n\rVPCS> "
+    },
+    {
+      "node": "HCM-HOST-GUEST",
+      "command": "show ipv6",
+      "output": "show ipv6\r\n\r\nNAME              : VPCS[1]\r\nLINK-LOCAL SCOPE  : fe80::250:79ff:fe66:6806/64\r\nGLOBAL SCOPE      : 2001:db8:10:7::a/64\r\nDNS               : \r\nROUTER LINK-LAYER : 00:05:73:a0:04:24\r\nMAC               : 00:50:79:66:68:06\r\nLPORT             : 10348\r\nRHOST:PORT        : 127.0.0.1:10349\r\nMTU:              : 1500\r\n\r\n\rVPCS> "
+    },
+    {
+      "node": "HCM-HOST-GUEST",
+      "command": "ping 2001:db8:10:7::1 -c 3 -w 3000",
+      "output": "ping 2001:db8:10:7::1 -c 3 -w 3000\r\n\r\n2001:db8:10:7::1 icmp6_seq=1 ttl=64 time=15.462 ms\r\n2001:db8:10:7::1 icmp6_seq=2 ttl=64 time=8.936 ms\r\n2001:db8:10:7::1 icmp6_seq=3 ttl=64 time=7.380 ms\r\n\r\n\rVPCS> "
+    },
+    {
+      "node": "HCM-HOST-GUEST",
+      "command": "ping 10.10.40.1 -c 3 -w 3000",
+      "output": "ping 10.10.40.1 -c 3 -w 3000\r\n\r\n84 bytes from 10.10.40.1 icmp_seq=1 ttl=255 time=16.891 ms\r\n84 bytes from 10.10.40.1 icmp_seq=2 ttl=255 time=7.296 ms\r\n84 bytes from 10.10.40.1 icmp_seq=3 ttl=255 time=8.819 ms\r\n\r\n\rVPCS> "
+    },
+    {
+      "node": "HCM-HOST-MGMT",
+      "command": "show ipv6",
+      "output": "show ipv6\r\n\r\nNAME              : VPCS[1]\r\nLINK-LOCAL SCOPE  : fe80::250:79ff:fe66:680f/64\r\nGLOBAL SCOPE      : 2001:db8:10:8::a/64\r\nDNS               : \r\nROUTER LINK-LAYER : 00:05:73:a0:04:4b\r\nMAC               : 00:50:79:66:68:0f\r\nLPORT             : 10366\r\nRHOST:PORT        : 127.0.0.1:10367\r\nMTU:              : 1500\r\n\r\n\rVPCS> "
+    },
+    {
+      "node": "HCM-HOST-MGMT",
+      "command": "ping 2001:db8:10:8::1 -c 3 -w 3000",
+      "output": "ping 2001:db8:10:8::1 -c 3 -w 3000\r\n\r\n2001:db8:10:8::1 icmp6_seq=1 ttl=64 time=12.791 ms\r\n2001:db8:10:8::1 icmp6_seq=2 ttl=64 time=8.568 ms\r\n2001:db8:10:8::1 icmp6_seq=3 ttl=64 time=7.143 ms\r\n\r\n\rVPCS> "
+    },
+    {
+      "node": "HCM-HOST-MGMT",
+      "command": "ping 10.10.99.1 -c 3 -w 3000",
+      "output": "ping 10.10.99.1 -c 3 -w 3000\r\n\r\n84 bytes from 10.10.99.1 icmp_seq=1 ttl=255 time=7.550 ms\r\n84 bytes from 10.10.99.1 icmp_seq=2 ttl=255 time=7.529 ms\r\n84 bytes from 10.10.99.1 icmp_seq=3 ttl=255 time=7.271 ms\r\n\r\n\rVPCS> "
+    },
+    {
+      "node": "HCM-HOST-INFRA",
+      "command": "show ipv6",
+      "output": "show ipv6\r\n\r\nNAME              : VPCS[1]\r\nLINK-LOCAL SCOPE  : fe80::250:79ff:fe66:680e/64\r\nGLOBAL SCOPE      : 2001:db8:10:9::a/64\r\nDNS               : \r\nROUTER LINK-LAYER : 0c:f2:c0:40:80:32\r\nMAC               : 00:50:79:66:68:0e\r\nLPORT             : 10400\r\nRHOST:PORT        : 127.0.0.1:10401\r\nMTU:              : 1500\r\n\r\n\rVPCS> "
+    },
+    {
+      "node": "HCM-HOST-INFRA",
+      "command": "ping 2001:db8:10:9::1 -c 3 -w 3000",
+      "output": "ping 2001:db8:10:9::1 -c 3 -w 3000\r\n\r\n2001:db8:10:9::1 icmp6_seq=1 ttl=64 time=23.601 ms\r\n2001:db8:10:9::1 icmp6_seq=2 ttl=64 time=8.149 ms\r\n2001:db8:10:9::1 icmp6_seq=3 ttl=64 time=8.443 ms\r\n\r\n\rVPCS> "
+    },
+    {
+      "node": "HCM-HOST-INFRA",
+      "command": "ping 10.10.64.1 -c 3 -w 3000",
+      "output": "ping 10.10.64.1 -c 3 -w 3000\r\n\r\n84 bytes from 10.10.64.1 icmp_seq=1 ttl=255 time=55.582 ms\r\n84 bytes from 10.10.64.1 icmp_seq=2 ttl=255 time=36.024 ms\r\n84 bytes from 10.10.64.1 icmp_seq=3 ttl=255 time=8.022 ms\r\n\r\n\rVPCS> "
+    },
+    {
+      "node": "HCM-HOST-APP",
+      "command": "show ipv6",
+      "output": "show ipv6\r\n\r\nNAME              : HCM-HOST-APP[1]\r\nLINK-LOCAL SCOPE  : fe80::250:79ff:fe66:6810/64\r\nGLOBAL SCOPE      : 2001:db8:10:a::a/64\r\nDNS               : \r\nROUTER LINK-LAYER : 0c:f2:c0:40:80:3d\r\nMAC               : 00:50:79:66:68:10\r\nLPORT             : 10418\r\nRHOST:PORT        : 127.0.0.1:10419\r\nMTU:              : 1500\r\n\r\n\rHCM-HOST-APP> "
+    },
+    {
+      "node": "HCM-HOST-APP",
+      "command": "ping 2001:db8:10:a::1 -c 3 -w 3000",
+      "output": "ping 2001:db8:10:a::1 -c 3 -w 3000\r\n\r\n2001:db8:10:a::1 icmp6_seq=1 ttl=64 time=17.152 ms\r\n2001:db8:10:a::1 icmp6_seq=2 ttl=64 time=11.435 ms\r\n2001:db8:10:a::1 icmp6_seq=3 ttl=64 time=7.650 ms\r\n\r\n\rHCM-HOST-APP> "
+    },
+    {
+      "node": "HCM-HOST-APP",
+      "command": "ping 10.10.68.1 -c 3 -w 3000",
+      "output": "ping 10.10.68.1 -c 3 -w 3000\r\n\r\n84 bytes from 10.10.68.1 icmp_seq=1 ttl=255 time=10.299 ms\r\n84 bytes from 10.10.68.1 icmp_seq=2 ttl=255 time=8.087 ms\r\n84 bytes from 10.10.68.1 icmp_seq=3 ttl=255 time=7.796 ms\r\n\r\n\rHCM-HOST-APP> "
+    },
+    {
+      "node": "HCM-HOST-DB",
+      "command": "show ipv6",
+      "output": "show ipv6\r\n\r\nNAME              : HCM-HOST-DB[1]\r\nLINK-LOCAL SCOPE  : fe80::250:79ff:fe66:6814/64\r\nGLOBAL SCOPE      : 2001:db8:10:b::a/64\r\nDNS               : \r\nROUTER LINK-LAYER : 0c:64:01:0f:80:3e\r\nMAC               : 00:50:79:66:68:14\r\nLPORT             : 10452\r\nRHOST:PORT        : 127.0.0.1:10453\r\nMTU:              : 1500\r\n\r\n\rHCM-HOST-DB> "
+    },
+    {
+      "node": "HCM-HOST-DB",
+      "command": "ping 2001:db8:10:b::1 -c 3 -w 3000",
+      "output": "ping 2001:db8:10:b::1 -c 3 -w 3000\r\n\r\n2001:db8:10:b::1 icmp6_seq=1 ttl=64 time=225.229 ms\r\n2001:db8:10:b::1 icmp6_seq=2 ttl=64 time=51.796 ms\r\n2001:db8:10:b::1 icmp6_seq=3 ttl=64 time=88.863 ms\r\n\r\n\rHCM-HOST-DB> "
+    },
+    {
+      "node": "HCM-HOST-DB",
+      "command": "ping 10.10.72.1 -c 3 -w 3000",
+      "output": "ping 10.10.72.1 -c 3 -w 3000\r\n\r\n10.10.72.1 icmp_seq=1 timeout\r\n84 bytes from 10.10.72.1 icmp_seq=2 ttl=255 time=9.948 ms\r\n84 bytes from 10.10.72.1 icmp_seq=3 ttl=255 time=8.015 ms\r\n\r\n\rHCM-HOST-DB> "
+    },
+    {
+      "node": "HCM-HOST-DB",
+      "command": "ping 10.10.72.1 -c 3 -w 3000",
+      "output": "ping 10.10.72.1 -c 3 -w 3000\r\n\r\n84 bytes from 10.10.72.1 icmp_seq=1 ttl=255 time=8.376 ms\r\n84 bytes from 10.10.72.1 icmp_seq=2 ttl=255 time=9.887 ms\r\n84 bytes from 10.10.72.1 icmp_seq=3 ttl=255 time=8.470 ms\r\n\r\n\rHCM-HOST-DB> "
+    },
+    {
+      "node": "HCM-HOST-DMZ",
+      "command": "show ipv6",
+      "output": "show ipv6\r\n\r\nNAME              : HCM-HOST-DMZ[1]\r\nLINK-LOCAL SCOPE  : fe80::250:79ff:fe66:680b/64\r\nGLOBAL SCOPE      : 2001:db8:10:c::a/64\r\nDNS               : \r\nROUTER LINK-LAYER : 00:05:73:a0:04:2e\r\nMAC               : 00:50:79:66:68:0b\r\nLPORT             : 10482\r\nRHOST:PORT        : 127.0.0.1:10483\r\nMTU:              : 1500\r\n\r\n\rHCM-HOST-DMZ> "
+    },
+    {
+      "node": "HCM-HOST-DMZ",
+      "command": "ping 2001:db8:10:c::1 -c 3 -w 3000",
+      "output": "ping 2001:db8:10:c::1 -c 3 -w 3000\r\n\r\n2001:db8:10:c::1 icmp6_seq=1 ttl=64 time=15.900 ms\r\n2001:db8:10:c::1 icmp6_seq=2 ttl=64 time=6.881 ms\r\n2001:db8:10:c::1 icmp6_seq=3 ttl=64 time=7.045 ms\r\n\r\n\rHCM-HOST-DMZ> "
+    },
+    {
+      "node": "HCM-HOST-DMZ",
+      "command": "ping 10.10.80.1 -c 3 -w 3000",
+      "output": "ping 10.10.80.1 -c 3 -w 3000\r\n\r\n84 bytes from 10.10.80.1 icmp_seq=1 ttl=255 time=42.957 ms\r\n84 bytes from 10.10.80.1 icmp_seq=2 ttl=255 time=23.185 ms\r\n84 bytes from 10.10.80.1 icmp_seq=3 ttl=255 time=6.686 ms\r\n\r\n\rHCM-HOST-DMZ> "
+    },
+    {
+      "node": "DN-HOST-LOG",
+      "command": "show ipv6",
+      "output": "show ipv6\r\n\r\nNAME              : DN-HOST-LOG[1]\r\nLINK-LOCAL SCOPE  : fe80::250:79ff:fe66:6815/64\r\nGLOBAL SCOPE      : 2001:db8:30:1::a/64\r\nDNS               : \r\nROUTER LINK-LAYER : 00:05:73:a0:04:06\r\nMAC               : 00:50:79:66:68:15\r\nLPORT             : 10516\r\nRHOST:PORT        : 127.0.0.1:10517\r\nMTU:              : 1500\r\n\r\n\rDN-HOST-LOG> "
+    },
+    {
+      "node": "DN-HOST-LOG",
+      "command": "ping 2001:db8:30:1::1 -c 3 -w 3000",
+      "output": "ping 2001:db8:30:1::1 -c 3 -w 3000\r\n\r\n2001:db8:30:1::1 icmp6_seq=1 ttl=64 time=22.475 ms\r\n2001:db8:30:1::1 icmp6_seq=2 ttl=64 time=6.480 ms\r\n2001:db8:30:1::1 icmp6_seq=3 ttl=64 time=6.780 ms\r\n\r\n\rDN-HOST-LOG> "
+    },
+    {
+      "node": "DN-HOST-LOG",
+      "command": "ping 10.30.30.1 -c 3 -w 3000",
+      "output": "ping 10.30.30.1 -c 3 -w 3000\r\n\r\n84 bytes from 10.30.30.1 icmp_seq=1 ttl=255 time=39.502 ms\r\n84 bytes from 10.30.30.1 icmp_seq=2 ttl=255 time=17.100 ms\r\n84 bytes from 10.30.30.1 icmp_seq=3 ttl=255 time=7.202 ms\r\n\r\n\rDN-HOST-LOG> "
+    },
+    {
+      "node": "DN-HOST-IOT",
+      "command": "show ipv6",
+      "output": "show ipv6\r\n\r\nNAME              : DN-HOST-IOT[1]\r\nLINK-LOCAL SCOPE  : fe80::250:79ff:fe66:680c/64\r\nGLOBAL SCOPE      : 2001:db8:30:2::a/64\r\nDNS               : \r\nROUTER LINK-LAYER : 00:05:73:a0:04:10\r\nMAC               : 00:50:79:66:68:0c\r\nLPORT             : 10534\r\nRHOST:PORT        : 127.0.0.1:10535\r\nMTU:              : 1500\r\n\r\n\rDN-HOST-IOT> "
+    },
+    {
+      "node": "DN-HOST-IOT",
+      "command": "ping 2001:db8:30:2::1 -c 3 -w 3000",
+      "output": "ping 2001:db8:30:2::1 -c 3 -w 3000\r\n\r\n2001:db8:30:2::1 icmp6_seq=1 ttl=64 time=11.833 ms\r\n2001:db8:30:2::1 icmp6_seq=2 ttl=64 time=8.658 ms\r\n2001:db8:30:2::1 icmp6_seq=3 ttl=64 time=7.427 ms\r\n\r\n\rDN-HOST-IOT> "
+    },
+    {
+      "node": "DN-HOST-IOT",
+      "command": "ping 10.30.64.1 -c 3 -w 3000",
+      "output": "ping 10.30.64.1 -c 3 -w 3000\r\n\r\n84 bytes from 10.30.64.1 icmp_seq=1 ttl=255 time=16.435 ms\r\n84 bytes from 10.30.64.1 icmp_seq=2 ttl=255 time=7.884 ms\r\n84 bytes from 10.30.64.1 icmp_seq=3 ttl=255 time=7.467 ms\r\n\r\n\rDN-HOST-IOT> "
+    },
+    {
+      "node": "DN-HOST-GUEST",
+      "command": "show ipv6",
+      "output": "show ipv6\r\n\r\nNAME              : VPCS[1]\r\nLINK-LOCAL SCOPE  : fe80::250:79ff:fe66:680a/64\r\nGLOBAL SCOPE      : 2001:db8:30:3::a/64\r\nDNS               : \r\nROUTER LINK-LAYER : 00:05:73:a0:04:24\r\nMAC               : 00:50:79:66:68:0a\r\nLPORT             : 10552\r\nRHOST:PORT        : 127.0.0.1:10553\r\nMTU:              : 1500\r\n\r\n\rVPCS> "
+    },
+    {
+      "node": "DN-HOST-GUEST",
+      "command": "ping 2001:db8:30:3::1 -c 3 -w 3000",
+      "output": "ping 2001:db8:30:3::1 -c 3 -w 3000\r\n\r\n2001:db8:30:3::1 icmp6_seq=1 ttl=64 time=12.621 ms\r\n2001:db8:30:3::1 icmp6_seq=2 ttl=64 time=8.558 ms\r\n2001:db8:30:3::1 icmp6_seq=3 ttl=64 time=6.716 ms\r\n\r\n\rVPCS> "
+    },
+    {
+      "node": "DN-HOST-GUEST",
+      "command": "ping 10.30.60.1 -c 3 -w 3000",
+      "output": "ping 10.30.60.1 -c 3 -w 3000\r\n\r\n84 bytes from 10.30.60.1 icmp_seq=1 ttl=255 time=7.760 ms\r\n84 bytes from 10.30.60.1 icmp_seq=2 ttl=255 time=6.648 ms\r\n84 bytes from 10.30.60.1 icmp_seq=3 ttl=255 time=6.990 ms\r\n\r\n\rVPCS> "
+    },
+    {
+      "node": "DN-HOST-MGMT",
+      "command": "show ipv6",
+      "output": "show ipv6\r\n\r\nNAME              : DN-HOST-MGMT[1]\r\nLINK-LOCAL SCOPE  : fe80::250:79ff:fe66:6800/64\r\nGLOBAL SCOPE      : 2001:db8:30:4::a/64\r\nDNS               : \r\nROUTER LINK-LAYER : 00:05:73:a0:04:4b\r\nMAC               : 00:50:79:66:68:00\r\nLPORT             : 10570\r\nRHOST:PORT        : 127.0.0.1:10571\r\nMTU:              : 1500\r\n\r\n\rDN-HOST-MGMT> "
+    },
+    {
+      "node": "DN-HOST-MGMT",
+      "command": "ping 2001:db8:30:4::1 -c 3 -w 3000",
+      "output": "ping 2001:db8:30:4::1 -c 3 -w 3000\r\n\r\n2001:db8:30:4::1 icmp6_seq=1 ttl=64 time=11.711 ms\r\n2001:db8:30:4::1 icmp6_seq=2 ttl=64 time=8.413 ms\r\n2001:db8:30:4::1 icmp6_seq=3 ttl=64 time=6.504 ms\r\n\r\n\rDN-HOST-MGMT> "
+    },
+    {
+      "node": "DN-HOST-MGMT",
+      "command": "ping 10.30.240.1 -c 3 -w 3000",
+      "output": "ping 10.30.240.1 -c 3 -w 3000\r\n\r\n84 bytes from 10.30.240.1 icmp_seq=1 ttl=255 time=7.243 ms\r\n84 bytes from 10.30.240.1 icmp_seq=2 ttl=255 time=7.046 ms\r\n84 bytes from 10.30.240.1 icmp_seq=3 ttl=255 time=6.977 ms\r\n\r\n\rDN-HOST-MGMT> "
+    },
+    {
+      "node": "HN-HOST-RND",
+      "command": "show ipv6",
+      "output": "show ipv6\r\n\r\nNAME              : HN-HOST-RND[1]\r\nLINK-LOCAL SCOPE  : fe80::250:79ff:fe66:6802/64\r\nGLOBAL SCOPE      : 2001:db8:20:1::a/64\r\nDNS               : \r\nROUTER LINK-LAYER : 00:05:73:a0:03:fc\r\nMAC               : 00:50:79:66:68:02\r\nLPORT             : 10604\r\nRHOST:PORT        : 127.0.0.1:10605\r\nMTU:              : 1500\r\n\r\n\rHN-HOST-RND> "
+    },
+    {
+      "node": "HN-HOST-RND",
+      "command": "ping 2001:db8:20:1::1 -c 3 -w 3000",
+      "output": "ping 2001:db8:20:1::1 -c 3 -w 3000\r\n\r\n2001:db8:20:1::1 icmp6_seq=1 ttl=64 time=16.751 ms\r\n2001:db8:20:1::1 icmp6_seq=2 ttl=64 time=7.326 ms\r\n2001:db8:20:1::1 icmp6_seq=3 ttl=64 time=7.970 ms\r\n\r\n\rHN-HOST-RND> "
+    },
+    {
+      "node": "HN-HOST-RND",
+      "command": "ping 10.20.20.1 -c 3 -w 3000",
+      "output": "ping 10.20.20.1 -c 3 -w 3000\r\n\r\n84 bytes from 10.20.20.1 icmp_seq=1 ttl=255 time=43.826 ms\r\n84 bytes from 10.20.20.1 icmp_seq=2 ttl=255 time=16.266 ms\r\n84 bytes from 10.20.20.1 icmp_seq=3 ttl=255 time=10.133 ms\r\n\r\n\rHN-HOST-RND> "
+    },
+    {
+      "node": "HN-HOST-AI",
+      "command": "show ipv6",
+      "output": "show ipv6\r\n\r\nNAME              : HN-HOST-AI[1]\r\nLINK-LOCAL SCOPE  : fe80::250:79ff:fe66:6813/64\r\nGLOBAL SCOPE      : 2001:db8:20:2::a/64\r\nDNS               : \r\nROUTER LINK-LAYER : 00:05:73:a0:04:01\r\nMAC               : 00:50:79:66:68:13\r\nLPORT             : 10622\r\nRHOST:PORT        : 127.0.0.1:10623\r\nMTU:              : 1500\r\n\r\n\rHN-HOST-AI> "
+    },
+    {
+      "node": "HN-HOST-AI",
+      "command": "ping 2001:db8:20:2::1 -c 3 -w 3000",
+      "output": "ping 2001:db8:20:2::1 -c 3 -w 3000\r\n\r\n2001:db8:20:2::1 icmp6_seq=1 ttl=64 time=12.135 ms\r\n2001:db8:20:2::1 icmp6_seq=2 ttl=64 time=9.399 ms\r\n2001:db8:20:2::1 icmp6_seq=3 ttl=64 time=7.087 ms\r\n\r\n\rHN-HOST-AI> "
+    },
+    {
+      "node": "HN-HOST-AI",
+      "command": "ping 10.20.24.1 -c 3 -w 3000",
+      "output": "ping 10.20.24.1 -c 3 -w 3000\r\n\r\n84 bytes from 10.20.24.1 icmp_seq=1 ttl=255 time=7.369 ms\r\n84 bytes from 10.20.24.1 icmp_seq=2 ttl=255 time=7.696 ms\r\n84 bytes from 10.20.24.1 icmp_seq=3 ttl=255 time=6.791 ms\r\n\r\n\rHN-HOST-AI> "
+    },
+    {
+      "node": "HN-HOST-GUEST",
+      "command": "show ipv6",
+      "output": "show ipv6\r\n\r\nNAME              : VPCS[1]\r\nLINK-LOCAL SCOPE  : fe80::250:79ff:fe66:6807/64\r\nGLOBAL SCOPE      : 2001:db8:20:3::a/64\r\nDNS               : \r\nROUTER LINK-LAYER : 00:05:73:a0:04:24\r\nMAC               : 00:50:79:66:68:07\r\nLPORT             : 10640\r\nRHOST:PORT        : 127.0.0.1:10641\r\nMTU:              : 1500\r\n\r\n\rVPCS> "
+    },
+    {
+      "node": "HN-HOST-GUEST",
+      "command": "ping 2001:db8:20:3::1 -c 3 -w 3000",
+      "output": "ping 2001:db8:20:3::1 -c 3 -w 3000\r\n\r\n2001:db8:20:3::1 icmp6_seq=1 ttl=64 time=12.629 ms\r\n2001:db8:20:3::1 icmp6_seq=2 ttl=64 time=8.160 ms\r\n2001:db8:20:3::1 icmp6_seq=3 ttl=64 time=7.343 ms\r\n\r\n\rVPCS> "
+    },
+    {
+      "node": "HN-HOST-GUEST",
+      "command": "ping 10.20.60.1 -c 3 -w 3000",
+      "output": "ping 10.20.60.1 -c 3 -w 3000\r\n\r\n84 bytes from 10.20.60.1 icmp_seq=1 ttl=255 time=18.258 ms\r\n84 bytes from 10.20.60.1 icmp_seq=2 ttl=255 time=7.379 ms\r\n84 bytes from 10.20.60.1 icmp_seq=3 ttl=255 time=7.385 ms\r\n\r\n\rVPCS> "
+    },
+    {
+      "node": "HN-HOST-MGMT",
+      "command": "show ipv6",
+      "output": "show ipv6\r\n\r\nNAME              : HN-HOST-MGMT[1]\r\nLINK-LOCAL SCOPE  : fe80::250:79ff:fe66:6811/64\r\nGLOBAL SCOPE      : 2001:db8:20:4::a/64\r\nDNS               : \r\nROUTER LINK-LAYER : 00:05:73:a0:04:4b\r\nMAC               : 00:50:79:66:68:11\r\nLPORT             : 10658\r\nRHOST:PORT        : 127.0.0.1:10659\r\nMTU:              : 1500\r\n\r\n\rHN-HOST-MGMT> "
+    },
+    {
+      "node": "HN-HOST-MGMT",
+      "command": "ping 2001:db8:20:4::1 -c 3 -w 3000",
+      "output": "ping 2001:db8:20:4::1 -c 3 -w 3000\r\n\r\n2001:db8:20:4::1 icmp6_seq=1 ttl=64 time=11.905 ms\r\n2001:db8:20:4::1 icmp6_seq=2 ttl=64 time=9.303 ms\r\n2001:db8:20:4::1 icmp6_seq=3 ttl=64 time=7.517 ms\r\n\r\n\rHN-HOST-MGMT> "
+    },
+    {
+      "node": "HN-HOST-MGMT",
+      "command": "ping 10.20.240.1 -c 3 -w 3000",
+      "output": "ping 10.20.240.1 -c 3 -w 3000\r\n\r\n84 bytes from 10.20.240.1 icmp_seq=1 ttl=255 time=7.370 ms\r\n84 bytes from 10.20.240.1 icmp_seq=2 ttl=255 time=7.330 ms\r\n84 bytes from 10.20.240.1 icmp_seq=3 ttl=255 time=7.041 ms\r\n\r\n\rHN-HOST-MGMT> "
+    },
+    {
+      "node": "HCMC-CORE-SW01",
+      "command": "show ipv6 ospf neighbor",
+      "output": "show ipv6 ospf neighbor\r\n\r\n            OSPFv3 Router with ID (10.10.255.18) (Process ID 10)\r\n\r\nNeighbor ID     Pri   State           Dead Time   Interface ID    Interface\r\n10.10.255.24      1   FULL/DR         00:00:34    19              Vlan252\r\n10.10.255.12      1   FULL/BDR        00:00:37    4               GigabitEthernet1/0\r\n10.10.255.23      1   FULL/DR         00:00:39    14              GigabitEthernet0/3\r\n10.10.255.11      1   FULL/BDR        00:00:33    4               GigabitEthernet0/2\r\n10.10.255.17      1   FULL/BDR        00:00:31    14              GigabitEthernet0/0\r\nHCMC-CORE-SW01#"
+    },
+    {
+      "node": "HCMC-CORE-SW01",
+      "command": "show ipv6 route",
+      "output": "show ipv6 route\r\nIPv6 Routing Table - default - 36 entries\r\nCodes: C - Connected, L - Local, S - Static, U - Per-user Static route\r\n       B - BGP, R - RIP, I1 - ISIS L1, I2 - ISIS L2\r\n       IA - ISIS interarea, IS - ISIS summary, D - EIGRP, EX - EIGRP external\r\n       ND - ND Default, NDp - ND Prefix, DCE - Destination, NDr - Redirect\r\n       RL - RPL, O - OSPF Intra, OI - OSPF Inter, OE1 - OSPF ext 1\r\n       OE2 - OSPF ext 2, ON1 - OSPF NSSA ext 1, ON2 - OSPF NSSA ext 2\r\n       la - LISP alt, lr - LISP site-registrations, ld - LISP dyn-eid\r\n       lA - LISP away, a - Application\r\nO   2001:DB8:10:1::/64 [110/6]\r\n     via FE80::E3F:E0FF:FE4F:0, GigabitEthernet0/0\r\nO   2001:DB8:10:2::/64 [110/6]\r\n     via FE80::E3F:E0FF:FE4F:0, GigabitEthernet0/0\r\nO   2001:DB8:10:3::/64 [110/6]\r\n     via FE80::E3F:E0FF:FE4F:0, GigabitEthernet0/0\r\nO   2001:DB8:10:4::/64 [110/6]\r\n     via FE80::E3F:E0FF:FE4F:0, GigabitEthernet0/0\r\nO   2001:DB8:10:5::/64 [110/6]\r\n     via FE80::E3F:E0FF:FE4F:0, GigabitEthernet0/0\r\nO   2001:DB8:10:6::/64 [110/6]\r\n     via FE80::E3F:E0FF:FE4F:0, GigabitEthernet0/0\r\nO   2001:DB8:10:7::/64 [110/6]\r\n     via FE80::E3F:E0FF:FE4F:0, GigabitEthernet0/0\r\nO   2001:DB8:10:8::/64 [110/6]\r\n     via FE80::E3F:E0FF:FE4F:0, GigabitEthernet0/0\r\nO   2001:DB8:10:C::/64 [110/6]\r\n     via FE80::ED7:6FF:FE79:2, GigabitEthernet0/2\r\nO   2001:DB8:10:FFFF::B/128 [110/5]\r\n     via FE80::ED7:6FF:FE79:2, GigabitEthernet0/2\r\nO   2001:DB8:10:FFFF::C/128 [110/15]\r\n     via FE80::EB5:CFF:FEE0:2, GigabitEthernet1/0\r\nO   2001:DB8:10:FFFF::11/128 [110/5]\r\n     via FE80::E3F:E0FF:FE4F:0, GigabitEthernet0/0\r\nLC  2001:DB8:10:FFFF::12/128 [0/0]\r\n     via Loopback0, receive\r\nO   2001:DB8:10:FFFF::17/128 [110/15]\r\n     via FE80::E6B:19FF:FE3C:0, GigabitEthernet0/3\r\nO   2001:DB8:10:FFFF::18/128 [110/20]\r\n     via FE80::E3F:E0FF:FE4F:0, GigabitEthernet0/0\r\n     via FE80::E6B:19FF:FE3C:0, GigabitEthernet0/3\r\n     via FE80::ED7:6FF:FE79:2, GigabitEthernet0/2\r\n     via FE80::EB5:CFF:FEE0:2, GigabitEthernet1/0\r\nC   2001:DB8:FF00:1::/64 [0/0]\r\n     via GigabitEthernet0/0, directly connected\r\nL   2001:DB8:FF00:1::2/128 [0/0]\r\n     via GigabitEthernet0/0, receive\r\nC   2001:DB8:FF00:2::/64 [0/0]\r\n     via GigabitEthernet0/1, directly connected\r\nL   2001:DB8:FF00:2::1/128 [0/0]\r\n     via GigabitEthernet0/1, receive\r\nC   2001:DB8:FF00:3::/64 [0/0]\r\n     via GigabitEthernet0/2, directly connected\r\nL   2001:DB8:FF00:3::1/128 [0/0]\r\n     via GigabitEthernet0/2, receive\r\nO   2001:DB8:FF00:5::/64 [110/20]\r\n     via FE80::E3F:E0FF:FE4F:0, GigabitEthernet0/0\r\nC   2001:DB8:FF00:6::/64 [0/0]\r\n     via GigabitEthernet0/3, directly connected\r\nL   2001:DB8:FF00:6::2/128 [0/0]\r\n     via GigabitEthernet0/3, receive\r\nO   2001:DB8:FF00:7::/64 [110/20]\r\n     via FE80::E6B:19FF:FE3C:0, GigabitEthernet0/3\r\nO   2001:DB8:FF00:8::/64 [110/20]\r\n     via FE80::ED7:6FF:FE79:2, GigabitEthernet0/2\r\nC   2001:DB8:FF00:9::/64 [0/0]\r\n     via GigabitEthernet1/0, directly connected\r\nL   2001:DB8:FF00:9::1/128 [0/0]\r\n     via GigabitEthernet1/0, receive\r\nO   2001:DB8:FF00:A::/64 [110/20]\r\n     via FE80::EB5:CFF:FEE0:2, GigabitEthernet1/0\r\nO   2001:DB8:FF00:B::/64 [110/75]\r\n     via FE80::E3F:E0FF:FE4F:0, GigabitEthernet0/0\r\n     via FE80::E6B:19FF:FE3C:0, GigabitEthernet0/3\r\n     via FE80::ED7:6FF:FE79:2, GigabitEthernet0/2\r\n     via FE80::EB5:CFF:FEE0:2, GigabitEthernet1/0\r\nC   2001:DB8:FF00:C::/64 [0/0]\r\n     via GigabitEthernet1/1, directly connected\r\nL   2001:DB8:FF00:C::1/128 [0/0]\r\n     via GigabitEthernet1/1, receive\r\nO   2001:DB8:FF00:D::/64 [110/75]\r\n     via FE80::E3F:E0FF:FE4F:0, GigabitEthernet0/0\r\n     via FE80::E6B:19FF:FE3C:0, GigabitEthernet0/3\r\n     via FE80::ED7:6FF:FE79:2, GigabitEthernet0/2\r\n     via FE80::EB5:CFF:FEE0:2, GigabitEthernet1/0\r\nC   2001:DB8:FF00:11::/64 [0/0]\r\n     via Vlan252, directly connected\r\nL   2001:DB8:FF00:11::1/128 [0/0]\r\n     via Vlan252, receive\r\nL   FF00::/8 [0/0]\r\n     via Null0, receive\r\nHCMC-CORE-SW01#"
+    },
+    {
+      "node": "HCMC-CORE-SW01",
+      "command": "ping ipv6 2001:db8:10:ffff::12 repeat 3 timeout 2",
+      "output": "ping ipv6 2001:db8:10:ffff::12 repeat 3 timeout 2\r\nType escape sequence to abort.\r\nSending 3, 100-byte ICMP Echos to 2001:DB8:10:FFFF::12, timeout is 2 seconds:\r\n!!!\r\nSuccess rate is 100 percent (3/3), round-trip min/avg/max = 1/2/5 ms\r\nHCMC-CORE-SW01#"
+    },
+    {
+      "node": "HCMC-CORE-SW02",
+      "command": "show ipv6 ospf neighbor",
+      "output": "show ipv6 ospf neighbor\r\n\r\n            OSPFv3 Router with ID (10.10.255.24) (Process ID 10)\r\n\r\nNeighbor ID     Pri   State           Dead Time   Interface ID    Interface\r\n10.10.255.18      1   FULL/BDR        00:00:36    19              Vlan252\r\n10.10.255.12      1   FULL/BDR        00:00:38    7               GigabitEthernet1/0\r\n10.10.255.23      1   FULL/BDR        00:00:33    15              GigabitEthernet0/3\r\n10.10.255.11      1   FULL/BDR        00:00:37    7               GigabitEthernet0/2\r\n10.10.255.17      1   FULL/BDR        00:00:35    15              GigabitEthernet0/0\r\nHCMC-CORE-SW02#"
+    },
+    {
+      "node": "HCMC-CORE-SW02",
+      "command": "show ipv6 route",
+      "output": "show ipv6 route\r\nIPv6 Routing Table - default - 36 entries\r\nCodes: C - Connected, L - Local, S - Static, U - Per-user Static route\r\n       B - BGP, R - RIP, I1 - ISIS L1, I2 - ISIS L2\r\n       IA - ISIS interarea, IS - ISIS summary, D - EIGRP, EX - EIGRP external\r\n       ND - ND Default, NDp - ND Prefix, DCE - Destination, NDr - Redirect\r\n       RL - RPL, O - OSPF Intra, OI - OSPF Inter, OE1 - OSPF ext 1\r\n       OE2 - OSPF ext 2, ON1 - OSPF NSSA ext 1, ON2 - OSPF NSSA ext 2\r\n       la - LISP alt, lr - LISP site-registrations, ld - LISP dyn-eid\r\n       lA - LISP away, a - Application\r\nO   2001:DB8:10:1::/64 [110/6]\r\n     via FE80::E6B:19FF:FE3C:9, GigabitEthernet0/3\r\nO   2001:DB8:10:2::/64 [110/6]\r\n     via FE80::E6B:19FF:FE3C:9, GigabitEthernet0/3\r\nO   2001:DB8:10:3::/64 [110/6]\r\n     via FE80::E6B:19FF:FE3C:9, GigabitEthernet0/3\r\nO   2001:DB8:10:4::/64 [110/6]\r\n     via FE80::E6B:19FF:FE3C:9, GigabitEthernet0/3\r\nO   2001:DB8:10:5::/64 [110/6]\r\n     via FE80::E6B:19FF:FE3C:9, GigabitEthernet0/3\r\nO   2001:DB8:10:6::/64 [110/6]\r\n     via FE80::E6B:19FF:FE3C:9, GigabitEthernet0/3\r\nO   2001:DB8:10:7::/64 [110/6]\r\n     via FE80::E6B:19FF:FE3C:9, GigabitEthernet0/3\r\nO   2001:DB8:10:8::/64 [110/6]\r\n     via FE80::E6B:19FF:FE3C:9, GigabitEthernet0/3\r\nO   2001:DB8:10:C::/64 [110/6]\r\n     via FE80::EB5:CFF:FEE0:5, GigabitEthernet1/0\r\nO   2001:DB8:10:FFFF::B/128 [110/15]\r\n     via FE80::ED7:6FF:FE79:5, GigabitEthernet0/2\r\nO   2001:DB8:10:FFFF::C/128 [110/5]\r\n     via FE80::EB5:CFF:FEE0:5, GigabitEthernet1/0\r\nO   2001:DB8:10:FFFF::11/128 [110/15]\r\n     via FE80::E3F:E0FF:FE4F:9, GigabitEthernet0/0\r\nO   2001:DB8:10:FFFF::12/128 [110/20]\r\n     via FE80::E6B:19FF:FE3C:9, GigabitEthernet0/3\r\n     via FE80::E3F:E0FF:FE4F:9, GigabitEthernet0/0\r\n     via FE80::ED7:6FF:FE79:5, GigabitEthernet0/2\r\n     via FE80::EB5:CFF:FEE0:5, GigabitEthernet1/0\r\nO   2001:DB8:10:FFFF::17/128 [110/5]\r\n     via FE80::E6B:19FF:FE3C:9, GigabitEthernet0/3\r\nLC  2001:DB8:10:FFFF::18/128 [0/0]\r\n     via Loopback0, receive\r\nO   2001:DB8:FF00:1::/64 [110/20]\r\n     via FE80::E3F:E0FF:FE4F:9, GigabitEthernet0/0\r\nO   2001:DB8:FF00:2::/64 [110/75]\r\n     via FE80::E6B:19FF:FE3C:9, GigabitEthernet0/3\r\n     via FE80::E3F:E0FF:FE4F:9, GigabitEthernet0/0\r\n     via FE80::ED7:6FF:FE79:5, GigabitEthernet0/2\r\n     via FE80::EB5:CFF:FEE0:5, GigabitEthernet1/0\r\nO   2001:DB8:FF00:3::/64 [110/20]\r\n     via FE80::ED7:6FF:FE79:5, GigabitEthernet0/2\r\nC   2001:DB8:FF00:5::/64 [0/0]\r\n     via GigabitEthernet0/0, directly connected\r\nL   2001:DB8:FF00:5::2/128 [0/0]\r\n     via GigabitEthernet0/0, receive\r\nO   2001:DB8:FF00:6::/64 [110/20]\r\n     via FE80::E6B:19FF:FE3C:9, GigabitEthernet0/3\r\nC   2001:DB8:FF00:7::/64 [0/0]\r\n     via GigabitEthernet0/3, directly connected\r\nL   2001:DB8:FF00:7::2/128 [0/0]\r\n     via GigabitEthernet0/3, receive\r\nC   2001:DB8:FF00:8::/64 [0/0]\r\n     via GigabitEthernet0/2, directly connected\r\nL   2001:DB8:FF00:8::1/128 [0/0]\r\n     via GigabitEthernet0/2, receive\r\nO   2001:DB8:FF00:9::/64 [110/20]\r\n     via FE80::EB5:CFF:FEE0:5, GigabitEthernet1/0\r\nC   2001:DB8:FF00:A::/64 [0/0]\r\n     via GigabitEthernet1/0, directly connected\r\nL   2001:DB8:FF00:A::1/128 [0/0]\r\n     via GigabitEthernet1/0, receive\r\nC   2001:DB8:FF00:B::/64 [0/0]\r\n     via GigabitEthernet0/1, directly connected\r\nL   2001:DB8:FF00:B::1/128 [0/0]\r\n     via GigabitEthernet0/1, receive\r\nO   2001:DB8:FF00:C::/64 [110/75]\r\n     via FE80::E6B:19FF:FE3C:9, GigabitEthernet0/3\r\n     via FE80::E3F:E0FF:FE4F:9, GigabitEthernet0/0\r\n     via FE80::ED7:6FF:FE79:5, GigabitEthernet0/2\r\n     via FE80::EB5:CFF:FEE0:5, GigabitEthernet1/0\r\nC   2001:DB8:FF00:D::/64 [0/0]\r\n     via GigabitEthernet1/1, directly connected\r\nL   2001:DB8:FF00:D::1/128 [0/0]\r\n     via GigabitEthernet1/1, receive\r\nC   2001:DB8:FF00:11::/64 [0/0]\r\n     via Vlan252, directly connected\r\nL   2001:DB8:FF00:11::2/128 [0/0]\r\n     via Vlan252, receive\r\nL   FF00::/8 [0/0]\r\n     via Null0, receive\r\nHCMC-CORE-SW02#"
+    },
+    {
+      "node": "HCMC-CORE-SW01",
+      "command": "ping ipv6 2001:db8:10:ffff::18 repeat 3 timeout 2",
+      "output": "ping ipv6 2001:db8:10:ffff::18 repeat 3 timeout 2\r\nType escape sequence to abort.\r\nSending 3, 100-byte ICMP Echos to 2001:DB8:10:FFFF::18, timeout is 2 seconds:\r\n!!!\r\nSuccess rate is 100 percent (3/3), round-trip min/avg/max = 42/50/58 ms\r\nHCMC-CORE-SW01#"
+    },
+    {
+      "node": "HCMC-DIST-SW01",
+      "command": "show ipv6 ospf neighbor",
+      "output": "show ipv6 ospf neighbor\r\n\r\n            OSPFv3 Router with ID (10.10.255.17) (Process ID 10)\r\n\r\nNeighbor ID     Pri   State           Dead Time   Interface ID    Interface\r\n10.10.255.24      1   FULL/DR         00:00:32    13              GigabitEthernet2/1\r\n10.10.255.18      1   FULL/DR         00:00:38    13              GigabitEthernet0/0\r\nHCMC-DIST-SW01#"
+    },
+    {
+      "node": "HCMC-DIST-SW01",
+      "command": "show ipv6 route",
+      "output": "show ipv6 route\r\nIPv6 Routing Table - default - 47 entries\r\nCodes: C - Connected, L - Local, S - Static, U - Per-user Static route\r\n       B - BGP, R - RIP, I1 - ISIS L1, I2 - ISIS L2\r\n       IA - ISIS interarea, IS - ISIS summary, D - EIGRP, EX - EIGRP external\r\n       ND - ND Default, NDp - ND Prefix, DCE - Destination, NDr - Redirect\r\n       RL - RPL, O - OSPF Intra, OI - OSPF Inter, OE1 - OSPF ext 1\r\n       OE2 - OSPF ext 2, ON1 - OSPF NSSA ext 1, ON2 - OSPF NSSA ext 2\r\n       la - LISP alt, lr - LISP site-registrations, ld - LISP dyn-eid\r\n       lA - LISP away, a - Application\r\nC   2001:DB8:10:1::/64 [0/0]\r\n     via Vlan10, directly connected\r\nL   2001:DB8:10:1::1/128 [0/0]\r\n     via Vlan10, receive\r\nL   2001:DB8:10:1::2/128 [0/0]\r\n     via Vlan10, receive\r\nC   2001:DB8:10:2::/64 [0/0]\r\n     via Vlan11, directly connected\r\nL   2001:DB8:10:2::1/128 [0/0]\r\n     via Vlan11, receive\r\nL   2001:DB8:10:2::2/128 [0/0]\r\n     via Vlan11, receive\r\nC   2001:DB8:10:3::/64 [0/0]\r\n     via Vlan20, directly connected\r\nL   2001:DB8:10:3::1/128 [0/0]\r\n     via Vlan20, receive\r\nL   2001:DB8:10:3::2/128 [0/0]\r\n     via Vlan20, receive\r\nC   2001:DB8:10:4::/64 [0/0]\r\n     via Vlan22, directly connected\r\nL   2001:DB8:10:4::1/128 [0/0]\r\n     via Vlan22, receive\r\nL   2001:DB8:10:4::2/128 [0/0]\r\n     via Vlan22, receive\r\nC   2001:DB8:10:5::/64 [0/0]\r\n     via Vlan21, directly connected\r\nL   2001:DB8:10:5::1/128 [0/0]\r\n     via Vlan21, receive\r\nL   2001:DB8:10:5::2/128 [0/0]\r\n     via Vlan21, receive\r\nC   2001:DB8:10:6::/64 [0/0]\r\n     via Vlan48, directly connected\r\nL   2001:DB8:10:6::1/128 [0/0]\r\n     via Vlan48, receive\r\nL   2001:DB8:10:6::2/128 [0/0]\r\n     via Vlan48, receive\r\nC   2001:DB8:10:7::/64 [0/0]\r\n     via Vlan60, directly connected\r\nL   2001:DB8:10:7::1/128 [0/0]\r\n     via Vlan60, receive\r\nL   2001:DB8:10:7::2/128 [0/0]\r\n     via Vlan60, receive\r\nC   2001:DB8:10:8::/64 [0/0]\r\n     via Vlan99, directly connected\r\nL   2001:DB8:10:8::1/128 [0/0]\r\n     via Vlan99, receive\r\nL   2001:DB8:10:8::2/128 [0/0]\r\n     via Vlan99, receive\r\nO   2001:DB8:10:C::/64 [110/11]\r\n     via FE80::E41:73FF:FE62:0, GigabitEthernet0/0\r\nO   2001:DB8:10:FFFF::B/128 [110/10]\r\n     via FE80::E41:73FF:FE62:0, GigabitEthernet0/0\r\nO   2001:DB8:10:FFFF::C/128 [110/20]\r\n     via FE80::E41:73FF:FE62:0, GigabitEthernet0/0\r\n     via FE80::E8F:24FF:FE47:0, GigabitEthernet2/1\r\nLC  2001:DB8:10:FFFF::11/128 [0/0]\r\n     via Loopback0, receive\r\nO   2001:DB8:10:FFFF::12/128 [110/5]\r\n     via FE80::E41:73FF:FE62:0, GigabitEthernet0/0\r\nO   2001:DB8:10:FFFF::17/128 [110/20]\r\n     via FE80::E41:73FF:FE62:0, GigabitEthernet0/0\r\n     via FE80::E8F:24FF:FE47:0, GigabitEthernet2/1\r\nO   2001:DB8:10:FFFF::18/128 [110/15]\r\n     via FE80::E8F:24FF:FE47:0, GigabitEthernet2/1\r\nC   2001:DB8:FF00:1::/64 [0/0]\r\n     via GigabitEthernet0/0, directly connected\r\nL   2001:DB8:FF00:1::1/128 [0/0]\r\n     via GigabitEthernet0/0, receive\r\nO   2001:DB8:FF00:2::/64 [110/60]\r\n     via FE80::E41:73FF:FE62:0, GigabitEthernet0/0\r\nO   2001:DB8:FF00:3::/64 [110/10]\r\n     via FE80::E41:73FF:FE62:0, GigabitEthernet0/0\r\nC   2001:DB8:FF00:5::/64 [0/0]\r\n     via GigabitEthernet2/1, directly connected\r\nL   2001:DB8:FF00:5::1/128 [0/0]\r\n     via GigabitEthernet2/1, receive\r\nO   2001:DB8:FF00:6::/64 [110/20]\r\n     via FE80::E41:73FF:FE62:0, GigabitEthernet0/0\r\nO   2001:DB8:FF00:7::/64 [110/20]\r\n     via FE80::E8F:24FF:FE47:0, GigabitEthernet2/1\r\nO   2001:DB8:FF00:8::/64 [110/25]\r\n     via FE80::E41:73FF:FE62:0, GigabitEthernet0/0\r\nO   2001:DB8:FF00:9::/64 [110/20]\r\n     via FE80::E41:73FF:FE62:0, GigabitEthernet0/0\r\nO   2001:DB8:FF00:A::/64 [110/20]\r\n     via FE80::E8F:24FF:FE47:0, GigabitEthernet2/1\r\nO   2001:DB8:FF00:B::/64 [110/70]\r\n     via FE80::E8F:24FF:FE47:0, GigabitEthernet2/1\r\nO   2001:DB8:FF00:C::/64 [110/60]\r\n     via FE80::E41:73FF:FE62:0, GigabitEthernet0/0\r\nO   2001:DB8:FF00:D::/64 [110/70]\r\n     via FE80::E8F:24FF:FE47:0, GigabitEthernet2/1\r\nO   2001:DB8:FF00:11::/64 [110/40]\r\n     via FE80::E41:73FF:FE62:0, GigabitEthernet0/0\r\nL   FF00::/8 [0/0]\r\n     via Null0, receive\r\nHCMC-DIST-SW01#"
+    },
+    {
+      "node": "HCMC-CORE-SW01",
+      "command": "ping ipv6 2001:db8:10:ffff::11 repeat 3 timeout 2",
+      "output": "ping ipv6 2001:db8:10:ffff::11 repeat 3 timeout 2\r\nType escape sequence to abort.\r\nSending 3, 100-byte ICMP Echos to 2001:DB8:10:FFFF::11, timeout is 2 seconds:\r\n!!!\r\nSuccess rate is 100 percent (3/3), round-trip min/avg/max = 2/4/9 ms\r\nHCMC-CORE-SW01#"
+    },
+    {
+      "node": "HCMC-DIST-SW02",
+      "command": "show ipv6 ospf neighbor",
+      "output": "show ipv6 ospf neighbor\r\n\r\n            OSPFv3 Router with ID (10.10.255.23) (Process ID 10)\r\n\r\nNeighbor ID     Pri   State           Dead Time   Interface ID    Interface\r\n10.10.255.24      1   FULL/DR         00:00:34    16              GigabitEthernet2/1\r\n10.10.255.18      1   FULL/BDR        00:00:33    16              GigabitEthernet0/0\r\nHCMC-DIST-SW02#"
+    },
+    {
+      "node": "HCMC-DIST-SW02",
+      "command": "show ipv6 route",
+      "output": "show ipv6 route\r\nIPv6 Routing Table - default - 47 entries\r\nCodes: C - Connected, L - Local, S - Static, U - Per-user Static route\r\n       B - BGP, R - RIP, I1 - ISIS L1, I2 - ISIS L2\r\n       IA - ISIS interarea, IS - ISIS summary, D - EIGRP, EX - EIGRP external\r\n       ND - ND Default, NDp - ND Prefix, DCE - Destination, NDr - Redirect\r\n       RL - RPL, O - OSPF Intra, OI - OSPF Inter, OE1 - OSPF ext 1\r\n       OE2 - OSPF ext 2, ON1 - OSPF NSSA ext 1, ON2 - OSPF NSSA ext 2\r\n       la - LISP alt, lr - LISP site-registrations, ld - LISP dyn-eid\r\n       lA - LISP away, a - Application\r\nC   2001:DB8:10:1::/64 [0/0]\r\n     via Vlan10, directly connected\r\nL   2001:DB8:10:1::1/128 [0/0]\r\n     via Vlan10, receive\r\nL   2001:DB8:10:1::3/128 [0/0]\r\n     via Vlan10, receive\r\nC   2001:DB8:10:2::/64 [0/0]\r\n     via Vlan11, directly connected\r\nL   2001:DB8:10:2::1/128 [0/0]\r\n     via Vlan11, receive\r\nL   2001:DB8:10:2::3/128 [0/0]\r\n     via Vlan11, receive\r\nC   2001:DB8:10:3::/64 [0/0]\r\n     via Vlan20, directly connected\r\nL   2001:DB8:10:3::1/128 [0/0]\r\n     via Vlan20, receive\r\nL   2001:DB8:10:3::3/128 [0/0]\r\n     via Vlan20, receive\r\nC   2001:DB8:10:4::/64 [0/0]\r\n     via Vlan22, directly connected\r\nL   2001:DB8:10:4::1/128 [0/0]\r\n     via Vlan22, receive\r\nL   2001:DB8:10:4::3/128 [0/0]\r\n     via Vlan22, receive\r\nC   2001:DB8:10:5::/64 [0/0]\r\n     via Vlan21, directly connected\r\nL   2001:DB8:10:5::1/128 [0/0]\r\n     via Vlan21, receive\r\nL   2001:DB8:10:5::3/128 [0/0]\r\n     via Vlan21, receive\r\nC   2001:DB8:10:6::/64 [0/0]\r\n     via Vlan48, directly connected\r\nL   2001:DB8:10:6::1/128 [0/0]\r\n     via Vlan48, receive\r\nL   2001:DB8:10:6::3/128 [0/0]\r\n     via Vlan48, receive\r\nC   2001:DB8:10:7::/64 [0/0]\r\n     via Vlan60, directly connected\r\nL   2001:DB8:10:7::1/128 [0/0]\r\n     via Vlan60, receive\r\nL   2001:DB8:10:7::3/128 [0/0]\r\n     via Vlan60, receive\r\nC   2001:DB8:10:8::/64 [0/0]\r\n     via Vlan99, directly connected\r\nL   2001:DB8:10:8::1/128 [0/0]\r\n     via Vlan99, receive\r\nL   2001:DB8:10:8::3/128 [0/0]\r\n     via Vlan99, receive\r\nO   2001:DB8:10:C::/64 [110/11]\r\n     via FE80::E8F:24FF:FE47:3, GigabitEthernet2/1\r\nO   2001:DB8:10:FFFF::B/128 [110/20]\r\n     via FE80::E8F:24FF:FE47:3, GigabitEthernet2/1\r\n     via FE80::E41:73FF:FE62:3, GigabitEthernet0/0\r\nO   2001:DB8:10:FFFF::C/128 [110/10]\r\n     via FE80::E8F:24FF:FE47:3, GigabitEthernet2/1\r\nO   2001:DB8:10:FFFF::11/128 [110/20]\r\n     via FE80::E8F:24FF:FE47:3, GigabitEthernet2/1\r\n     via FE80::E41:73FF:FE62:3, GigabitEthernet0/0\r\nO   2001:DB8:10:FFFF::12/128 [110/15]\r\n     via FE80::E41:73FF:FE62:3, GigabitEthernet0/0\r\nLC  2001:DB8:10:FFFF::17/128 [0/0]\r\n     via Loopback0, receive\r\nO   2001:DB8:10:FFFF::18/128 [110/5]\r\n     via FE80::E8F:24FF:FE47:3, GigabitEthernet2/1\r\nO   2001:DB8:FF00:1::/64 [110/20]\r\n     via FE80::E41:73FF:FE62:3, GigabitEthernet0/0\r\nO   2001:DB8:FF00:2::/64 [110/70]\r\n     via FE80::E41:73FF:FE62:3, GigabitEthernet0/0\r\nO   2001:DB8:FF00:3::/64 [110/20]\r\n     via FE80::E41:73FF:FE62:3, GigabitEthernet0/0\r\nO   2001:DB8:FF00:5::/64 [110/20]\r\n     via FE80::E8F:24FF:FE47:3, GigabitEthernet2/1\r\nC   2001:DB8:FF00:6::/64 [0/0]\r\n     via GigabitEthernet0/0, directly connected\r\nL   2001:DB8:FF00:6::1/128 [0/0]\r\n     via GigabitEthernet0/0, receive\r\nC   2001:DB8:FF00:7::/64 [0/0]\r\n     via GigabitEthernet2/1, directly connected\r\nL   2001:DB8:FF00:7::1/128 [0/0]\r\n     via GigabitEthernet2/1, receive\r\nO   2001:DB8:FF00:8::/64 [110/20]\r\n     via FE80::E8F:24FF:FE47:3, GigabitEthernet2/1\r\nO   2001:DB8:FF00:9::/64 [110/25]\r\n     via FE80::E8F:24FF:FE47:3, GigabitEthernet2/1\r\nO   2001:DB8:FF00:A::/64 [110/10]\r\n     via FE80::E8F:24FF:FE47:3, GigabitEthernet2/1\r\nO   2001:DB8:FF00:B::/64 [110/60]\r\n     via FE80::E8F:24FF:FE47:3, GigabitEthernet2/1\r\nO   2001:DB8:FF00:C::/64 [110/70]\r\n     via FE80::E41:73FF:FE62:3, GigabitEthernet0/0\r\nO   2001:DB8:FF00:D::/64 [110/60]\r\n     via FE80::E8F:24FF:FE47:3, GigabitEthernet2/1\r\nO   2001:DB8:FF00:11::/64 [110/40]\r\n     via FE80::E8F:24FF:FE47:3, GigabitEthernet2/1\r\nL   FF00::/8 [0/0]\r\n     via Null0, receive\r\nHCMC-DIST-SW02#"
+    },
+    {
+      "node": "HCMC-CORE-SW01",
+      "command": "ping ipv6 2001:db8:10:ffff::17 repeat 3 timeout 2",
+      "output": "ping ipv6 2001:db8:10:ffff::17 repeat 3 timeout 2\r\nType escape sequence to abort.\r\nSending 3, 100-byte ICMP Echos to 2001:DB8:10:FFFF::17, timeout is 2 seconds:\r\n!!!\r\nSuccess rate is 100 percent (3/3), round-trip min/avg/max = 2/4/8 ms\r\nHCMC-CORE-SW01#"
+    },
+    {
+      "node": "HCMC-EDGE-RTR01",
+      "command": "show ipv6 ospf neighbor",
+      "output": "show ipv6 ospf neighbor\r\n\r\n            OSPFv3 Router with ID (10.10.255.11) (Process ID 10)\r\n\r\nNeighbor ID     Pri   State           Dead Time   Interface ID    Interface\r\n10.10.255.24      1   FULL/DR         00:00:37    15              GigabitEthernet0/5\r\n10.10.255.18      1   FULL/DR         00:00:38    15              GigabitEthernet0/2\r\nHCMC-EDGE-RTR01#"
+    },
+    {
+      "node": "HCMC-EDGE-RTR01",
+      "command": "show ipv6 route",
+      "output": "show ipv6 route\r\nIPv6 Routing Table - default - 36 entries\r\nCodes: C - Connected, L - Local, S - Static, U - Per-user Static route\r\n       B - BGP, HA - Home Agent, MR - Mobile Router, R - RIP\r\n       H - NHRP, I1 - ISIS L1, I2 - ISIS L2, IA - ISIS interarea\r\n       IS - ISIS summary, D - EIGRP, EX - EIGRP external, NM - NEMO\r\n       ND - ND Default, NDp - ND Prefix, DCE - Destination, NDr - Redirect\r\n       RL - RPL, O - OSPF Intra, OI - OSPF Inter, OE1 - OSPF ext 1\r\n       OE2 - OSPF ext 2, ON1 - OSPF NSSA ext 1, ON2 - OSPF NSSA ext 2\r\n       la - LISP alt, lr - LISP site-registrations, ld - LISP dyn-eid\r\n       lA - LISP away, a - Application\r\nS   2001:DB8:10::/48 [1/0]\r\n     via Null0, directly connected\r\nO   2001:DB8:10:1::/64 [110/11]\r\n     via FE80::E41:73FF:FE62:2, GigabitEthernet0/2\r\nO   2001:DB8:10:2::/64 [110/11]\r\n     via FE80::E41:73FF:FE62:2, GigabitEthernet0/2\r\nO   2001:DB8:10:3::/64 [110/11]\r\n     via FE80::E41:73FF:FE62:2, GigabitEthernet0/2\r\nO   2001:DB8:10:4::/64 [110/11]\r\n     via FE80::E41:73FF:FE62:2, GigabitEthernet0/2\r\nO   2001:DB8:10:5::/64 [110/11]\r\n     via FE80::E41:73FF:FE62:2, GigabitEthernet0/2\r\nO   2001:DB8:10:6::/64 [110/11]\r\n     via FE80::E41:73FF:FE62:2, GigabitEthernet0/2\r\nO   2001:DB8:10:7::/64 [110/11]\r\n     via FE80::E41:73FF:FE62:2, GigabitEthernet0/2\r\nO   2001:DB8:10:8::/64 [110/11]\r\n     via FE80::E41:73FF:FE62:2, GigabitEthernet0/2\r\nC   2001:DB8:10:C::/64 [0/0]\r\n     via GigabitEthernet0/3, directly connected\r\nL   2001:DB8:10:C::1/128 [0/0]\r\n     via GigabitEthernet0/3, receive\r\nL   2001:DB8:10:C::2/128 [0/0]\r\n     via GigabitEthernet0/3, receive\r\nLC  2001:DB8:10:FFFF::B/128 [0/0]\r\n     via Loopback0, receive\r\nO   2001:DB8:10:FFFF::C/128 [110/20]\r\n     via FE80::E8F:24FF:FE47:2, GigabitEthernet0/5\r\n     via FE80::E41:73FF:FE62:2, GigabitEthernet0/2\r\nO   2001:DB8:10:FFFF::11/128 [110/10]\r\n     via FE80::E41:73FF:FE62:2, GigabitEthernet0/2\r\nO   2001:DB8:10:FFFF::12/128 [110/5]\r\n     via FE80::E41:73FF:FE62:2, GigabitEthernet0/2\r\nO   2001:DB8:10:FFFF::17/128 [110/20]\r\n     via FE80::E41:73FF:FE62:2, GigabitEthernet0/2\r\n     via FE80::E8F:24FF:FE47:2, GigabitEthernet0/5\r\nO   2001:DB8:10:FFFF::18/128 [110/15]\r\n     via FE80::E8F:24FF:FE47:2, GigabitEthernet0/5\r\nC   2001:DB8:101:10::/64 [0/0]\r\n     via GigabitEthernet0/0, directly connected\r\nL   2001:DB8:101:10::1/128 [0/0]\r\n     via GigabitEthernet0/0, receive\r\nO   2001:DB8:FF00:1::/64 [110/10]\r\n     via FE80::E41:73FF:FE62:2, GigabitEthernet0/2\r\nO   2001:DB8:FF00:2::/64 [110/60]\r\n     via FE80::E41:73FF:FE62:2, GigabitEthernet0/2\r\nC   2001:DB8:FF00:3::/64 [0/0]\r\n     via GigabitEthernet0/2, directly connected\r\nL   2001:DB8:FF00:3::2/128 [0/0]\r\n     via GigabitEthernet0/2, receive\r\nO   2001:DB8:FF00:5::/64 [110/25]\r\n     via FE80::E41:73FF:FE62:2, GigabitEthernet0/2\r\nO   2001:DB8:FF00:6::/64 [110/20]\r\n     via FE80::E41:73FF:FE62:2, GigabitEthernet0/2\r\nO   2001:DB8:FF00:7::/64 [110/20]\r\n     via FE80::E8F:24FF:FE47:2, GigabitEthernet0/5\r\nC   2001:DB8:FF00:8::/64 [0/0]\r\n     via GigabitEthernet0/5, directly connected\r\nL   2001:DB8:FF00:8::2/128 [0/0]\r\n     via GigabitEthernet0/5, receive\r\nO   2001:DB8:FF00:9::/64 [110/20]\r\n     via FE80::E41:73FF:FE62:2, GigabitEthernet0/2\r\nO   2001:DB8:FF00:A::/64 [110/20]\r\n     via FE80::E8F:24FF:FE47:2, GigabitEthernet0/5\r\nO   2001:DB8:FF00:B::/64 [110/70]\r\n     via FE80::E8F:24FF:FE47:2, GigabitEthernet0/5\r\nO   2001:DB8:FF00:C::/64 [110/60]\r\n     via FE80::E41:73FF:FE62:2, GigabitEthernet0/2\r\nO   2001:DB8:FF00:D::/64 [110/70]\r\n     via FE80::E8F:24FF:FE47:2, GigabitEthernet0/5\r\nO   2001:DB8:FF00:11::/64 [110/40]\r\n     via FE80::E41:73FF:FE62:2, GigabitEthernet0/2\r\nL   FF00::/8 [0/0]\r\n     via Null0, receive\r\nHCMC-EDGE-RTR01#"
+    },
+    {
+      "node": "HCMC-CORE-SW01",
+      "command": "ping ipv6 2001:db8:10:ffff::b repeat 3 timeout 2",
+      "output": "ping ipv6 2001:db8:10:ffff::b repeat 3 timeout 2\r\nType escape sequence to abort.\r\nSending 3, 100-byte ICMP Echos to 2001:DB8:10:FFFF::B, timeout is 2 seconds:\r\n!!!\r\nSuccess rate is 100 percent (3/3), round-trip min/avg/max = 3/8/20 ms\r\nHCMC-CORE-SW01#"
+    },
+    {
+      "node": "HCMC-EDGE-RTR02",
+      "command": "show ipv6 ospf neighbor",
+      "output": "show ipv6 ospf neighbor\r\n\r\n            OSPFv3 Router with ID (10.10.255.12) (Process ID 10)\r\n\r\nNeighbor ID     Pri   State           Dead Time   Interface ID    Interface\r\n10.10.255.24      1   FULL/DR         00:00:32    17              GigabitEthernet0/5\r\n10.10.255.18      1   FULL/DR         00:00:39    17              GigabitEthernet0/2\r\nHCMC-EDGE-RTR02#"
+    },
+    {
+      "node": "HCMC-EDGE-RTR02",
+      "command": "show ipv6 route",
+      "output": "show ipv6 route\r\nIPv6 Routing Table - default - 36 entries\r\nCodes: C - Connected, L - Local, S - Static, U - Per-user Static route\r\n       B - BGP, HA - Home Agent, MR - Mobile Router, R - RIP\r\n       H - NHRP, I1 - ISIS L1, I2 - ISIS L2, IA - ISIS interarea\r\n       IS - ISIS summary, D - EIGRP, EX - EIGRP external, NM - NEMO\r\n       ND - ND Default, NDp - ND Prefix, DCE - Destination, NDr - Redirect\r\n       RL - RPL, O - OSPF Intra, OI - OSPF Inter, OE1 - OSPF ext 1\r\n       OE2 - OSPF ext 2, ON1 - OSPF NSSA ext 1, ON2 - OSPF NSSA ext 2\r\n       la - LISP alt, lr - LISP site-registrations, ld - LISP dyn-eid\r\n       lA - LISP away, a - Application\r\nS   2001:DB8:10::/48 [1/0]\r\n     via Null0, directly connected\r\nO   2001:DB8:10:1::/64 [110/11]\r\n     via FE80::E8F:24FF:FE47:4, GigabitEthernet0/5\r\nO   2001:DB8:10:2::/64 [110/11]\r\n     via FE80::E8F:24FF:FE47:4, GigabitEthernet0/5\r\nO   2001:DB8:10:3::/64 [110/11]\r\n     via FE80::E8F:24FF:FE47:4, GigabitEthernet0/5\r\nO   2001:DB8:10:4::/64 [110/11]\r\n     via FE80::E8F:24FF:FE47:4, GigabitEthernet0/5\r\nO   2001:DB8:10:5::/64 [110/11]\r\n     via FE80::E8F:24FF:FE47:4, GigabitEthernet0/5\r\nO   2001:DB8:10:6::/64 [110/11]\r\n     via FE80::E8F:24FF:FE47:4, GigabitEthernet0/5\r\nO   2001:DB8:10:7::/64 [110/11]\r\n     via FE80::E8F:24FF:FE47:4, GigabitEthernet0/5\r\nO   2001:DB8:10:8::/64 [110/11]\r\n     via FE80::E8F:24FF:FE47:4, GigabitEthernet0/5\r\nC   2001:DB8:10:C::/64 [0/0]\r\n     via GigabitEthernet0/3, directly connected\r\nL   2001:DB8:10:C::1/128 [0/0]\r\n     via GigabitEthernet0/3, receive\r\nL   2001:DB8:10:C::3/128 [0/0]\r\n     via GigabitEthernet0/3, receive\r\nO   2001:DB8:10:FFFF::B/128 [110/20]\r\n     via FE80::E41:73FF:FE62:4, GigabitEthernet0/2\r\n     via FE80::E8F:24FF:FE47:4, GigabitEthernet0/5\r\nLC  2001:DB8:10:FFFF::C/128 [0/0]\r\n     via Loopback0, receive\r\nO   2001:DB8:10:FFFF::11/128 [110/20]\r\n     via FE80::E41:73FF:FE62:4, GigabitEthernet0/2\r\n     via FE80::E8F:24FF:FE47:4, GigabitEthernet0/5\r\nO   2001:DB8:10:FFFF::12/128 [110/15]\r\n     via FE80::E41:73FF:FE62:4, GigabitEthernet0/2\r\nO   2001:DB8:10:FFFF::17/128 [110/10]\r\n     via FE80::E8F:24FF:FE47:4, GigabitEthernet0/5\r\nO   2001:DB8:10:FFFF::18/128 [110/5]\r\n     via FE80::E8F:24FF:FE47:4, GigabitEthernet0/5\r\nC   2001:DB8:102:10::/64 [0/0]\r\n     via GigabitEthernet0/1, directly connected\r\nL   2001:DB8:102:10::1/128 [0/0]\r\n     via GigabitEthernet0/1, receive\r\nO   2001:DB8:FF00:1::/64 [110/20]\r\n     via FE80::E41:73FF:FE62:4, GigabitEthernet0/2\r\nO   2001:DB8:FF00:2::/64 [110/70]\r\n     via FE80::E41:73FF:FE62:4, GigabitEthernet0/2\r\nO   2001:DB8:FF00:3::/64 [110/20]\r\n     via FE80::E41:73FF:FE62:4, GigabitEthernet0/2\r\nO   2001:DB8:FF00:5::/64 [110/20]\r\n     via FE80::E8F:24FF:FE47:4, GigabitEthernet0/5\r\nO   2001:DB8:FF00:6::/64 [110/25]\r\n     via FE80::E8F:24FF:FE47:4, GigabitEthernet0/5\r\nO   2001:DB8:FF00:7::/64 [110/10]\r\n     via FE80::E8F:24FF:FE47:4, GigabitEthernet0/5\r\nO   2001:DB8:FF00:8::/64 [110/20]\r\n     via FE80::E8F:24FF:FE47:4, GigabitEthernet0/5\r\nC   2001:DB8:FF00:9::/64 [0/0]\r\n     via GigabitEthernet0/2, directly connected\r\nL   2001:DB8:FF00:9::2/128 [0/0]\r\n     via GigabitEthernet0/2, receive\r\nC   2001:DB8:FF00:A::/64 [0/0]\r\n     via GigabitEthernet0/5, directly connected\r\nL   2001:DB8:FF00:A::2/128 [0/0]\r\n     via GigabitEthernet0/5, receive\r\nO   2001:DB8:FF00:B::/64 [110/60]\r\n     via FE80::E8F:24FF:FE47:4, GigabitEthernet0/5\r\nO   2001:DB8:FF00:C::/64 [110/70]\r\n     via FE80::E41:73FF:FE62:4, GigabitEthernet0/2\r\nO   2001:DB8:FF00:D::/64 [110/60]\r\n     via FE80::E8F:24FF:FE47:4, GigabitEthernet0/5\r\nO   2001:DB8:FF00:11::/64 [110/40]\r\n     via FE80::E8F:24FF:FE47:4, GigabitEthernet0/5\r\nL   FF00::/8 [0/0]\r\n     via Null0, receive\r\nHCMC-EDGE-RTR02#"
+    },
+    {
+      "node": "HCMC-CORE-SW01",
+      "command": "ping ipv6 2001:db8:10:ffff::c repeat 3 timeout 2",
+      "output": "ping ipv6 2001:db8:10:ffff::c repeat 3 timeout 2\r\nType escape sequence to abort.\r\nSending 3, 100-byte ICMP Echos to 2001:DB8:10:FFFF::C, timeout is 2 seconds:\r\n!!!\r\nSuccess rate is 100 percent (3/3), round-trip min/avg/max = 3/4/6 ms\r\nHCMC-CORE-SW01#"
+    },
+    {
+      "node": "HCMC-CORE-SW01",
+      "command": "show ipv6 ospf neighbor",
+      "output": "show ipv6 ospf neighbor\r\n\r\n            OSPFv3 Router with ID (10.10.255.18) (Process ID 10)\r\n\r\nNeighbor ID     Pri   State           Dead Time   Interface ID    Interface\r\n10.10.255.25      1   FULL/BDR        00:00:33    12              GigabitEthernet1/1\r\n10.10.255.19      1   FULL/BDR        00:00:38    12              GigabitEthernet0/1\r\nHCMC-CORE-SW01#"
+    },
+    {
+      "node": "HCMC-CORE-SW01",
+      "command": "show ipv6 route",
+      "output": "show ipv6 route\r\nIPv6 Routing Table - default - 29 entries\r\nCodes: C - Connected, L - Local, S - Static, U - Per-user Static route\r\n       B - BGP, R - RIP, I1 - ISIS L1, I2 - ISIS L2\r\n       IA - ISIS interarea, IS - ISIS summary, D - EIGRP, EX - EIGRP external\r\n       ND - ND Default, NDp - ND Prefix, DCE - Destination, NDr - Redirect\r\n       RL - RPL, O - OSPF Intra, OI - OSPF Inter, OE1 - OSPF ext 1\r\n       OE2 - OSPF ext 2, ON1 - OSPF NSSA ext 1, ON2 - OSPF NSSA ext 2\r\n       la - LISP alt, lr - LISP site-registrations, ld - LISP dyn-eid\r\n       lA - LISP away, a - Application\r\nO   2001:DB8:10:9::/64 [110/56]\r\n     via FE80::EF2:C0FF:FE40:0, GigabitEthernet0/1\r\nO   2001:DB8:10:A::/64 [110/56]\r\n     via FE80::EF2:C0FF:FE40:0, GigabitEthernet0/1\r\nO   2001:DB8:10:B::/64 [110/56]\r\n     via FE80::E64:1FF:FE0F:0, GigabitEthernet1/1\r\nLC  2001:DB8:10:FFFF::12/128 [0/0]\r\n     via Loopback0, receive\r\nO   2001:DB8:10:FFFF::13/128 [110/55]\r\n     via FE80::EF2:C0FF:FE40:0, GigabitEthernet0/1\r\nO   2001:DB8:10:FFFF::14/128 [110/60]\r\n     via FE80::EF2:C0FF:FE40:0, GigabitEthernet0/1\r\n     via FE80::E64:1FF:FE0F:0, GigabitEthernet1/1\r\nO   2001:DB8:10:FFFF::19/128 [110/55]\r\n     via FE80::E64:1FF:FE0F:0, GigabitEthernet1/1\r\nO   2001:DB8:10:FFFF::1A/128 [110/70]\r\n     via FE80::EF2:C0FF:FE40:0, GigabitEthernet0/1\r\n     via FE80::E64:1FF:FE0F:0, GigabitEthernet1/1\r\nC   2001:DB8:FF00:1::/64 [0/0]\r\n     via GigabitEthernet0/0, directly connected\r\nL   2001:DB8:FF00:1::2/128 [0/0]\r\n     via GigabitEthernet0/0, receive\r\nC   2001:DB8:FF00:2::/64 [0/0]\r\n     via GigabitEthernet0/1, directly connected\r\nL   2001:DB8:FF00:2::1/128 [0/0]\r\n     via GigabitEthernet0/1, receive\r\nC   2001:DB8:FF00:3::/64 [0/0]\r\n     via GigabitEthernet0/2, directly connected\r\nL   2001:DB8:FF00:3::1/128 [0/0]\r\n     via GigabitEthernet0/2, receive\r\nO   2001:DB8:FF00:4::/64 [110/60]\r\n     via FE80::EF2:C0FF:FE40:0, GigabitEthernet0/1\r\nC   2001:DB8:FF00:6::/64 [0/0]\r\n     via GigabitEthernet0/3, directly connected\r\nL   2001:DB8:FF00:6::2/128 [0/0]\r\n     via GigabitEthernet0/3, receive\r\nC   2001:DB8:FF00:9::/64 [0/0]\r\n     via GigabitEthernet1/0, directly connected\r\nL   2001:DB8:FF00:9::1/128 [0/0]\r\n     via GigabitEthernet1/0, receive\r\nO   2001:DB8:FF00:B::/64 [110/110]\r\n     via FE80::EF2:C0FF:FE40:0, GigabitEthernet0/1\r\nC   2001:DB8:FF00:C::/64 [0/0]\r\n     via GigabitEthernet1/1, directly connected\r\nL   2001:DB8:FF00:C::1/128 [0/0]\r\n     via GigabitEthernet1/1, receive\r\nO   2001:DB8:FF00:D::/64 [110/110]\r\n     via FE80::E64:1FF:FE0F:0, GigabitEthernet1/1\r\nO   2001:DB8:FF00:E::/64 [110/70]\r\n     via FE80::EF2:C0FF:FE40:0, GigabitEthernet0/1\r\nO   2001:DB8:FF00:F::/64 [110/60]\r\n     via FE80::E64:1FF:FE0F:0, GigabitEthernet1/1\r\nO   2001:DB8:FF00:10::/64 [110/70]\r\n     via FE80::E64:1FF:FE0F:0, GigabitEthernet1/1\r\nC   2001:DB8:FF00:11::/64 [0/0]\r\n     via Vlan252, directly connected\r\nL   2001:DB8:FF00:11::1/128 [0/0]\r\n     via Vlan252, receive\r\nL   FF00::/8 [0/0]\r\n     via Null0, receive\r\nHCMC-CORE-SW01#"
+    },
+    {
+      "node": "HCMC-CORE-SW01",
+      "command": "ping ipv6 2001:db8:10:ffff::12 repeat 3 timeout 2",
+      "output": "ping ipv6 2001:db8:10:ffff::12 repeat 3 timeout 2\r\nType escape sequence to abort.\r\nSending 3, 100-byte ICMP Echos to 2001:DB8:10:FFFF::12, timeout is 2 seconds:\r\n!!!\r\nSuccess rate is 100 percent (3/3), round-trip min/avg/max = 1/1/1 ms\r\nHCMC-CORE-SW01#"
+    },
+    {
+      "node": "HCMC-BORDER-LEAF01",
+      "command": "show ipv6 ospf neighbor",
+      "output": "show ipv6 ospf neighbor\r\n\r\n            OSPFv3 Router with ID (10.10.255.19) (Process ID 10)\r\n\r\nNeighbor ID     Pri   State           Dead Time   Interface ID    Interface\r\n10.10.255.26      1   FULL/DR         00:00:32    2               GigabitEthernet1/2\r\n10.10.255.20      1   FULL/DR         00:00:39    2               GigabitEthernet0/1\r\n10.10.255.18      1   FULL/DR         00:00:35    14              GigabitEthernet0/0\r\nHCMC-BORDER-LEAF01#"
+    },
+    {
+      "node": "HCMC-BORDER-LEAF01",
+      "command": "show ipv6 route",
+      "output": "show ipv6 route\r\nIPv6 Routing Table - default - 28 entries\r\nCodes: C - Connected, L - Local, S - Static, U - Per-user Static route\r\n       B - BGP, R - RIP, I1 - ISIS L1, I2 - ISIS L2\r\n       IA - ISIS interarea, IS - ISIS summary, D - EIGRP, EX - EIGRP external\r\n       ND - ND Default, NDp - ND Prefix, DCE - Destination, NDr - Redirect\r\n       RL - RPL, O - OSPF Intra, OI - OSPF Inter, OE1 - OSPF ext 1\r\n       OE2 - OSPF ext 2, ON1 - OSPF NSSA ext 1, ON2 - OSPF NSSA ext 2\r\n       la - LISP alt, lr - LISP site-registrations, ld - LISP dyn-eid\r\n       lA - LISP away, a - Application\r\nC   2001:DB8:10:9::/64 [0/0]\r\n     via Vlan50, directly connected\r\nL   2001:DB8:10:9::1/128 [0/0]\r\n     via Vlan50, receive\r\nC   2001:DB8:10:A::/64 [0/0]\r\n     via Vlan61, directly connected\r\nL   2001:DB8:10:A::1/128 [0/0]\r\n     via Vlan61, receive\r\nO   2001:DB8:10:B::/64 [110/11]\r\n     via FE80::E1D:4EFF:FE5D:0, GigabitEthernet0/1\r\nO   2001:DB8:10:FFFF::12/128 [110/55]\r\n     via FE80::E41:73FF:FE62:1, GigabitEthernet0/0\r\nLC  2001:DB8:10:FFFF::13/128 [0/0]\r\n     via Loopback0, receive\r\nO   2001:DB8:10:FFFF::14/128 [110/5]\r\n     via FE80::E1D:4EFF:FE5D:0, GigabitEthernet0/1\r\nO   2001:DB8:10:FFFF::19/128 [110/10]\r\n     via FE80::E1D:4EFF:FE5D:0, GigabitEthernet0/1\r\nO   2001:DB8:10:FFFF::1A/128 [110/15]\r\n     via FE80::E51:D3FF:FE0F:0, GigabitEthernet1/2\r\nO   2001:DB8:FF00:1::/64 [110/60]\r\n     via FE80::E41:73FF:FE62:1, GigabitEthernet0/0\r\nC   2001:DB8:FF00:2::/64 [0/0]\r\n     via GigabitEthernet0/0, directly connected\r\nL   2001:DB8:FF00:2::2/128 [0/0]\r\n     via GigabitEthernet0/0, receive\r\nO   2001:DB8:FF00:3::/64 [110/60]\r\n     via FE80::E41:73FF:FE62:1, GigabitEthernet0/0\r\nC   2001:DB8:FF00:4::/64 [0/0]\r\n     via GigabitEthernet0/1, directly connected\r\nL   2001:DB8:FF00:4::1/128 [0/0]\r\n     via GigabitEthernet0/1, receive\r\nO   2001:DB8:FF00:6::/64 [110/70]\r\n     via FE80::E41:73FF:FE62:1, GigabitEthernet0/0\r\nO   2001:DB8:FF00:9::/64 [110/70]\r\n     via FE80::E41:73FF:FE62:1, GigabitEthernet0/0\r\nC   2001:DB8:FF00:B::/64 [0/0]\r\n     via GigabitEthernet1/1, directly connected\r\nL   2001:DB8:FF00:B::2/128 [0/0]\r\n     via GigabitEthernet1/1, receive\r\nO   2001:DB8:FF00:C::/64 [110/65]\r\n     via FE80::E1D:4EFF:FE5D:0, GigabitEthernet0/1\r\nO   2001:DB8:FF00:D::/64 [110/65]\r\n     via FE80::E1D:4EFF:FE5D:0, GigabitEthernet0/1\r\nC   2001:DB8:FF00:E::/64 [0/0]\r\n     via GigabitEthernet1/2, directly connected\r\nL   2001:DB8:FF00:E::1/128 [0/0]\r\n     via GigabitEthernet1/2, receive\r\nO   2001:DB8:FF00:F::/64 [110/10]\r\n     via FE80::E1D:4EFF:FE5D:0, GigabitEthernet0/1\r\nO   2001:DB8:FF00:10::/64 [110/25]\r\n     via FE80::E1D:4EFF:FE5D:0, GigabitEthernet0/1\r\nO   2001:DB8:FF00:11::/64 [110/90]\r\n     via FE80::E41:73FF:FE62:1, GigabitEthernet0/0\r\nL   FF00::/8 [0/0]\r\n     via Null0, receive\r\nHCMC-BORDER-LEAF01#"
+    },
+    {
+      "node": "HCMC-CORE-SW01",
+      "command": "ping ipv6 2001:db8:10:ffff::13 repeat 3 timeout 2",
+      "output": "ping ipv6 2001:db8:10:ffff::13 repeat 3 timeout 2\r\nType escape sequence to abort.\r\nSending 3, 100-byte ICMP Echos to 2001:DB8:10:FFFF::13, timeout is 2 seconds:\r\n!!!\r\nSuccess rate is 100 percent (3/3), round-trip min/avg/max = 4/12/28 ms\r\nHCMC-CORE-SW01#"
+    },
+    {
+      "node": "HCMC-BORDER-LEAF02",
+      "command": "show ipv6 ospf neighbor",
+      "output": "show ipv6 ospf neighbor\r\n\r\n            OSPFv3 Router with ID (10.10.255.25) (Process ID 10)\r\n\r\nNeighbor ID     Pri   State           Dead Time   Interface ID    Interface\r\n10.10.255.26      1   FULL/DR         00:00:36    3               GigabitEthernet1/2\r\n10.10.255.20      1   FULL/BDR        00:00:34    3               GigabitEthernet0/1\r\n10.10.255.18      1   FULL/DR         00:00:33    18              GigabitEthernet0/0\r\nHCMC-BORDER-LEAF02#"
+    },
+    {
+      "node": "HCMC-BORDER-LEAF02",
+      "command": "show ipv6 route",
+      "output": "show ipv6 route\r\nIPv6 Routing Table - default - 27 entries\r\nCodes: C - Connected, L - Local, S - Static, U - Per-user Static route\r\n       B - BGP, R - RIP, I1 - ISIS L1, I2 - ISIS L2\r\n       IA - ISIS interarea, IS - ISIS summary, D - EIGRP, EX - EIGRP external\r\n       ND - ND Default, NDp - ND Prefix, DCE - Destination, NDr - Redirect\r\n       RL - RPL, O - OSPF Intra, OI - OSPF Inter, OE1 - OSPF ext 1\r\n       OE2 - OSPF ext 2, ON1 - OSPF NSSA ext 1, ON2 - OSPF NSSA ext 2\r\n       la - LISP alt, lr - LISP site-registrations, ld - LISP dyn-eid\r\n       lA - LISP away, a - Application\r\nO   2001:DB8:10:9::/64 [110/11]\r\n     via FE80::E1D:4EFF:FE5D:1, GigabitEthernet0/1\r\nO   2001:DB8:10:A::/64 [110/11]\r\n     via FE80::E1D:4EFF:FE5D:1, GigabitEthernet0/1\r\nC   2001:DB8:10:B::/64 [0/0]\r\n     via Vlan62, directly connected\r\nL   2001:DB8:10:B::1/128 [0/0]\r\n     via Vlan62, receive\r\nO   2001:DB8:10:FFFF::12/128 [110/55]\r\n     via FE80::E41:73FF:FE62:5, GigabitEthernet0/0\r\nO   2001:DB8:10:FFFF::13/128 [110/10]\r\n     via FE80::E1D:4EFF:FE5D:1, GigabitEthernet0/1\r\nO   2001:DB8:10:FFFF::14/128 [110/5]\r\n     via FE80::E1D:4EFF:FE5D:1, GigabitEthernet0/1\r\nLC  2001:DB8:10:FFFF::19/128 [0/0]\r\n     via Loopback0, receive\r\nO   2001:DB8:10:FFFF::1A/128 [110/15]\r\n     via FE80::E51:D3FF:FE0F:1, GigabitEthernet1/2\r\nO   2001:DB8:FF00:1::/64 [110/60]\r\n     via FE80::E41:73FF:FE62:5, GigabitEthernet0/0\r\nO   2001:DB8:FF00:2::/64 [110/65]\r\n     via FE80::E1D:4EFF:FE5D:1, GigabitEthernet0/1\r\nO   2001:DB8:FF00:3::/64 [110/60]\r\n     via FE80::E41:73FF:FE62:5, GigabitEthernet0/0\r\nO   2001:DB8:FF00:4::/64 [110/10]\r\n     via FE80::E1D:4EFF:FE5D:1, GigabitEthernet0/1\r\nO   2001:DB8:FF00:6::/64 [110/70]\r\n     via FE80::E41:73FF:FE62:5, GigabitEthernet0/0\r\nO   2001:DB8:FF00:9::/64 [110/70]\r\n     via FE80::E41:73FF:FE62:5, GigabitEthernet0/0\r\nO   2001:DB8:FF00:B::/64 [110/65]\r\n     via FE80::E1D:4EFF:FE5D:1, GigabitEthernet0/1\r\nC   2001:DB8:FF00:C::/64 [0/0]\r\n     via GigabitEthernet0/0, directly connected\r\nL   2001:DB8:FF00:C::2/128 [0/0]\r\n     via GigabitEthernet0/0, receive\r\nC   2001:DB8:FF00:D::/64 [0/0]\r\n     via GigabitEthernet1/1, directly connected\r\nL   2001:DB8:FF00:D::2/128 [0/0]\r\n     via GigabitEthernet1/1, receive\r\nO   2001:DB8:FF00:E::/64 [110/25]\r\n     via FE80::E1D:4EFF:FE5D:1, GigabitEthernet0/1\r\nC   2001:DB8:FF00:F::/64 [0/0]\r\n     via GigabitEthernet0/1, directly connected\r\nL   2001:DB8:FF00:F::1/128 [0/0]\r\n     via GigabitEthernet0/1, receive\r\nC   2001:DB8:FF00:10::/64 [0/0]\r\n     via GigabitEthernet1/2, directly connected\r\nL   2001:DB8:FF00:10::1/128 [0/0]\r\n     via GigabitEthernet1/2, receive\r\nO   2001:DB8:FF00:11::/64 [110/90]\r\n     via FE80::E41:73FF:FE62:5, GigabitEthernet0/0\r\nL   FF00::/8 [0/0]\r\n     via Null0, receive\r\nHCMC-BORDER-LEAF02#"
+    },
+    {
+      "node": "HCMC-CORE-SW01",
+      "command": "ping ipv6 2001:db8:10:ffff::19 repeat 3 timeout 2",
+      "output": "ping ipv6 2001:db8:10:ffff::19 repeat 3 timeout 2\r\nType escape sequence to abort.\r\nSending 3, 100-byte ICMP Echos to 2001:DB8:10:FFFF::19, timeout is 2 seconds:\r\n!!!\r\nSuccess rate is 100 percent (3/3), round-trip min/avg/max = 3/11/26 ms\r\nHCMC-CORE-SW01#"
+    },
+    {
+      "node": "HCMC-SPINE01",
+      "command": "show ipv6 ospf neighbor",
+      "output": "show ipv6 ospf neighbor\r\n\r\n            OSPFv3 Router with ID (10.10.255.20) (Process ID 10)\r\n\r\nNeighbor ID     Pri   State           Dead Time   Interface ID    Interface\r\n10.10.255.25      1   FULL/DR         00:00:36    13              GigabitEthernet0/1\r\n10.10.255.19      1   FULL/BDR        00:00:38    13              GigabitEthernet0/0\r\nHCMC-SPINE01#"
+    },
+    {
+      "node": "HCMC-SPINE01",
+      "command": "show ipv6 route",
+      "output": "show ipv6 route\r\nIPv6 Routing Table - default - 24 entries\r\nCodes: C - Connected, L - Local, S - Static, U - Per-user Static route\r\n       B - BGP, HA - Home Agent, MR - Mobile Router, R - RIP\r\n       H - NHRP, I1 - ISIS L1, I2 - ISIS L2, IA - ISIS interarea\r\n       IS - ISIS summary, D - EIGRP, EX - EIGRP external, NM - NEMO\r\n       ND - ND Default, NDp - ND Prefix, DCE - Destination, NDr - Redirect\r\n       RL - RPL, O - OSPF Intra, OI - OSPF Inter, OE1 - OSPF ext 1\r\n       OE2 - OSPF ext 2, ON1 - OSPF NSSA ext 1, ON2 - OSPF NSSA ext 2\r\n       la - LISP alt, lr - LISP site-registrations, ld - LISP dyn-eid\r\n       lA - LISP away, a - Application\r\nO   2001:DB8:10:9::/64 [110/6]\r\n     via FE80::EF2:C0FF:FE40:1, GigabitEthernet0/0\r\nO   2001:DB8:10:A::/64 [110/6]\r\n     via FE80::EF2:C0FF:FE40:1, GigabitEthernet0/0\r\nO   2001:DB8:10:B::/64 [110/6]\r\n     via FE80::E64:1FF:FE0F:1, GigabitEthernet0/1\r\nO   2001:DB8:10:FFFF::12/128 [110/60]\r\n     via FE80::EF2:C0FF:FE40:1, GigabitEthernet0/0\r\n     via FE80::E64:1FF:FE0F:1, GigabitEthernet0/1\r\nO   2001:DB8:10:FFFF::13/128 [110/5]\r\n     via FE80::EF2:C0FF:FE40:1, GigabitEthernet0/0\r\nLC  2001:DB8:10:FFFF::14/128 [0/0]\r\n     via Loopback0, receive\r\nO   2001:DB8:10:FFFF::19/128 [110/5]\r\n     via FE80::E64:1FF:FE0F:1, GigabitEthernet0/1\r\nO   2001:DB8:10:FFFF::1A/128 [110/20]\r\n     via FE80::EF2:C0FF:FE40:1, GigabitEthernet0/0\r\n     via FE80::E64:1FF:FE0F:1, GigabitEthernet0/1\r\nO   2001:DB8:FF00:1::/64 [110/65]\r\n     via FE80::EF2:C0FF:FE40:1, GigabitEthernet0/0\r\n     via FE80::E64:1FF:FE0F:1, GigabitEthernet0/1\r\nO   2001:DB8:FF00:2::/64 [110/60]\r\n     via FE80::EF2:C0FF:FE40:1, GigabitEthernet0/0\r\nO   2001:DB8:FF00:3::/64 [110/65]\r\n     via FE80::EF2:C0FF:FE40:1, GigabitEthernet0/0\r\n     via FE80::E64:1FF:FE0F:1, GigabitEthernet0/1\r\nC   2001:DB8:FF00:4::/64 [0/0]\r\n     via GigabitEthernet0/0, directly connected\r\nL   2001:DB8:FF00:4::2/128 [0/0]\r\n     via GigabitEthernet0/0, receive\r\nO   2001:DB8:FF00:6::/64 [110/75]\r\n     via FE80:\r\n*Dec  4 13:37:17.016: %PLATFORM-5-SIGNATURE_VERIFIED: Image 'flash0:/vios-adventerprisek9-m' passed code signing verification:EF2:C0FF:FE40:1, GigabitEthernet0/0\r\n     via FE80::E64:1FF:FE0F:1, GigabitEthernet0/1\r\nO   2001:DB8:FF00:9::/64 [110/75]\r\n     via FE80::EF2:C0FF:FE40:1, GigabitEthernet0/0\r\n     via FE80::E64:1FF:FE0F:1, GigabitEthernet0/1\r\nO   2001:DB8:FF00:B::/64 [110/60]\r\n     via FE80::EF2:C0FF:FE40:1, GigabitEthernet0/0\r\nO   2001:DB8:FF00:C::/64 [110/60]\r\n     via FE80::E64:1FF:FE0F:1, GigabitEthernet0/1\r\nO   2001:DB8:FF00:D::/64 [110/60]\r\n     via FE80::E64:1FF:FE0F:1, GigabitEthernet0/1\r\nO   2001:DB8:FF00:E::/64 [110/20]\r\n     via FE80::EF2:C0FF:FE40:1, GigabitEthernet0/0\r\nC   2001:DB8:FF00:F::/64 [0/0]\r\n     via GigabitEthernet0/1, directly connected\r\nL   2001:DB8:FF00:F::2/128 [0/0]\r\n     via GigabitEthernet0/1, receive\r\nO   2001:DB8:FF00:10::/64 [110/20]\r\n     via FE80::E64:1FF:FE0F:1, GigabitEthernet0/1\r\nO   2001:DB8:FF00:11::/64 [110/95]\r\n     via FE80::EF2:C0FF:FE40:1, GigabitEthernet0/0\r\n     via FE80::E64:1FF:FE0F:1, GigabitEthernet0/1\r\nL   FF00::/8 [0/0]\r\n     via Null0, receive\r\nHCMC-SPINE01#"
+    },
+    {
+      "node": "HCMC-CORE-SW01",
+      "command": "ping ipv6 2001:db8:10:ffff::14 repeat 3 timeout 2",
+      "output": "ping ipv6 2001:db8:10:ffff::14 repeat 3 timeout 2\r\nType escape sequence to abort.\r\nSending 3, 100-byte ICMP Echos to 2001:DB8:10:FFFF::14, timeout is 2 seconds:\r\n!!!\r\nSuccess rate is 100 percent (3/3), round-trip min/avg/max = 4/9/13 ms\r\nHCMC-CORE-SW01#"
+    },
+    {
+      "node": "HCMC-SPINE02",
+      "command": "show ipv6 ospf neighbor",
+      "output": "terminal length 0\r\nHCMC-SPINE02#"
+    },
+    {
+      "node": "HCMC-SPINE02",
+      "command": "show ipv6 ospf neighbor",
+      "output": "terminal length 0\r\nHCMC-SPINE02#"
+    },
+    {
+      "node": "HCMC-SPINE02",
+      "command": "show ipv6 ospf neighbor",
+      "output": "terminal length 0\r\nHCMC-SPINE02#"
+    }
+  ],
+  "result": "FAIL",
+  "finished_at_utc": "2026-12-04T13:37:45.796448+00:00",
+  "error": "HCMC-SPINE02 has no FULL OSPFv3 neighbor"
+}

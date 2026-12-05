@@ -1,0 +1,13 @@
+{
+  "project_id": "29e8ca61-13ca-4f96-80c2-d24665aadadb",
+  "project": "Main",
+  "started_at_utc": "2026-12-05T03:55:38.925110+00:00",
+  "commands": [],
+  "power_state": {
+    "project_id": "29e8ca61-13ca-4f96-80c2-d24665aadadb",
+    "auto_close": true,
+    "node_count": 63,
+    "running_nodes": []
+  },
+  "finished_at_utc": "2026-12-05T03:55:38.925430+00:00"
+}

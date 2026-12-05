@@ -1,0 +1,59 @@
+{
+  "project_id": "29e8ca61-13ca-4f96-80c2-d24665aadadb",
+  "project": "Main",
+  "started_at_utc": "2026-12-04T13:40:53.214969+00:00",
+  "commands": [
+    {
+      "node": "HCM-FIN-1",
+      "command": "ping 2001:db8:10:2::1 -c 3 -w 3000",
+      "output": "ping 2001:db8:10:2::1 -c 3 -w 3000\r\n\r\n2001:db8:10:2::1 icmp6_seq=1 ttl=64 time=14.793 ms\r\n2001:db8:10:2::1 icmp6_seq=2 ttl=64 time=6.084 ms\r\n2001:db8:10:2::1 icmp6_seq=3 ttl=64 time=5.549 ms\r\n\r\n\rHCM-FIN-1> "
+    },
+    {
+      "node": "HCM-FIN-1",
+      "command": "ping 10.10.1.65 -c 3 -w 3000",
+      "output": "ping 10.10.1.65 -c 3 -w 3000\r\n\r\n10.10.1.65 icmp_seq=1 timeout\r\n84 bytes from 10.10.1.65 icmp_seq=2 ttl=255 time=7.333 ms\r\n84 bytes from 10.10.1.65 icmp_seq=3 ttl=255 time=5.809 ms\r\n\r\n\rHCM-FIN-1> "
+    },
+    {
+      "node": "HCM-FIN-1",
+      "command": "ping 10.10.1.65 -c 3 -w 3000",
+      "output": "ping 10.10.1.65 -c 3 -w 3000\r\n\r\n84 bytes from 10.10.1.65 icmp_seq=1 ttl=255 time=6.180 ms\r\n84 bytes from 10.10.1.65 icmp_seq=2 ttl=255 time=6.167 ms\r\n84 bytes from 10.10.1.65 icmp_seq=3 ttl=255 time=5.932 ms\r\n\r\n\rHCM-FIN-1> "
+    },
+    {
+      "node": "HCM-FIN-1",
+      "command": "ping 2001:db8:10:2::7 -c 3 -w 3000",
+      "output": "ping 2001:db8:10:2::7 -c 3 -w 3000\r\n\r\n2001:db8:10:2::7 icmp6_seq=1 ttl=64 time=13.202 ms\r\n2001:db8:10:2::7 icmp6_seq=2 ttl=64 time=4.057 ms\r\n2001:db8:10:2::7 icmp6_seq=3 ttl=64 time=3.718 ms\r\n\r\n\rHCM-FIN-1> "
+    },
+    {
+      "node": "HCM-FIN-1",
+      "command": "ping 10.10.1.71 -c 3 -w 3000",
+      "output": "ping 10.10.1.71 -c 3 -w 3000\r\n\r\n84 bytes from 10.10.1.71 icmp_seq=1 ttl=64 time=3.211 ms\r\n84 bytes from 10.10.1.71 icmp_seq=2 ttl=64 time=3.460 ms\r\n84 bytes from 10.10.1.71 icmp_seq=3 ttl=64 time=4.067 ms\r\n\r\n\rHCM-FIN-1> "
+    },
+    {
+      "node": "HCM-FIN-2",
+      "command": "ping 2001:db8:10:2::1 -c 3 -w 3000",
+      "output": "ping 2001:db8:10:2::1 -c 3 -w 3000\r\n\r\n2001:db8:10:2::1 icmp6_seq=1 ttl=64 time=6.376 ms\r\n2001:db8:10:2::1 icmp6_seq=2 ttl=64 time=6.107 ms\r\n2001:db8:10:2::1 icmp6_seq=3 ttl=64 time=5.817 ms\r\n\r\n\rHCM-FIN-2> "
+    },
+    {
+      "node": "HCM-FIN-2",
+      "command": "ping 10.10.1.65 -c 3 -w 3000",
+      "output": "ping 10.10.1.65 -c 3 -w 3000\r\n\r\n10.10.1.65 icmp_seq=1 timeout\r\n84 bytes from 10.10.1.65 icmp_seq=2 ttl=255 time=6.104 ms\r\n84 bytes from 10.10.1.65 icmp_seq=3 ttl=255 time=5.932 ms\r\n\r\n\rHCM-FIN-2> "
+    },
+    {
+      "node": "HCM-FIN-2",
+      "command": "ping 10.10.1.65 -c 3 -w 3000",
+      "output": "ping 10.10.1.65 -c 3 -w 3000\r\n\r\n84 bytes from 10.10.1.65 icmp_seq=1 ttl=255 time=5.896 ms\r\n84 bytes from 10.10.1.65 icmp_seq=2 ttl=255 time=6.000 ms\r\n84 bytes from 10.10.1.65 icmp_seq=3 ttl=255 time=13.667 ms\r\n\r\n\rHCM-FIN-2> "
+    },
+    {
+      "node": "HCM-FIN-2",
+      "command": "ping 2001:db8:10:2::6 -c 3 -w 3000",
+      "output": "ping 2001:db8:10:2::6 -c 3 -w 3000\r\n\r\n2001:db8:10:2::6 icmp6_seq=1 ttl=64 time=3.652 ms\r\n2001:db8:10:2::6 icmp6_seq=2 ttl=64 time=3.807 ms\r\n2001:db8:10:2::6 icmp6_seq=3 ttl=64 time=4.108 ms\r\n\r\n\rHCM-FIN-2> "
+    },
+    {
+      "node": "HCM-FIN-2",
+      "command": "ping 10.10.1.70 -c 3 -w 3000",
+      "output": "ping 10.10.1.70 -c 3 -w 3000\r\n\r\n84 bytes from 10.10.1.70 icmp_seq=1 ttl=64 time=3.313 ms\r\n84 bytes from 10.10.1.70 icmp_seq=2 ttl=64 time=3.723 ms\r\n84 bytes from 10.10.1.70 icmp_seq=3 ttl=64 time=3.469 ms\r\n\r\n\rHCM-FIN-2> "
+    }
+  ],
+  "result": "PASS",
+  "finished_at_utc": "2026-12-04T13:44:48.013014+00:00"
+}

@@ -1,0 +1,500 @@
+{
+  "project_id": "29e8ca61-13ca-4f96-80c2-d24665aadadb",
+  "project": "Main",
+  "started_at_utc": "2026-12-05T03:12:52.783043+00:00",
+  "commands": [
+    {
+      "node": "HCM-HOST-DMZ",
+      "command": "ping 2001:db8:10:c::1 -c 3 -i 2000 -w 5000",
+      "output": "ping 2001:db8:10:c::1 -c 3 -i 2000 -w 5000\r\n\r\n2001:db8:10:c::1 icmp6_seq=1 ttl=64 time=253.124 ms\r\n\r\n2001:db8:10:c::1 icmp6_seq=2 ttl=64 time=36.261 ms\r\n\r\n2001:db8:10:c::1 icmp6_seq=3 ttl=64 time=162.280 ms\r\n\r\n\rHCM-HOST-DMZ> "
+    },
+    {
+      "node": "HCM-FIN-1",
+      "command": "ping 2001:db8:10:2::1 -c 3 -i 2000 -w 5000",
+      "output": "ping 2001:db8:10:2::1 -c 3 -i 2000 -w 5000\r\n\r\n2001:db8:10:2::1 icmp6_seq=1 ttl=64 time=247.199 ms\r\n\r\n2001:db8:10:2::1 icmp6_seq=2 ttl=64 time=61.615 ms\r\n\r\n2001:db8:10:2::1 icmp6_seq=3 ttl=64 time=188.754 ms\r\n\r\n\rHCM-FIN-1> "
+    },
+    {
+      "node": "HCM-FIN-1",
+      "command": "ping 2001:db8:10:c::a -c 3 -i 2000 -w 5000",
+      "output": "ping 2001:db8:10:c::a -c 3 -i 2000 -w 5000\r\n\r\n2001:db8:10:c::a icmp6_seq=1 ttl=58 time=50.304 ms\r\n\r\n2001:db8:10:c::a icmp6_seq=2 ttl=58 time=25.103 ms\r\n\r\n2001:db8:10:c::a icmp6_seq=3 ttl=58 time=33.470 ms\r\n\r\n\rHCM-FIN-1> "
+    },
+    {
+      "node": "HCM-HOST-DMZ",
+      "command": "ping 2001:db8:10:2::6 -c 3 -i 2000 -w 5000",
+      "output": "ping 2001:db8:10:2::6 -c 3 -i 2000 -w 5000\r\n\r\n*2001:db8:10:c::2 icmp6_seq=1 ttl=64 time=26.445 ms (ICMP type:1, code:5, Source address failed ingress/egress policy)\r\n\r\n*2001:db8:10:c::2 icmp6_seq=2 ttl=64 time=153.992 ms (ICMP type:1, code:5, Source address failed ingress/egress policy)\r\n\r\n*2001:db8:10:c::2 icmp6_seq=3 ttl=64 time=196.658 ms (ICMP type:1, code:5, Source address failed ingress/egress policy)\r\n\r\n\rHCM-HOST-DMZ> "
+    },
+    {
+      "node": "HCMC-EDGE-RTR02",
+      "command": "show standby",
+      "output": "show standby\r\nGigabitEthernet0/3 - Group 70 (version 2)\r\n  State is Active\r\n    2 state changes, last state change 00:00:03\r\n  Virtual IP address is 10.10.80.1\r\n  Active virtual MAC address is 0000.0c9f.f046\r\n    Local virtual MAC address is 0000.0c9f.f046 (v2 default)\r\n  Hello time 3 sec, hold time 10 sec\r\n    Next hello sent in 2.320 secs\r\n  Preemption enabled\r\n  Active router is local\r\n  Standby router is unknown\r\n  Priority 100 (default 100)\r\n  Group name is \"hsrp-Gi0/3-70\" (default)\r\nGigabitEthernet0/3 - Group 1070 (version 2)\r\n  State is Active\r\n    2 state changes, last state change 00:00:04\r\n  Link-Local Virtual IPv6 address is FE80::5:73FF:FEA0:42E (impl auto EUI64)\r\n    Virtual IPv6 address 2001:DB8:10:C::1/64\r\n  Active virtual MAC address is 0005.73a0.042e\r\n    Local virtual MAC address is 0005.73a0.042e (v2 IPv6 default)\r\n  Hello time 3 sec, hold time 10 sec\r\n    Next hello sent in 1.616 secs\r\n  Preemption enabled\r\n  Active router is local\r\n  Standby router is unknown\r\n  Priority 100 (default 100)\r\n  Group name is \"hsrp-Gi0/3-1070\" (default)\r\nHCMC-EDGE-RTR02#"
+    },
+    {
+      "node": "HCM-HOST-DMZ",
+      "command": "ping 2001:db8:10:c::1 -c 3 -i 2000 -w 5000",
+      "output": "ping 2001:db8:10:c::1 -c 3 -i 2000 -w 5000\r\n\r\n2001:db8:10:c::1 icmp6_seq=1 ttl=64 time=14.810 ms\r\n\r\n2001:db8:10:c::1 icmp6_seq=2 ttl=64 time=34.002 ms\r\n2001:db8:10:c::1 icmp6_seq=3 ttl=64 time=6.198 ms\r\n\r\n\rHCM-HOST-DMZ> "
+    },
+    {
+      "node": "HCM-FIN-1",
+      "command": "ping 2001:db8:10:2::1 -c 3 -i 2000 -w 5000",
+      "output": "ping 2001:db8:10:2::1 -c 3 -i 2000 -w 5000\r\n\r\n2001:db8:10:2::1 icmp6_seq=1 ttl=64 time=38.561 ms\r\n2001:db8:10:2::1 icmp6_seq=2 ttl=64 time=6.672 ms\r\n\r\n2001:db8:10:2::1 icmp6_seq=3 ttl=64 time=7.760 ms\r\n\r\n\rHCM-FIN-1> "
+    },
+    {
+      "node": "HCM-FIN-1",
+      "command": "ping 2001:db8:10:c::a -c 3 -i 2000 -w 5000",
+      "output": "ping 2001:db8:10:c::a -c 3 -i 2000 -w 5000\r\n\r\n2001:db8:10:c::a icmp6_seq=1 ttl=58 time=44.254 ms\r\n2001:db8:10:c::a icmp6_seq=2 ttl=58 time=15.040 ms\r\n\r\n2001:db8:10:c::a icmp6_seq=3 ttl=58 time=15.100 ms\r\n\r\n\rHCM-FIN-1> "
+    },
+    {
+      "node": "HCM-HOST-DMZ",
+      "command": "ping 2001:db8:10:2::6 -c 3 -i 2000 -w 5000",
+      "output": "ping 2001:db8:10:2::6 -c 3 -i 2000 -w 5000\r\n\r\n*2001:db8:10:c::3 icmp6_seq=1 ttl=64 time=10.666 ms (ICMP type:1, code:5, Source address failed ingress/egress policy)\r\n*2001:db8:10:c::3 icmp6_seq=2 ttl=64 time=6.489 ms (ICMP type:1, code:5, Source address failed ingress/egress policy)\r\n*2001:db8:10:c::3 icmp6_seq=3 ttl=64 time=6.396 ms (ICMP type:1, code:5, Source address failed ingress/egress policy)\r\n\r\n\rHCM-HOST-DMZ> "
+    },
+    {
+      "node": "HCM-HOST-APP",
+      "command": "ping 2001:db8:10:a::1 -c 3 -i 2000 -w 5000",
+      "output": "ping 2001:db8:10:a::1 -c 3 -i 2000 -w 5000\r\n\r\n2001:db8:10:a::1 icmp6_seq=1 ttl=64 time=251.924 ms\r\n\r\n2001:db8:10:a::1 icmp6_seq=2 ttl=64 time=10.719 ms\r\n\r\n2001:db8:10:a::1 icmp6_seq=3 ttl=64 time=168.204 ms\r\n\r\n\rHCM-HOST-APP> "
+    },
+    {
+      "node": "HCM-HOST-DB",
+      "command": "ping 2001:db8:10:b::1 -c 3 -i 2000 -w 5000",
+      "output": "ping 2001:db8:10:b::1 -c 3 -i 2000 -w 5000\r\n\r\n2001:db8:10:b::1 icmp6_seq=1 ttl=64 time=250.351 ms\r\n\r\n2001:db8:10:b::1 icmp6_seq=2 ttl=64 time=196.073 ms\r\n\r\n2001:db8:10:b::1 icmp6_seq=3 ttl=64 time=166.825 ms\r\n\r\n\rHCM-HOST-DB> "
+    },
+    {
+      "node": "HCM-HOST-APP",
+      "command": "ping 2001:db8:10:b::a -c 3 -i 2000 -w 5000",
+      "output": "ping 2001:db8:10:b::a -c 3 -i 2000 -w 5000\r\n\r\n2001:db8:10:b::a icmp6_seq=1 ttl=58 time=93.078 ms\r\n\r\n2001:db8:10:b::a icmp6_seq=2 ttl=58 time=120.534 ms\r\n\r\n2001:db8:10:b::a icmp6_seq=3 ttl=58 time=125.508 ms\r\n\r\n\rHCM-HOST-APP> "
+    },
+    {
+      "node": "HCM-HOST-DB",
+      "command": "ping 2001:db8:10:a::a -c 3 -i 2000 -w 5000",
+      "output": "ping 2001:db8:10:a::a -c 3 -i 2000 -w 5000\r\n\r\n*2001:db8:10:b::1 icmp6_seq=1 ttl=64 time=17.002 ms (ICMP type:1, code:1, Communication with destination administratively prohibited)\r\n*2001:db8:10:b::1 icmp6_seq=2 ttl=64 time=8.925 ms (ICMP type:1, code:1, Communication with destination administratively prohibited)\r\n\r\n*2001:db8:10:b::1 icmp6_seq=3 ttl=64 time=9.452 ms (ICMP type:1, code:1, Communication with destination administratively prohibited)\r\n\r\n\rHCM-HOST-DB> "
+    },
+    {
+      "node": "HCM-HOST-APP",
+      "command": "ping 10.10.72.10 -c 3 -i 2000 -w 5000",
+      "output": "ping 10.10.72.10 -c 3 -i 2000 -w 5000\r\n\r\n\r\n10.10.72.10 icmp_seq=1 timeout\r\n84 bytes from 10.10.72.10 icmp_seq=2 ttl=61 time=30.023 ms\r\n84 bytes from 10.10.72.10 icmp_seq=3 ttl=61 time=17.116 ms\r\n\r\n\rHCM-HOST-APP> "
+    },
+    {
+      "node": "HCM-HOST-APP",
+      "command": "ping 10.10.72.10 -c 3 -i 2000 -w 5000",
+      "output": "ping 10.10.72.10 -c 3 -i 2000 -w 5000\r\n\r\n84 bytes from 10.10.72.10 icmp_seq=1 ttl=61 time=20.739 ms\r\n84 bytes from 10.10.72.10 icmp_seq=2 ttl=61 time=20.011 ms\r\n84 bytes from 10.10.72.10 icmp_seq=3 ttl=61 time=14.302 ms\r\n\r\n\rHCM-HOST-APP> "
+    },
+    {
+      "node": "HCM-HOST-DB",
+      "command": "ping 10.10.68.10 -c 3 -i 2000 -w 5000",
+      "output": "ping 10.10.68.10 -c 3 -i 2000 -w 5000\r\n\r\n*10.10.72.1 icmp_seq=1 ttl=255 time=17.993 ms (ICMP type:3, code:13, Communication administratively prohibited)\r\n*10.10.72.1 icmp_seq=2 ttl=255 time=7.147 ms (ICMP type:3, code:13, Communication administratively prohibited)\r\n*10.10.72.1 icmp_seq=3 ttl=255 time=6.825 ms (ICMP type:3, code:13, Communication administratively prohibited)\r\n\r\n\rHCM-HOST-DB> "
+    },
+    {
+      "node": "HCM-HOST-APP",
+      "command": "ping 2001:db8:10:b::a -c 3 -i 2000 -w 5000",
+      "output": "ping 2001:db8:10:b::a -c 3 -i 2000 -w 5000\r\n\r\n2001:db8:10:b::a icmp6_seq=1 timeout\r\n\r\n2001:db8:10:b::a icmp6_seq=2 ttl=58 time=18.361 ms\r\n2001:db8:10:b::a icmp6_seq=3 ttl=58 time=14.742 ms\r\n\r\n\rHCM-HOST-APP> "
+    },
+    {
+      "node": "HCM-HOST-APP",
+      "command": "ping 2001:db8:10:b::a -c 3 -i 2000 -w 5000",
+      "output": "ping 2001:db8:10:b::a -c 3 -i 2000 -w 5000\r\n\r\n2001:db8:10:b::a icmp6_seq=1 ttl=58 time=16.626 ms\r\n\r\n2001:db8:10:b::a icmp6_seq=2 ttl=58 time=15.015 ms\r\n2001:db8:10:b::a icmp6_seq=3 ttl=58 time=14.651 ms\r\n\r\n\rHCM-HOST-APP> "
+    },
+    {
+      "node": "HCM-HOST-APP",
+      "command": "ping 10.10.72.10 -c 3 -i 2000 -w 5000",
+      "output": "ping 10.10.72.10 -c 3 -i 2000 -w 5000\r\n\r\n84 bytes from 10.10.72.10 icmp_seq=1 ttl=61 time=16.237 ms\r\n84 bytes from 10.10.72.10 icmp_seq=2 ttl=61 time=14.149 ms\r\n84 bytes from 10.10.72.10 icmp_seq=3 ttl=61 time=14.092 ms\r\n\r\n\rHCM-HOST-APP> "
+    },
+    {
+      "node": "HCM-HOST-EXEC",
+      "command": "show ipv6",
+      "output": "show ipv6\r\n\r\nNAME              : VPCS[1]\r\nLINK-LOCAL SCOPE  : fe80::250:79ff:fe66:6801/64\r\nGLOBAL SCOPE      : 2001:db8:10:1::a/64\r\nDNS               : \r\nROUTER LINK-LAYER : 00:05:73:a0:03:f2\r\nMAC               : 00:50:79:66:68:01\r\nLPORT             : 10240\r\nRHOST:PORT        : 127.0.0.1:10241\r\nMTU:              : 1500\r\n\r\n\rVPCS> "
+    },
+    {
+      "node": "HCM-HOST-EXEC",
+      "command": "ping 2001:db8:10:1::1 -c 3 -i 2000 -w 5000",
+      "output": "ping 2001:db8:10:1::1 -c 3 -i 2000 -w 5000\r\n\r\n2001:db8:10:1::1 icmp6_seq=1 ttl=64 time=225.994 ms\r\n\r\n2001:db8:10:1::1 icmp6_seq=2 ttl=64 time=85.405 ms\r\n\r\n2001:db8:10:1::1 icmp6_seq=3 ttl=64 time=151.089 ms\r\n\r\n\rVPCS> "
+    },
+    {
+      "node": "HCM-HOST-EXEC",
+      "command": "ping 10.10.1.1 -c 3 -i 2000 -w 5000",
+      "output": "ping 10.10.1.1 -c 3 -i 2000 -w 5000\r\n\r\n84 bytes from 10.10.1.1 icmp_seq=1 ttl=255 time=50.499 ms\r\n84 bytes from 10.10.1.1 icmp_seq=2 ttl=255 time=197.784 ms\r\n84 bytes from 10.10.1.1 icmp_seq=3 ttl=255 time=150.454 ms\r\n\r\n\rVPCS> "
+    },
+    {
+      "node": "HCM-FIN-1",
+      "command": "show ipv6",
+      "output": "show ipv6\r\n\r\nNAME              : HCM-FIN-1[1]\r\nLINK-LOCAL SCOPE  : fe80::250:79ff:fe66:6804/64\r\nGLOBAL SCOPE      : 2001:db8:10:2::6/64\r\nDNS               : \r\nROUTER LINK-LAYER : 00:05:73:a0:03:f3\r\nMAC               : 00:50:79:66:68:04\r\nLPORT             : 10258\r\nRHOST:PORT        : 127.0.0.1:10259\r\nMTU:              : 1500\r\n\r\n\rHCM-FIN-1> "
+    },
+    {
+      "node": "HCM-FIN-1",
+      "command": "ping 2001:db8:10:2::1 -c 3 -i 2000 -w 5000",
+      "output": "ping 2001:db8:10:2::1 -c 3 -i 2000 -w 5000\r\n\r\n2001:db8:10:2::1 icmp6_seq=1 ttl=64 time=202.499 ms\r\n\r\n2001:db8:10:2::1 icmp6_seq=2 ttl=64 time=213.483 ms\r\n\r\n2001:db8:10:2::1 icmp6_seq=3 ttl=64 time=59.235 ms\r\n\r\n\rHCM-FIN-1> "
+    },
+    {
+      "node": "HCM-FIN-1",
+      "command": "ping 10.10.1.65 -c 3 -i 2000 -w 5000",
+      "output": "ping 10.10.1.65 -c 3 -i 2000 -w 5000\r\n\r\n84 bytes from 10.10.1.65 icmp_seq=1 ttl=255 time=21.693 ms\r\n84 bytes from 10.10.1.65 icmp_seq=2 ttl=255 time=7.270 ms\r\n84 bytes from 10.10.1.65 icmp_seq=3 ttl=255 time=6.850 ms\r\n\r\n\rHCM-FIN-1> "
+    },
+    {
+      "node": "HCM-FIN-2",
+      "command": "show ipv6",
+      "output": "show ipv6\r\n\r\nNAME              : HCM-FIN-2[1]\r\nLINK-LOCAL SCOPE  : fe80::250:79ff:fe66:6805/64\r\nGLOBAL SCOPE      : 2001:db8:10:2::7/64\r\nDNS               : \r\nROUTER LINK-LAYER : 00:05:73:a0:03:f3\r\nMAC               : 00:50:79:66:68:05\r\nLPORT             : 10740\r\nRHOST:PORT        : 127.0.0.1:10741\r\nMTU:              : 1500\r\n\r\n\rHCM-FIN-2> "
+    },
+    {
+      "node": "HCM-FIN-2",
+      "command": "ping 2001:db8:10:2::1 -c 3 -i 2000 -w 5000",
+      "output": "ping 2001:db8:10:2::1 -c 3 -i 2000 -w 5000\r\n\r\n2001:db8:10:2::1 icmp6_seq=1 ttl=64 time=7.018 ms\r\n2001:db8:10:2::1 icmp6_seq=2 ttl=64 time=7.016 ms\r\n\r\n2001:db8:10:2::1 icmp6_seq=3 ttl=64 time=7.052 ms\r\n\r\n\rHCM-FIN-2> "
+    },
+    {
+      "node": "HCM-FIN-2",
+      "command": "ping 10.10.1.65 -c 3 -i 2000 -w 5000",
+      "output": "ping 10.10.1.65 -c 3 -i 2000 -w 5000\r\n\r\n84 bytes from 10.10.1.65 icmp_seq=1 ttl=255 time=7.388 ms\r\n84 bytes from 10.10.1.65 icmp_seq=2 ttl=255 time=7.089 ms\r\n84 bytes from 10.10.1.65 icmp_seq=3 ttl=255 time=6.913 ms\r\n\r\n\rHCM-FIN-2> "
+    },
+    {
+      "node": "HCM-HOST-ENG",
+      "command": "show ipv6",
+      "output": "show ipv6\r\n\r\nNAME              : HCM-HOST-ENG[1]\r\nLINK-LOCAL SCOPE  : fe80::250:79ff:fe66:6803/64\r\nGLOBAL SCOPE      : 2001:db8:10:3::a/64\r\nDNS               : \r\nROUTER LINK-LAYER : 00:05:73:a0:03:fc\r\nMAC               : 00:50:79:66:68:03\r\nLPORT             : 10276\r\nRHOST:PORT        : 127.0.0.1:10277\r\nMTU:              : 1500\r\n\r\n\rHCM-HOST-ENG> "
+    },
+    {
+      "node": "HCM-HOST-ENG",
+      "command": "ping 2001:db8:10:3::1 -c 3 -i 2000 -w 5000",
+      "output": "ping 2001:db8:10:3::1 -c 3 -i 2000 -w 5000\r\n\r\n2001:db8:10:3::1 icmp6_seq=1 ttl=64 time=13.830 ms\r\n2001:db8:10:3::1 icmp6_seq=2 ttl=64 time=9.070 ms\r\n\r\n2001:db8:10:3::1 icmp6_seq=3 ttl=64 time=7.219 ms\r\n\r\n\rHCM-HOST-ENG> "
+    },
+    {
+      "node": "HCM-HOST-ENG",
+      "command": "ping 10.10.2.1 -c 3 -i 2000 -w 5000",
+      "output": "ping 10.10.2.1 -c 3 -i 2000 -w 5000\r\n\r\n84 bytes from 10.10.2.1 icmp_seq=1 ttl=255 time=8.214 ms\r\n84 bytes from 10.10.2.1 icmp_seq=2 ttl=255 time=7.605 ms\r\n84 bytes from 10.10.2.1 icmp_seq=3 ttl=255 time=8.876 ms\r\n\r\n\rHCM-HOST-ENG> "
+    },
+    {
+      "node": "HCM-HOST-RESEARCH",
+      "command": "show ipv6",
+      "output": "show ipv6\r\n\r\nNAME              : VPCS[1]\r\nLINK-LOCAL SCOPE  : fe80::250:79ff:fe66:6812/64\r\nGLOBAL SCOPE      : 2001:db8:10:4::a/64\r\nDNS               : \r\nROUTER LINK-LAYER : 00:05:73:a0:03:fe\r\nMAC               : 00:50:79:66:68:12\r\nLPORT             : 10294\r\nRHOST:PORT        : 127.0.0.1:10295\r\nMTU:              : 1500\r\n\r\n\rVPCS> "
+    },
+    {
+      "node": "HCM-HOST-RESEARCH",
+      "command": "ping 2001:db8:10:4::1 -c 3 -i 2000 -w 5000",
+      "output": "ping 2001:db8:10:4::1 -c 3 -i 2000 -w 5000\r\n\r\n2001:db8:10:4::1 icmp6_seq=1 ttl=64 time=14.135 ms\r\n2001:db8:10:4::1 icmp6_seq=2 ttl=64 time=9.184 ms\r\n\r\n2001:db8:10:4::1 icmp6_seq=3 ttl=64 time=7.038 ms\r\n\r\n\rVPCS> "
+    },
+    {
+      "node": "HCM-HOST-RESEARCH",
+      "command": "ping 10.10.2.129 -c 3 -i 2000 -w 5000",
+      "output": "ping 10.10.2.129 -c 3 -i 2000 -w 5000\r\n\r\n84 bytes from 10.10.2.129 icmp_seq=1 ttl=255 time=8.252 ms\r\n84 bytes from 10.10.2.129 icmp_seq=2 ttl=255 time=8.762 ms\r\n84 bytes from 10.10.2.129 icmp_seq=3 ttl=255 time=7.362 ms\r\n\r\n\rVPCS> "
+    },
+    {
+      "node": "HCM-HOST-OFFICE",
+      "command": "show ipv6",
+      "output": "show ipv6\r\n\r\nNAME              : VPCS[1]\r\nLINK-LOCAL SCOPE  : fe80::250:79ff:fe66:680d/64\r\nGLOBAL SCOPE      : 2001:db8:10:5::a/64\r\nDNS               : \r\nROUTER LINK-LAYER : 00:05:73:a0:03:fd\r\nMAC               : 00:50:79:66:68:0d\r\nLPORT             : 10312\r\nRHOST:PORT        : 127.0.0.1:10313\r\nMTU:              : 1500\r\n\r\n\rVPCS> "
+    },
+    {
+      "node": "HCM-HOST-OFFICE",
+      "command": "ping 2001:db8:10:5::1 -c 3 -i 2000 -w 5000",
+      "output": "ping 2001:db8:10:5::1 -c 3 -i 2000 -w 5000\r\n\r\n2001:db8:10:5::1 icmp6_seq=1 ttl=64 time=9.881 ms\r\n2001:db8:10:5::1 icmp6_seq=2 ttl=64 time=10.158 ms\r\n\r\n2001:db8:10:5::1 icmp6_seq=3 ttl=64 time=9.214 ms\r\n\r\n\rVPCS> "
+    },
+    {
+      "node": "HCM-HOST-OFFICE",
+      "command": "ping 10.10.16.1 -c 3 -i 2000 -w 5000",
+      "output": "ping 10.10.16.1 -c 3 -i 2000 -w 5000\r\n\r\n84 bytes from 10.10.16.1 icmp_seq=1 ttl=255 time=102.703 ms\r\n84 bytes from 10.10.16.1 icmp_seq=2 ttl=255 time=10.191 ms\r\n84 bytes from 10.10.16.1 icmp_seq=3 ttl=255 time=9.058 ms\r\n\r\n\rVPCS> "
+    },
+    {
+      "node": "HCM-HOST-VOICE",
+      "command": "show ipv6",
+      "output": "show ipv6\r\n\r\nNAME              : VPCS[1]\r\nLINK-LOCAL SCOPE  : fe80::250:79ff:fe66:6809/64\r\nGLOBAL SCOPE      : 2001:db8:10:6::a/64\r\nDNS               : \r\nROUTER LINK-LAYER : 00:05:73:a0:04:18\r\nMAC               : 00:50:79:66:68:09\r\nLPORT             : 10330\r\nRHOST:PORT        : 127.0.0.1:10331\r\nMTU:              : 1500\r\n\r\n\rVPCS> "
+    },
+    {
+      "node": "HCM-HOST-VOICE",
+      "command": "ping 2001:db8:10:6::1 -c 3 -i 2000 -w 5000",
+      "output": "ping 2001:db8:10:6::1 -c 3 -i 2000 -w 5000\r\n\r\n2001:db8:10:6::1 icmp6_seq=1 ttl=64 time=8.310 ms\r\n\r\n2001:db8:10:6::1 icmp6_seq=2 ttl=64 time=22.507 ms\r\n2001:db8:10:6::1 icmp6_seq=3 ttl=64 time=8.063 ms\r\n\r\n\rVPCS> "
+    },
+    {
+      "node": "HCM-HOST-VOICE",
+      "command": "ping 10.10.32.1 -c 3 -i 2000 -w 5000",
+      "output": "ping 10.10.32.1 -c 3 -i 2000 -w 5000\r\n\r\n84 bytes from 10.10.32.1 icmp_seq=1 ttl=255 time=9.277 ms\r\n84 bytes from 10.10.32.1 icmp_seq=2 ttl=255 time=8.028 ms\r\n84 bytes from 10.10.32.1 icmp_seq=3 ttl=255 time=7.405 ms\r\n\r\n\rVPCS> "
+    },
+    {
+      "node": "HCM-HOST-GUEST",
+      "command": "show ipv6",
+      "output": "show ipv6\r\n\r\nNAME              : VPCS[1]\r\nLINK-LOCAL SCOPE  : fe80::250:79ff:fe66:6806/64\r\nGLOBAL SCOPE      : 2001:db8:10:7::a/64\r\nDNS               : \r\nROUTER LINK-LAYER : 00:05:73:a0:04:24\r\nMAC               : 00:50:79:66:68:06\r\nLPORT             : 10348\r\nRHOST:PORT        : 127.0.0.1:10349\r\nMTU:              : 1500\r\n\r\n\rVPCS> "
+    },
+    {
+      "node": "HCM-HOST-GUEST",
+      "command": "ping 2001:db8:10:7::1 -c 3 -i 2000 -w 5000",
+      "output": "ping 2001:db8:10:7::1 -c 3 -i 2000 -w 5000\r\n\r\n2001:db8:10:7::1 icmp6_seq=1 ttl=64 time=11.791 ms\r\n2001:db8:10:7::1 icmp6_seq=2 ttl=64 time=8.862 ms\r\n\r\n2001:db8:10:7::1 icmp6_seq=3 ttl=64 time=7.372 ms\r\n\r\n\rVPCS> "
+    },
+    {
+      "node": "HCM-HOST-GUEST",
+      "command": "ping 10.10.40.1 -c 3 -i 2000 -w 5000",
+      "output": "ping 10.10.40.1 -c 3 -i 2000 -w 5000\r\n\r\n84 bytes from 10.10.40.1 icmp_seq=1 ttl=255 time=18.024 ms\r\n84 bytes from 10.10.40.1 icmp_seq=2 ttl=255 time=9.181 ms\r\n84 bytes from 10.10.40.1 icmp_seq=3 ttl=255 time=7.634 ms\r\n\r\n\rVPCS> "
+    },
+    {
+      "node": "HCM-HOST-MGMT",
+      "command": "show ipv6",
+      "output": "show ipv6\r\n\r\nNAME              : VPCS[1]\r\nLINK-LOCAL SCOPE  : fe80::250:79ff:fe66:680f/64\r\nGLOBAL SCOPE      : 2001:db8:10:8::a/64\r\nDNS               : \r\nROUTER LINK-LAYER : 00:05:73:a0:04:4b\r\nMAC               : 00:50:79:66:68:0f\r\nLPORT             : 10366\r\nRHOST:PORT        : 127.0.0.1:10367\r\nMTU:              : 1500\r\n\r\n\rVPCS> "
+    },
+    {
+      "node": "HCM-HOST-MGMT",
+      "command": "ping 2001:db8:10:8::1 -c 3 -i 2000 -w 5000",
+      "output": "ping 2001:db8:10:8::1 -c 3 -i 2000 -w 5000\r\n\r\n2001:db8:10:8::1 icmp6_seq=1 ttl=64 time=14.636 ms\r\n2001:db8:10:8::1 icmp6_seq=2 ttl=64 time=8.580 ms\r\n\r\n2001:db8:10:8::1 icmp6_seq=3 ttl=64 time=7.042 ms\r\n\r\n\rVPCS> "
+    },
+    {
+      "node": "HCM-HOST-MGMT",
+      "command": "ping 10.10.99.1 -c 3 -i 2000 -w 5000",
+      "output": "ping 10.10.99.1 -c 3 -i 2000 -w 5000\r\n\r\n84 bytes from 10.10.99.1 icmp_seq=1 ttl=255 time=6.968 ms\r\n84 bytes from 10.10.99.1 icmp_seq=2 ttl=255 time=6.779 ms\r\n84 bytes from 10.10.99.1 icmp_seq=3 ttl=255 time=7.376 ms\r\n\r\n\rVPCS> "
+    },
+    {
+      "node": "HCM-HOST-INFRA",
+      "command": "show ipv6",
+      "output": "show ipv6\r\n\r\nNAME              : VPCS[1]\r\nLINK-LOCAL SCOPE  : fe80::250:79ff:fe66:680e/64\r\nGLOBAL SCOPE      : 2001:db8:10:9::a/64\r\nDNS               : \r\nROUTER LINK-LAYER : 0c:f2:c0:40:80:32\r\nMAC               : 00:50:79:66:68:0e\r\nLPORT             : 10400\r\nRHOST:PORT        : 127.0.0.1:10401\r\nMTU:              : 1500\r\n\r\n\rVPCS> "
+    },
+    {
+      "node": "HCM-HOST-INFRA",
+      "command": "ping 2001:db8:10:9::1 -c 3 -i 2000 -w 5000",
+      "output": "ping 2001:db8:10:9::1 -c 3 -i 2000 -w 5000\r\n\r\n2001:db8:10:9::1 icmp6_seq=1 ttl=64 time=251.303 ms\r\n\r\n2001:db8:10:9::1 icmp6_seq=2 ttl=64 time=109.885 ms\r\n\r\n2001:db8:10:9::1 icmp6_seq=3 ttl=64 time=307.011 ms\r\n\r\n\rVPCS> \r\n\rVPCS> "
+    },
+    {
+      "node": "HCM-HOST-INFRA",
+      "command": "ping 10.10.64.1 -c 3 -i 2000 -w 5000",
+      "output": "ping 10.10.64.1 -c 3 -i 2000 -w 5000\r\n\r\n84 bytes from 10.10.64.1 icmp_seq=1 ttl=255 time=48.189 ms\r\n84 bytes from 10.10.64.1 icmp_seq=2 ttl=255 time=117.731 ms\r\n84 bytes from 10.10.64.1 icmp_seq=3 ttl=255 time=62.976 ms\r\n\r\n\rVPCS> "
+    },
+    {
+      "node": "HCM-HOST-APP",
+      "command": "show ipv6",
+      "output": "show ipv6\r\n\r\nNAME              : HCM-HOST-APP[1]\r\nLINK-LOCAL SCOPE  : fe80::250:79ff:fe66:6810/64\r\nGLOBAL SCOPE      : 2001:db8:10:a::a/64\r\nDNS               : \r\nROUTER LINK-LAYER : 0c:f2:c0:40:80:3d\r\nMAC               : 00:50:79:66:68:10\r\nLPORT             : 10418\r\nRHOST:PORT        : 127.0.0.1:10419\r\nMTU:              : 1500\r\n\r\n\rHCM-HOST-APP> "
+    },
+    {
+      "node": "HCM-HOST-APP",
+      "command": "ping 2001:db8:10:a::1 -c 3 -i 2000 -w 5000",
+      "output": "ping 2001:db8:10:a::1 -c 3 -i 2000 -w 5000\r\n\r\n2001:db8:10:a::1 icmp6_seq=1 ttl=64 time=13.670 ms\r\n2001:db8:10:a::1 icmp6_seq=2 ttl=64 time=12.165 ms\r\n\r\n2001:db8:10:a::1 icmp6_seq=3 ttl=64 time=8.892 ms\r\n\r\n\rHCM-HOST-APP> "
+    },
+    {
+      "node": "HCM-HOST-APP",
+      "command": "ping 10.10.68.1 -c 3 -i 2000 -w 5000",
+      "output": "ping 10.10.68.1 -c 3 -i 2000 -w 5000\r\n\r\n84 bytes from 10.10.68.1 icmp_seq=1 ttl=255 time=10.095 ms\r\n84 bytes from 10.10.68.1 icmp_seq=2 ttl=255 time=7.415 ms\r\n84 bytes from 10.10.68.1 icmp_seq=3 ttl=255 time=8.074 ms\r\n\r\n\rHCM-HOST-APP> "
+    },
+    {
+      "node": "HCM-HOST-DB",
+      "command": "show ipv6",
+      "output": "show ipv6\r\n\r\nNAME              : HCM-HOST-DB[1]\r\nLINK-LOCAL SCOPE  : fe80::250:79ff:fe66:6814/64\r\nGLOBAL SCOPE      : 2001:db8:10:b::a/64\r\nDNS               : \r\nROUTER LINK-LAYER : 0c:64:01:0f:80:3e\r\nMAC               : 00:50:79:66:68:14\r\nLPORT             : 10452\r\nRHOST:PORT        : 127.0.0.1:10453\r\nMTU:              : 1500\r\n\r\n\rHCM-HOST-DB> "
+    },
+    {
+      "node": "HCM-HOST-DB",
+      "command": "ping 2001:db8:10:b::1 -c 3 -i 2000 -w 5000",
+      "output": "ping 2001:db8:10:b::1 -c 3 -i 2000 -w 5000\r\n\r\n2001:db8:10:b::1 icmp6_seq=1 ttl=64 time=21.881 ms\r\n2001:db8:10:b::1 icmp6_seq=2 ttl=64 time=7.859 ms\r\n\r\n2001:db8:10:b::1 icmp6_seq=3 ttl=64 time=9.687 ms\r\n\r\n\rHCM-HOST-DB> "
+    },
+    {
+      "node": "HCM-HOST-DB",
+      "command": "ping 10.10.72.1 -c 3 -i 2000 -w 5000",
+      "output": "ping 10.10.72.1 -c 3 -i 2000 -w 5000\r\n\r\n84 bytes from 10.10.72.1 icmp_seq=1 ttl=255 time=56.773 ms\r\n84 bytes from 10.10.72.1 icmp_seq=2 ttl=255 time=24.356 ms\r\n84 bytes from 10.10.72.1 icmp_seq=3 ttl=255 time=8.067 ms\r\n\r\n\rHCM-HOST-DB> "
+    },
+    {
+      "node": "HCM-HOST-DMZ",
+      "command": "show ipv6",
+      "output": "show ipv6\r\n\r\nNAME              : HCM-HOST-DMZ[1]\r\nLINK-LOCAL SCOPE  : fe80::250:79ff:fe66:680b/64\r\nGLOBAL SCOPE      : 2001:db8:10:c::a/64\r\nDNS               : \r\nROUTER LINK-LAYER : 00:05:73:a0:04:2e\r\nMAC               : 00:50:79:66:68:0b\r\nLPORT             : 10482\r\nRHOST:PORT        : 127.0.0.1:10483\r\nMTU:              : 1500\r\n\r\n\rHCM-HOST-DMZ> "
+    },
+    {
+      "node": "HCM-HOST-DMZ",
+      "command": "ping 2001:db8:10:c::1 -c 3 -i 2000 -w 5000",
+      "output": "ping 2001:db8:10:c::1 -c 3 -i 2000 -w 5000\r\n\r\n2001:db8:10:c::1 icmp6_seq=1 ttl=64 time=16.405 ms\r\n2001:db8:10:c::1 icmp6_seq=2 ttl=64 time=7.096 ms\r\n\r\n2001:db8:10:c::1 icmp6_seq=3 ttl=64 time=6.897 ms\r\n\r\n\rHCM-HOST-DMZ> "
+    },
+    {
+      "node": "HCM-HOST-DMZ",
+      "command": "ping 10.10.80.1 -c 3 -i 2000 -w 5000",
+      "output": "ping 10.10.80.1 -c 3 -i 2000 -w 5000\r\n\r\n84 bytes from 10.10.80.1 icmp_seq=1 ttl=255 time=43.478 ms\r\n84 bytes from 10.10.80.1 icmp_seq=2 ttl=255 time=22.938 ms\r\n84 bytes from 10.10.80.1 icmp_seq=3 ttl=255 time=7.498 ms\r\n\r\n\rHCM-HOST-DMZ> "
+    },
+    {
+      "node": "DN-HOST-LOG",
+      "command": "show ipv6",
+      "output": "show ipv6\r\n\r\nNAME              : DN-HOST-LOG[1]\r\nLINK-LOCAL SCOPE  : fe80::250:79ff:fe66:6815/64\r\nGLOBAL SCOPE      : 2001:db8:30:1::a/64\r\nDNS               : \r\nROUTER LINK-LAYER : 00:05:73:a0:04:06\r\nMAC               : 00:50:79:66:68:15\r\nLPORT             : 10516\r\nRHOST:PORT        : 127.0.0.1:10517\r\nMTU:              : 1500\r\n\r\n\rDN-HOST-LOG> "
+    },
+    {
+      "node": "DN-HOST-LOG",
+      "command": "ping 2001:db8:30:1::1 -c 3 -i 2000 -w 5000",
+      "output": "ping 2001:db8:30:1::1 -c 3 -i 2000 -w 5000\r\n\r\n2001:db8:30:1::1 icmp6_seq=1 ttl=64 time=226.928 ms\r\n\r\n2001:db8:30:1::1 icmp6_seq=2 ttl=64 time=202.597 ms\r\n2001:db8:30:1::1 icmp6_seq=3 ttl=64 time=44.639 ms\r\n\r\n\rDN-HOST-LOG> "
+    },
+    {
+      "node": "DN-HOST-LOG",
+      "command": "ping 10.30.30.1 -c 3 -i 2000 -w 5000",
+      "output": "ping 10.30.30.1 -c 3 -i 2000 -w 5000\r\n\r\n84 bytes from 10.30.30.1 icmp_seq=1 ttl=255 time=50.122 ms\r\n84 bytes from 10.30.30.1 icmp_seq=2 ttl=255 time=195.538 ms\r\n84 bytes from 10.30.30.1 icmp_seq=3 ttl=255 time=128.847 ms\r\n\r\n\rDN-HOST-LOG> "
+    },
+    {
+      "node": "DN-HOST-IOT",
+      "command": "show ipv6",
+      "output": "show ipv6\r\n\r\nNAME              : DN-HOST-IOT[1]\r\nLINK-LOCAL SCOPE  : fe80::250:79ff:fe66:680c/64\r\nGLOBAL SCOPE      : 2001:db8:30:2::a/64\r\nDNS               : \r\nROUTER LINK-LAYER : 00:05:73:a0:04:10\r\nMAC               : 00:50:79:66:68:0c\r\nLPORT             : 10534\r\nRHOST:PORT        : 127.0.0.1:10535\r\nMTU:              : 1500\r\n\r\n\rDN-HOST-IOT> "
+    },
+    {
+      "node": "DN-HOST-IOT",
+      "command": "ping 2001:db8:30:2::1 -c 3 -i 2000 -w 5000",
+      "output": "ping 2001:db8:30:2::1 -c 3 -i 2000 -w 5000\r\n\r\n2001:db8:30:2::1 icmp6_seq=1 ttl=64 time=206.668 ms\r\n\r\n2001:db8:30:2::1 icmp6_seq=2 ttl=64 time=197.095 ms\r\n\r\n2001:db8:30:2::1 icmp6_seq=3 ttl=64 time=200.919 ms\r\n\r\n\rDN-HOST-IOT> "
+    },
+    {
+      "node": "DN-HOST-IOT",
+      "command": "ping 10.30.64.1 -c 3 -i 2000 -w 5000",
+      "output": "ping 10.30.64.1 -c 3 -i 2000 -w 5000\r\n\r\n84 bytes from 10.30.64.1 icmp_seq=1 ttl=255 time=223.227 ms\r\n84 bytes from 10.30.64.1 icmp_seq=2 ttl=255 time=43.602 ms\r\n84 bytes from 10.30.64.1 icmp_seq=3 ttl=255 time=73.268 ms\r\n\r\n\rDN-HOST-IOT> "
+    },
+    {
+      "node": "DN-HOST-GUEST",
+      "command": "show ipv6",
+      "output": "show ipv6\r\n\r\nNAME              : VPCS[1]\r\nLINK-LOCAL SCOPE  : fe80::250:79ff:fe66:680a/64\r\nGLOBAL SCOPE      : 2001:db8:30:3::a/64\r\nDNS               : \r\nROUTER LINK-LAYER : 00:05:73:a0:04:24\r\nMAC               : 00:50:79:66:68:0a\r\nLPORT             : 10552\r\nRHOST:PORT        : 127.0.0.1:10553\r\nMTU:              : 1500\r\n\r\n\rVPCS> "
+    },
+    {
+      "node": "DN-HOST-GUEST",
+      "command": "ping 2001:db8:30:3::1 -c 3 -i 2000 -w 5000",
+      "output": "ping 2001:db8:30:3::1 -c 3 -i 2000 -w 5000\r\n\r\n2001:db8:30:3::1 icmp6_seq=1 ttl=64 time=11.177 ms\r\n2001:db8:30:3::1 icmp6_seq=2 ttl=64 time=7.224 ms\r\n\r\n2001:db8:30:3::1 icmp6_seq=3 ttl=64 time=7.423 ms\r\n\r\n\rVPCS> "
+    },
+    {
+      "node": "DN-HOST-GUEST",
+      "command": "ping 10.30.60.1 -c 3 -i 2000 -w 5000",
+      "output": "ping 10.30.60.1 -c 3 -i 2000 -w 5000\r\n\r\n84 bytes from 10.30.60.1 icmp_seq=1 ttl=255 time=9.755 ms\r\n84 bytes from 10.30.60.1 icmp_seq=2 ttl=255 time=19.747 ms\r\n84 bytes from 10.30.60.1 icmp_seq=3 ttl=255 time=7.442 ms\r\n\r\n\rVPCS> "
+    },
+    {
+      "node": "DN-HOST-MGMT",
+      "command": "show ipv6",
+      "output": "show ipv6\r\n\r\nNAME              : DN-HOST-MGMT[1]\r\nLINK-LOCAL SCOPE  : fe80::250:79ff:fe66:6800/64\r\nGLOBAL SCOPE      : 2001:db8:30:4::a/64\r\nDNS               : \r\nROUTER LINK-LAYER : 00:05:73:a0:04:4b\r\nMAC               : 00:50:79:66:68:00\r\nLPORT             : 10570\r\nRHOST:PORT        : 127.0.0.1:10571\r\nMTU:              : 1500\r\n\r\n\rDN-HOST-MGMT> "
+    },
+    {
+      "node": "DN-HOST-MGMT",
+      "command": "ping 2001:db8:30:4::1 -c 3 -i 2000 -w 5000",
+      "output": "ping 2001:db8:30:4::1 -c 3 -i 2000 -w 5000\r\n\r\n2001:db8:30:4::1 icmp6_seq=1 ttl=64 time=14.057 ms\r\n2001:db8:30:4::1 icmp6_seq=2 ttl=64 time=8.791 ms\r\n\r\n2001:db8:30:4::1 icmp6_seq=3 ttl=64 time=6.543 ms\r\n\r\n\rDN-HOST-MGMT> "
+    },
+    {
+      "node": "DN-HOST-MGMT",
+      "command": "ping 10.30.240.1 -c 3 -i 2000 -w 5000",
+      "output": "ping 10.30.240.1 -c 3 -i 2000 -w 5000\r\n\r\n84 bytes from 10.30.240.1 icmp_seq=1 ttl=255 time=7.142 ms\r\n84 bytes from 10.30.240.1 icmp_seq=2 ttl=255 time=6.903 ms\r\n84 bytes from 10.30.240.1 icmp_seq=3 ttl=255 time=7.005 ms\r\n\r\n\rDN-HOST-MGMT> "
+    },
+    {
+      "node": "HN-HOST-RND",
+      "command": "show ipv6",
+      "output": "show ipv6\r\n\r\nNAME              : HN-HOST-RND[1]\r\nLINK-LOCAL SCOPE  : fe80::250:79ff:fe66:6802/64\r\nGLOBAL SCOPE      : 2001:db8:20:1::a/64\r\nDNS               : \r\nROUTER LINK-LAYER : 00:05:73:a0:03:fc\r\nMAC               : 00:50:79:66:68:02\r\nLPORT             : 10604\r\nRHOST:PORT        : 127.0.0.1:10605\r\nMTU:              : 1500\r\n\r\n\rHN-HOST-RND> "
+    },
+    {
+      "node": "HN-HOST-RND",
+      "command": "ping 2001:db8:20:1::1 -c 3 -i 2000 -w 5000",
+      "output": "ping 2001:db8:20:1::1 -c 3 -i 2000 -w 5000\r\n\r\n2001:db8:20:1::1 icmp6_seq=1 ttl=64 time=230.035 ms\r\n\r\n2001:db8:20:1::1 icmp6_seq=2 ttl=64 time=93.352 ms\r\n\r\n2001:db8:20:1::1 icmp6_seq=3 ttl=64 time=54.980 ms\r\n\r\n\rHN-HOST-RND> "
+    },
+    {
+      "node": "HN-HOST-RND",
+      "command": "ping 10.20.20.1 -c 3 -i 2000 -w 5000",
+      "output": "ping 10.20.20.1 -c 3 -i 2000 -w 5000\r\n\r\n10.20.20.1 icmp_seq=1 timeout\r\n84 bytes from 10.20.20.1 icmp_seq=2 ttl=255 time=106.916 ms\r\n84 bytes from 10.20.20.1 icmp_seq=3 ttl=255 time=195.632 ms\r\n\r\n\rHN-HOST-RND> "
+    },
+    {
+      "node": "HN-HOST-RND",
+      "command": "ping 10.20.20.1 -c 3 -i 2000 -w 5000",
+      "output": "ping 10.20.20.1 -c 3 -i 2000 -w 5000\r\n\r\n84 bytes from 10.20.20.1 icmp_seq=1 ttl=255 time=48.270 ms\r\n84 bytes from 10.20.20.1 icmp_seq=2 ttl=255 time=106.996 ms\r\n84 bytes from 10.20.20.1 icmp_seq=3 ttl=255 time=96.340 ms\r\n\r\n\rHN-HOST-RND> "
+    },
+    {
+      "node": "HN-HOST-AI",
+      "command": "show ipv6",
+      "output": "show ipv6\r\n\r\nNAME              : HN-HOST-AI[1]\r\nLINK-LOCAL SCOPE  : fe80::250:79ff:fe66:6813/64\r\nGLOBAL SCOPE      : 2001:db8:20:2::a/64\r\nDNS               : \r\nROUTER LINK-LAYER : 00:05:73:a0:04:01\r\nMAC               : 00:50:79:66:68:13\r\nLPORT             : 10622\r\nRHOST:PORT        : 127.0.0.1:10623\r\nMTU:              : 1500\r\n\r\n\rHN-HOST-AI> "
+    },
+    {
+      "node": "HN-HOST-AI",
+      "command": "ping 2001:db8:20:2::1 -c 3 -i 2000 -w 5000",
+      "output": "ping 2001:db8:20:2::1 -c 3 -i 2000 -w 5000\r\n\r\n2001:db8:20:2::1 icmp6_seq=1 ttl=64 time=17.074 ms\r\n\r\n2001:db8:20:2::1 icmp6_seq=2 ttl=64 time=8.999 ms\r\n2001:db8:20:2::1 icmp6_seq=3 ttl=64 time=7.061 ms\r\n\r\n\rHN-HOST-AI> "
+    },
+    {
+      "node": "HN-HOST-AI",
+      "command": "ping 10.20.24.1 -c 3 -i 2000 -w 5000",
+      "output": "ping 10.20.24.1 -c 3 -i 2000 -w 5000\r\n\r\n84 bytes from 10.20.24.1 icmp_seq=1 ttl=255 time=17.235 ms\r\n84 bytes from 10.20.24.1 icmp_seq=2 ttl=255 time=7.064 ms\r\n84 bytes from 10.20.24.1 icmp_seq=3 ttl=255 time=7.537 ms\r\n\r\n\rHN-HOST-AI> "
+    },
+    {
+      "node": "HN-HOST-GUEST",
+      "command": "show ipv6",
+      "output": "show ipv6\r\n\r\nNAME              : VPCS[1]\r\nLINK-LOCAL SCOPE  : fe80::250:79ff:fe66:6807/64\r\nGLOBAL SCOPE      : 2001:db8:20:3::a/64\r\nDNS               : \r\nROUTER LINK-LAYER : 00:05:73:a0:04:24\r\nMAC               : 00:50:79:66:68:07\r\nLPORT             : 10640\r\nRHOST:PORT        : 127.0.0.1:10641\r\nMTU:              : 1500\r\n\r\n\rVPCS> "
+    },
+    {
+      "node": "HN-HOST-GUEST",
+      "command": "ping 2001:db8:20:3::1 -c 3 -i 2000 -w 5000",
+      "output": "ping 2001:db8:20:3::1 -c 3 -i 2000 -w 5000\r\n\r\n2001:db8:20:3::1 icmp6_seq=1 ttl=64 time=11.775 ms\r\n2001:db8:20:3::1 icmp6_seq=2 ttl=64 time=9.184 ms\r\n\r\n2001:db8:20:3::1 icmp6_seq=3 ttl=64 time=7.029 ms\r\n\r\n\rVPCS> "
+    },
+    {
+      "node": "HN-HOST-GUEST",
+      "command": "ping 10.20.60.1 -c 3 -i 2000 -w 5000",
+      "output": "ping 10.20.60.1 -c 3 -i 2000 -w 5000\r\n\r\n84 bytes from 10.20.60.1 icmp_seq=1 ttl=255 time=17.442 ms\r\n84 bytes from 10.20.60.1 icmp_seq=2 ttl=255 time=6.960 ms\r\n84 bytes from 10.20.60.1 icmp_seq=3 ttl=255 time=7.426 ms\r\n\r\n\rVPCS> "
+    },
+    {
+      "node": "HN-HOST-MGMT",
+      "command": "show ipv6",
+      "output": "show ipv6\r\n\r\nNAME              : HN-HOST-MGMT[1]\r\nLINK-LOCAL SCOPE  : fe80::250:79ff:fe66:6811/64\r\nGLOBAL SCOPE      : 2001:db8:20:4::a/64\r\nDNS               : \r\nROUTER LINK-LAYER : 00:05:73:a0:04:4b\r\nMAC               : 00:50:79:66:68:11\r\nLPORT             : 10658\r\nRHOST:PORT        : 127.0.0.1:10659\r\nMTU:              : 1500\r\n\r\n\rHN-HOST-MGMT> "
+    },
+    {
+      "node": "HN-HOST-MGMT",
+      "command": "ping 2001:db8:20:4::1 -c 3 -i 2000 -w 5000",
+      "output": "ping 2001:db8:20:4::1 -c 3 -i 2000 -w 5000\r\n\r\n2001:db8:20:4::1 icmp6_seq=1 ttl=64 time=12.417 ms\r\n2001:db8:20:4::1 icmp6_seq=2 ttl=64 time=8.419 ms\r\n\r\n2001:db8:20:4::1 icmp6_seq=3 ttl=64 time=7.426 ms\r\n\r\n\rHN-HOST-MGMT> "
+    },
+    {
+      "node": "HN-HOST-MGMT",
+      "command": "ping 10.20.240.1 -c 3 -i 2000 -w 5000",
+      "output": "ping 10.20.240.1 -c 3 -i 2000 -w 5000\r\n\r\n84 bytes from 10.20.240.1 icmp_seq=1 ttl=255 time=7.906 ms\r\n84 bytes from 10.20.240.1 icmp_seq=2 ttl=255 time=7.215 ms\r\n84 bytes from 10.20.240.1 icmp_seq=3 ttl=255 time=7.206 ms\r\n\r\n\rHN-HOST-MGMT> "
+    }
+  ],
+  "verification_selection": {
+    "cases": [
+      "dmz-failover",
+      "dc-security",
+      "gateway"
+    ],
+    "wan_providers": [
+      "ISP-A",
+      "ISP-B"
+    ],
+    "wan_pairs": [
+      "HCM-HN",
+      "HCM-DN",
+      "HN-DN"
+    ],
+    "converge_wait_seconds": 240
+  },
+  "configuration_changes": [
+    {
+      "node": "HCMC-EDGE-RTR01",
+      "commands": [
+        "interface GigabitEthernet0/3",
+        "shutdown",
+        "exit"
+      ],
+      "saved": false
+    },
+    {
+      "node": "HCMC-EDGE-RTR01",
+      "commands": [
+        "interface GigabitEthernet0/3",
+        "no shutdown",
+        "exit"
+      ],
+      "saved": false
+    },
+    {
+      "node": "HCMC-BORDER-LEAF01",
+      "commands": [
+        "interface GigabitEthernet0/1",
+        "shutdown",
+        "exit"
+      ],
+      "saved": false
+    },
+    {
+      "node": "HCMC-BORDER-LEAF01",
+      "commands": [
+        "interface GigabitEthernet0/1",
+        "no shutdown",
+        "exit"
+      ],
+      "saved": false
+    }
+  ],
+  "security_results": [
+    {
+      "site": "HCM",
+      "zone": "DMZ",
+      "result": "PASS"
+    }
+  ],
+  "result": "PASS",
+  "finished_at_utc": "2026-12-05T03:55:15.475766+00:00",
+  "results": [
+    {
+      "case": "dmz-failover",
+      "result": "PASS"
+    },
+    {
+      "case": "dc-security",
+      "result": "PASS"
+    },
+    {
+      "case": "gateway",
+      "result": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "project_id": "29e8ca61-13ca-4f96-80c2-d24665aadadb",
+  "project": "Main",
+  "started_at_utc": "2026-12-05T03:12:52.783043+00:00",
+  "commands": [
+    {
+      "node": "HCM-HOST-DMZ",
+      "command": "ping 2001:db8:10:c::1 -c 3 -i 2000 -w 5000",
+      "output": "ping 2001:db8:10:c::1 -c 3 -i 2000 -w 5000\r\n\r\n2001:db8:10:c::1 icmp6_seq=1 ttl=64 time=253.124 ms\r\n\r\n2001:db8:10:c::1 icmp6_seq=2 ttl=64 time=36.261 ms\r\n\r\n2001:db8:10:c::1 icmp6_seq=3 ttl=64 time=162.280 ms\r\n\r\n\rHCM-HOST-DMZ> "
+    },
+    {
+      "node": "HCM-FIN-1",
+      "command": "ping 2001:db8:10:2::1 -c 3 -i 2000 -w 5000",
+      "output": "ping 2001:db8:10:2::1 -c 3 -i 2000 -w 5000\r\n\r\n2001:db8:10:2::1 icmp6_seq=1 ttl=64 time=247.199 ms\r\n\r\n2001:db8:10:2::1 icmp6_seq=2 ttl=64 time=61.615 ms\r\n\r\n2001:db8:10:2::1 icmp6_seq=3 ttl=64 time=188.754 ms\r\n\r\n\rHCM-FIN-1> "
+    },
+    {
+      "node": "HCM-FIN-1",
+      "command": "ping 2001:db8:10:c::a -c 3 -i 2000 -w 5000",
+      "output": "ping 2001:db8:10:c::a -c 3 -i 2000 -w 5000\r\n\r\n2001:db8:10:c::a icmp6_seq=1 ttl=58 time=50.304 ms\r\n\r\n2001:db8:10:c::a icmp6_seq=2 ttl=58 time=25.103 ms\r\n\r\n2001:db8:10:c::a icmp6_seq=3 ttl=58 time=33.470 ms\r\n\r\n\rHCM-FIN-1> "
+    },
+    {
+      "node": "HCM-HOST-DMZ",
+      "command": "ping 2001:db8:10:2::6 -c 3 -i 2000 -w 5000",
+      "output": "ping 2001:db8:10:2::6 -c 3 -i 2000 -w 5000\r\n\r\n*2001:db8:10:c::2 icmp6_seq=1 ttl=64 time=26.445 ms (ICMP type:1, code:5, Source address failed ingress/egress policy)\r\n\r\n*2001:db8:10:c::2 icmp6_seq=2 ttl=64 time=153.992 ms (ICMP type:1, code:5, Source address failed ingress/egress policy)\r\n\r\n*2001:db8:10:c::2 icmp6_seq=3 ttl=64 time=196.658 ms (ICMP type:1, code:5, Source address failed ingress/egress policy)\r\n\r\n\rHCM-HOST-DMZ> "
+    },
+    {
+      "node": "HCMC-EDGE-RTR02",
+      "command": "show standby",
+      "output": "show standby\r\nGigabitEthernet0/3 - Group 70 (version 2)\r\n  State is Active\r\n    2 state changes, last state change 00:00:03\r\n  Virtual IP address is 10.10.80.1\r\n  Active virtual MAC address is 0000.0c9f.f046\r\n    Local virtual MAC address is 0000.0c9f.f046 (v2 default)\r\n  Hello time 3 sec, hold time 10 sec\r\n    Next hello sent in 2.320 secs\r\n  Preemption enabled\r\n  Active router is local\r\n  Standby router is unknown\r\n  Priority 100 (default 100)\r\n  Group name is \"hsrp-Gi0/3-70\" (default)\r\nGigabitEthernet0/3 - Group 1070 (version 2)\r\n  State is Active\r\n    2 state changes, last state change 00:00:04\r\n  Link-Local Virtual IPv6 address is FE80::5:73FF:FEA0:42E (impl auto EUI64)\r\n    Virtual IPv6 address 2001:DB8:10:C::1/64\r\n  Active virtual MAC address is 0005.73a0.042e\r\n    Local virtual MAC address is 0005.73a0.042e (v2 IPv6 default)\r\n  Hello time 3 sec, hold time 10 sec\r\n    Next hello sent in 1.616 secs\r\n  Preemption enabled\r\n  Active router is local\r\n  Standby router is unknown\r\n  Priority 100 (default 100)\r\n  Group name is \"hsrp-Gi0/3-1070\" (default)\r\nHCMC-EDGE-RTR02#"
+    },
+    {
+      "node": "HCM-HOST-DMZ",
+      "command": "ping 2001:db8:10:c::1 -c 3 -i 2000 -w 5000",
+      "output": "ping 2001:db8:10:c::1 -c 3 -i 2000 -w 5000\r\n\r\n2001:db8:10:c::1 icmp6_seq=1 ttl=64 time=14.810 ms\r\n\r\n2001:db8:10:c::1 icmp6_seq=2 ttl=64 time=34.002 ms\r\n2001:db8:10:c::1 icmp6_seq=3 ttl=64 time=6.198 ms\r\n\r\n\rHCM-HOST-DMZ> "
+    },
+    {
+      "node": "HCM-FIN-1",
+      "command": "ping 2001:db8:10:2::1 -c 3 -i 2000 -w 5000",
+      "output": "ping 2001:db8:10:2::1 -c 3 -i 2000 -w 5000\r\n\r\n2001:db8:10:2::1 icmp6_seq=1 ttl=64 time=38.561 ms\r\n2001:db8:10:2::1 icmp6_seq=2 ttl=64 time=6.672 ms\r\n\r\n2001:db8:10:2::1 icmp6_seq=3 ttl=64 time=7.760 ms\r\n\r\n\rHCM-FIN-1> "
+    },
+    {
+      "node": "HCM-FIN-1",
+      "command": "ping 2001:db8:10:c::a -c 3 -i 2000 -w 5000",
+      "output": "ping 2001:db8:10:c::a -c 3 -i 2000 -w 5000\r\n\r\n2001:db8:10:c::a icmp6_seq=1 ttl=58 time=44.254 ms\r\n2001:db8:10:c::a icmp6_seq=2 ttl=58 time=15.040 ms\r\n\r\n2001:db8:10:c::a icmp6_seq=3 ttl=58 time=15.100 ms\r\n\r\n\rHCM-FIN-1> "
+    },
+    {
+      "node": "HCM-HOST-DMZ",
+      "command": "ping 2001:db8:10:2::6 -c 3 -i 2000 -w 5000",
+      "output": "ping 2001:db8:10:2::6 -c 3 -i 2000 -w 5000\r\n\r\n*2001:db8:10:c::3 icmp6_seq=1 ttl=64 time=10.666 ms (ICMP type:1, code:5, Source address failed ingress/egress policy)\r\n*2001:db8:10:c::3 icmp6_seq=2 ttl=64 time=6.489 ms (ICMP type:1, code:5, Source address failed ingress/egress policy)\r\n*2001:db8:10:c::3 icmp6_seq=3 ttl=64 time=6.396 ms (ICMP type:1, code:5, Source address failed ingress/egress policy)\r\n\r\n\rHCM-HOST-DMZ> "
+    }
+  ],
+  "verification_selection": {
+    "cases": [
+      "dmz-failover",
+      "dc-security",
+      "gateway"
+    ],
+    "wan_providers": [
+      "ISP-A",
+      "ISP-B"
+    ],
+    "wan_pairs": [
+      "HCM-HN",
+      "HCM-DN",
+      "HN-DN"
+    ],
+    "converge_wait_seconds": 240
+  },
+  "configuration_changes": [
+    {
+      "node": "HCMC-EDGE-RTR01",
+      "commands": [
+        "interface GigabitEthernet0/3",
+        "shutdown",
+        "exit"
+      ],
+      "saved": false
+    },
+    {
+      "node": "HCMC-EDGE-RTR01",
+      "commands": [
+        "interface GigabitEthernet0/3",
+        "no shutdown",
+        "exit"
+      ],
+      "saved": false
+    }
+  ],
+  "security_results": [
+    {
+      "site": "HCM",
+      "zone": "DMZ",
+      "result": "PASS"
+    }
+  ],
+  "result": "PASS",
+  "finished_at_utc": "2026-12-05T03:18:53.344281+00:00"
+}

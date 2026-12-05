@@ -1,0 +1,12 @@
+show ip
+
+NAME        : HN-HOST-AI[1]
+IP/MASK     : 10.20.24.10/24
+GATEWAY     : 10.20.24.1
+DNS         : 
+MAC         : 00:50:79:66:68:0c
+LPORT       : 10516
+RHOST:PORT  : 127.0.0.1:10517
+MTU         : 1500
+
+HN-HOST-AI> 

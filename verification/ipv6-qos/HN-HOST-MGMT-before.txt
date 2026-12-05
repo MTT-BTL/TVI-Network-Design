@@ -1,0 +1,12 @@
+show ip
+
+NAME        : HN-HOST-MGMT[1]
+IP/MASK     : 10.20.240.10/26
+GATEWAY     : 10.20.240.1
+DNS         : 
+MAC         : 00:50:79:66:68:0d
+LPORT       : 10520
+RHOST:PORT  : 127.0.0.1:10521
+MTU         : 1500
+
+HN-HOST-MGMT> 

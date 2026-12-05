@@ -857,7 +857,7 @@ def wait_ios_console(host, port, *, timeout=300):
         time.sleep(1.0)
 
 
-def _ios_exec(conn, raw_buf, command, prompt_re, deadline, *, handle_more=False, confirm_prompts=False, nudge_after=3.0):
+def _ios_exec(conn, raw_buf, command, prompt_re, deadline, *, handle_more=False, confirm_prompts=False, nudge_after=3.0, expect_echo=False):
     if command is not None:
         conn.sendall(command.encode("ascii") + b"\r")
     text = ""
@@ -895,7 +895,7 @@ def _ios_exec(conn, raw_buf, command, prompt_re, deadline, *, handle_more=False,
             confirm_count += 1
             last_nudge = time.monotonic()
             continue
-        if prompt_re.search(clean_tail):
+        if prompt_re.search(clean_tail) and (not expect_echo or not command or command in text):
             return text
     raise TimeoutError(f"IOS không trả prompt khi chạy `{command or '<connect>'}`.")
 
@@ -931,6 +931,30 @@ def _check_ios_line_output(line, output):
     return False
 
 
+def _startup_contains_command(startup, command):
+    normalized = re.sub(r"\s+", " ", startup).casefold()
+    if re.sub(r"\s+", " ", command).casefold() in normalized:
+        return True
+    # IOS merges A and AAAA mappings into one `ip host` startup-config line.
+    # Validate the hostname and IPv6 addresses, rather than requiring the
+    # input spelling `ipv6 host` to survive normalization byte for byte.
+    parts = command.split()
+    if parts[:2] != ["ipv6", "host"] or len(parts) < 4:
+        return False
+    records = re.findall(r"(?im)^\s*(?:ip|ipv6) host " + re.escape(parts[2]) + r"\s+([^\r\n]+)", startup)
+    expected = {ipaddress.IPv6Address(value) for value in parts[3:]}
+    for record in records:
+        actual = set()
+        for token in record.split():
+            try:
+                actual.add(ipaddress.IPv6Address(token))
+            except ipaddress.AddressValueError:
+                pass
+        if expected <= actual:
+            return True
+    return False
+
+
 def apply_ios_file(node, host, source, *, boot_timeout=180):
     """Chờ boot, nạp từng dòng qua Telnet đồng bộ theo prompt #, lưu NVRAM và kiểm chứng."""
     if node.get("console_type") != "telnet" or not node.get("console"):
@@ -957,11 +981,13 @@ def apply_ios_file(node, host, source, *, boot_timeout=180):
             if is_switch:
                 # Đưa switch về VTP transparent để VLAN cũng được ghi trực tiếp vào startup-config.
                 _ios_exec(conn, raw_buf, "vtp mode transparent", _IOS_CFG_PROMPT_RE, deadline)
-            for line in lines:
+            for line_index, line in enumerate(lines, 1):
                 cmd_deadline = min(deadline, time.monotonic() + 45.0)
                 out = _ios_exec(conn, raw_buf, line, _IOS_CFG_PROMPT_RE, cmd_deadline)
                 if _check_ios_line_output(line, out):
                     skipped_dot1q += 1
+                if line_index % 50 == 0:
+                    print(f"  {source.stem}: {line_index}/{len(lines)} lệnh", flush=True)
         finally:
             try:
                 _ios_exec(conn, raw_buf, "logging console", _IOS_CFG_PROMPT_RE, time.monotonic() + 10.0)
@@ -984,9 +1010,8 @@ def apply_ios_file(node, host, source, *, boot_timeout=180):
         ipv6_required = [line.strip() for line in lines if re.match(
             r"^(?:ipv6 unicast-routing|ipv6 address |ipv6 ospf |ipv6 router ospf |ipv6 traffic-filter |ipv6 prefix-list |ipv6 route |ipv6 host |standby \d+ ipv6 |match ipv6 dscp )",
             line.strip(), re.I)]
-        startup_normalized = re.sub(r"\s+", " ", startup).casefold()
         missing_ipv6 = [line for line in ipv6_required
-                        if re.sub(r"\s+", " ", line).casefold() not in startup_normalized]
+                        if not _startup_contains_command(startup, line)]
         # Some IOSvL2 images acknowledge `write memory` before the NVRAM
         # snapshot is immediately readable. Recheck only when IPv6 lines are
         # absent, so transient storage lag does not leave a saved node marked
@@ -997,9 +1022,8 @@ def apply_ios_file(node, host, source, *, boot_timeout=180):
             time.sleep(1.5)
             startup = _ios_exec(conn, raw_buf, "show startup-config", _IOS_EXEC_PROMPT_RE,
                                 time.monotonic() + 45.0, handle_more=True, nudge_after=3.0)
-            startup_normalized = re.sub(r"\s+", " ", startup).casefold()
             missing_ipv6 = [line for line in ipv6_required
-                            if re.sub(r"\s+", " ", line).casefold() not in startup_normalized]
+                            if not _startup_contains_command(startup, line)]
         if missing_ipv6:
             raise RuntimeError("startup-config thiếu IPv6 commands: " + "; ".join(missing_ipv6[:8]))
         if is_switch:
@@ -1425,7 +1449,7 @@ def add_ipv6_config(ios, vpcs, loopbacks, nodes, wires, rubric=False):
             # The LACP pair's routed boundary is its SVI, never its member ports.
             iface = "Vlan252" if wire.bundle else cli_port(nodes, name, port)
             block(ios[name], "interface " + iface, f"ipv6 address {prefix.network_address + idx}/64",
-                  "ipv6 ospf 10 area 0")
+                  "ipv6 ospf 10 area 0", f"ipv6 ospf cost {wire.cost}")
             block(ios[name], "ipv6 router ospf 10", "no passive-interface " + iface)
         transit_index += 1
 
@@ -1506,13 +1530,23 @@ def add_ipv6_config(ios, vpcs, loopbacks, nodes, wires, rubric=False):
                   *[line for peer, _, _ in neighbors for line in (f"neighbor {peer} activate", f"neighbor {peer} prefix-list TVI-V6-SITES-OUT out", f"neighbor {peer} prefix-list TVI-V6-SITES-IN in")],
                   "exit-address-family")
             ios[name].append("ipv6 prefix-list TVI-V6-SITE-OUT seq 5 permit " + str(prefix))
-            for i, allowed in enumerate([*(ipv6_site_prefix(s) for s in WAN_SITES), ipaddress.ip_network("2001:db8:ffff:1::/64")], 1):
-                ios[name].append(f"ipv6 prefix-list TVI-V6-FROM-ISP seq {i*5} permit {allowed}")
+            # Inter-site traffic must use the protected GRE peers, rather than
+            # bypassing IPsec through native provider IPv6 routing.
+            ios[name].extend(["no ipv6 prefix-list TVI-V6-FROM-ISP",
+                              "ipv6 prefix-list TVI-V6-FROM-ISP seq 5 permit 2001:db8:ffff:1::/64"])
             # The same local summary is advertised to both remote site peers;
             # it needs one prefix-list entry, not one duplicate per neighbor.
             ios[name].append(f"ipv6 prefix-list TVI-V6-SITES-OUT seq 5 permit {ipv6_site_prefix(site)}")
             for i, other in enumerate((s for s in WAN_SITES if s != site), 1):
                 ios[name].append(f"ipv6 prefix-list TVI-V6-SITES-IN seq {i*5} permit {ipv6_site_prefix(other)}")
+            remote_prefixes = [*(ipv6_site_prefix(s) for s in WAN_SITES if s != site),
+                               ipaddress.ip_network("2001:db8:ffff:1::/64")]
+            for i, allowed in enumerate(remote_prefixes, 1):
+                lines.append(f"ipv6 prefix-list TVI-V6-TO-IGP seq {i*5} permit {allowed}")
+            block(lines, "route-map TVI-V6-BGP-TO-IGP permit 10",
+                  "match ipv6 address prefix-list TVI-V6-TO-IGP")
+            block(lines, "ipv6 router ospf 10",
+                  f"redistribute bgp {SITE_AS[site]} metric {20 if provider == 'ISP-A' else 50} metric-type 1 route-map TVI-V6-BGP-TO-IGP")
 
     # ISP routers exchange all three site summaries and the simulated external
     # prefix; IPv4 BGP remains exactly as before.
@@ -1523,8 +1557,18 @@ def add_ipv6_config(ios, vpcs, loopbacks, nodes, wires, rubric=False):
         if provider == "ISP-A":
             block(lines, "interface " + cli_port(nodes, provider, 3), f"ipv6 address {ext_prefix.network_address + 1}/64")
             vpcs[EXT] = vpcs[EXT].rstrip() + f"\nip {ext_prefix.network_address + 10}/64 {ext_prefix.network_address + 1}\nsave\n"
+        # The second provider needs a native route to the simulated Internet,
+        # including the return path, when the primary provider handoff fails.
+        inter_isp = ipaddress.ip_network("2001:db8:fffe:1::/64")
+        own_id = 1 if provider == "ISP-A" else 2
+        peer_id = 3 - own_id
+        peer_provider = "ISP-B" if provider == "ISP-A" else "ISP-A"
+        block(lines, "interface " + cli_port(nodes, provider, 4 if provider == "ISP-A" else 3),
+              f"ipv6 address {inter_isp.network_address + own_id}/64")
         bgp_af = [f"neighbor {provider6[provider, site][0]} remote-as {SITE_AS[site]}" for site in WAN_SITES]
+        bgp_af.append(f"neighbor {inter_isp.network_address + peer_id} remote-as {AS_ISP[peer_provider]}")
         bgp_af.extend(["address-family ipv6", *[f"neighbor {provider6[provider, site][0]} activate" for site in WAN_SITES]])
+        bgp_af.append(f"neighbor {inter_isp.network_address + peer_id} activate")
         if provider == "ISP-A":
             bgp_af.append(f"network {ext_prefix}")
         block(lines, f"router bgp {AS_ISP[provider]}", *bgp_af, "exit-address-family")
@@ -1543,6 +1587,7 @@ def add_ipv6_config(ios, vpcs, loopbacks, nodes, wires, rubric=False):
                 rules = ["permit icmp any any nd-ns", "permit icmp any any nd-na",
                          "permit icmp any any router-solicitation", "permit icmp any any router-advertisement",
                          "permit icmp any any packet-too-big", "permit udp any eq 546 any eq 547",
+                         "permit udp FE80::/10 host FF02::66 eq 2029",
                          f"permit icmp {src} host {src.network_address + 1} echo-request",
                          f"permit icmp {src} host {src.network_address + 1} echo-reply"]
                 if zone.label == "IOT":
@@ -1555,38 +1600,49 @@ def add_ipv6_config(ios, vpcs, loopbacks, nodes, wires, rubric=False):
                     rules.append(f"permit ipv6 {src} {ext_prefix}")
                     rules.extend(f"deny ipv6 {src} {p}" for p in site_prefixes)
                     rules.append(f"deny ipv6 {src} any")
-                block(ios[target], f"ipv6 access-list {acl}", *rules)
-                block(ios[target], "interface Vlan" + str(zone.vlan), f"ipv6 traffic-filter {acl} in")
+                for gateway in (target, second(target)):
+                    ios[gateway].append(f"no ipv6 access-list {acl}")
+                    block(ios[gateway], f"ipv6 access-list {acl}", *rules)
+                    block(ios[gateway], "interface Vlan" + str(zone.vlan), f"ipv6 traffic-filter {acl} in")
             elif zone.label == "DB":
                 acl = "TVI-V6-DB-IN"
                 destinations = [ipv6_zone_prefix(z) for z in ZONES if z.site == "HCM" and z.label in ("APP", "INFRA", "MGMT")]
                 rules = ["permit icmp any any nd-ns", "permit icmp any any nd-na", "permit icmp any any packet-too-big",
                          "permit udp any eq 546 any eq 547",
+                         f"permit icmp {src} host {src.network_address + 1} echo-request",
                          *[f"permit icmp {src} {dst} echo-reply" for dst in destinations],
                          *[f"permit tcp {src} {dst} established" for dst in destinations],
                          "deny ipv6 any any"]
+                ios[target].append(f"no ipv6 access-list {acl}")
                 block(ios[target], f"ipv6 access-list {acl}", *rules)
                 block(ios[target], "interface Vlan62", f"ipv6 traffic-filter {acl} in")
             elif zone.label == "DMZ":
                 acl = "TVI-V6-DMZ-IN"
                 rules = ["permit icmp any any nd-ns", "permit icmp any any nd-na", "permit icmp any any packet-too-big",
-                         "permit udp any eq 546 any eq 547", f"permit ipv6 {src} {ext_prefix}",
+                         "permit udp any eq 546 any eq 547",
+                         "permit udp FE80::/10 host FF02::66 eq 2029",
+                         f"permit icmp {src} host {src.network_address + 1} echo-request",
+                         f"permit ipv6 {src} {ext_prefix}",
                          *[f"permit icmp {src} {ipv6_site_prefix(s)} echo-reply" for s in WAN_SITES],
                          *[f"permit tcp {src} {ipv6_site_prefix(s)} established" for s in WAN_SITES],
                          *[f"deny ipv6 {src} {p}" for p in site_prefixes], "deny ipv6 any any"]
-                block(ios[target], f"ipv6 access-list {acl}", *rules)
-                block(ios[target], "interface " + cli_port(nodes, target, zone.uplink), f"ipv6 traffic-filter {acl} in")
+                for gateway in (target, second(target)):
+                    ios[gateway].append(f"no ipv6 access-list {acl}")
+                    block(ios[gateway], f"ipv6 access-list {acl}", *rules)
+                    block(ios[gateway], "interface " + cli_port(nodes, gateway, zone.uplink), f"ipv6 traffic-filter {acl} in")
 
         # Add explicit IPv6 DSCP recognition alongside the existing IPv4 classes.
-        for name in (EDGE["HCM"], second(EDGE["HCM"]), EDGE["HN"], second(EDGE["HN"]), EDGE["DN"], second(EDGE["DN"])):
-            block(ios[name], "class-map match-any TVI-VOICE", "match ipv6 dscp ef")
-            block(ios[name], "class-map match-any TVI-VIDEO", "match ipv6 dscp af31")
+        # IOSv supports the address-family-neutral `match dscp` command.
+        # `match ipv6 dscp` is rejected by the actual 15.9(3)M8 image.
         voice = next(z for z in ZONES if z.site == "HCM" and z.label == "VOICE")
         voice_prefix = ipv6_zone_prefix(voice)
-        block(ios[CORE], "ipv6 access-list TVI-VOICE6-SRC", f"permit ipv6 {voice_prefix} any")
-        block(ios[CORE], "class-map match-all TVI-VOICE6-SRC", "match access-group name TVI-VOICE6-SRC")
-        ios[CORE].extend(["policy-map TVI-LAN-MARK6", " class TVI-VOICE6-SRC", "  set dscp ef", " exit", "exit"])
-        block(ios[CORE], "interface Vlan48", "service-policy input TVI-LAN-MARK6")
+        # Mark at both WAN routers' routed LAN ingress. The previous Core01
+        # Vlan48 policy was outside the voice forwarding path, and IOSvL2 SVI
+        # QoS support cannot be assumed. Keep IPv4 and IPv6 in one input policy.
+        for edge in (EDGE["HCM"], second(EDGE["HCM"])):
+            block(ios[edge], "ipv6 access-list TVI-VOICE6-SRC", f"permit ipv6 {voice_prefix} any")
+            block(ios[edge], "class-map match-all TVI-VOICE6-SRC", "match access-group name TVI-VOICE6-SRC")
+            ios[edge].extend(["policy-map TVI-LAN-MARK", " class TVI-VOICE6-SRC", "  set dscp ef", " exit", "exit"])
 
     if rubric:
         for label, zone in (("hq-app", "APP"), ("hq-db", "DB"), ("hq-dmz", "DMZ"),
@@ -1613,7 +1669,7 @@ def ipv6_schema(nodes, wires, loopbacks):
         router = str(gws[2] if active else gws[0])
         hosts = ", ".join(f"{h}={prefix.network_address + off}" for h,off in zone.hosts.items())
         rows.append(f"| {zone.site} | {zone.label} | {zone.vlan} | {prefix} | {devices} | {gateway} | {router} | {hosts} |")
-    rows.extend(["", "## Routing and design notes", "", "- Site routers use deterministic IPv4-derived OSPF router IDs; OSPFv3 process 10 runs on routed site links, VLAN SVIs and loopbacks. User-facing VLANs are passive.", "- IPv4 HSRP retains each VLAN ID. IPv6 HSRP uses group `1000 + VLAN` because IOSvL2 requires one address family per group; primary/secondary priorities are 110/100 with preemption. Paired interface addresses are `::2` and `::3`, with virtual default router `::1`; single-homed server VLANs use `::1` directly.", "- Routed physical links use unique `2001:db8:ff00:<link-id>::/64` prefixes. Each IPv4 GRE tunnel pair has a separate IPv6 /64; see `ipv6_interfaces.csv` for device-to-prefix mapping.", "- MP-BGP IPv6 address family exchanges one site /48 summary to the two provider routers and over each IPv6 GRE peer. Only own-site summaries are exported; inbound site summaries and the simulated external /64 are allow-listed. No NAT66 is configured.", "- VPCS endpoints use static IPv6 assignments alongside existing IPv4 addresses; this avoids assuming a DHCPv6 server exists. Routers advertise their LAN prefix and the HSRP virtual address is the configured VPCS default gateway.", "- IPv6 DNS AAAA records are generated on the HQ DNS router; VPCS native DNS configuration remains IPv4 until its IPv6 DNS command support is confirmed.", "- WAN policies classify IPv6 EF/AF31 DSCP. HQ voice source traffic is marked EF at its gateway if the IOSvL2 QoS image accepts the IPv6 ACL policy.", "- The existing IOSv/IOSvL2 images and VPCS runtime must be checked at the console before claiming live support for OSPFv3, IPv6 HSRP, filters, QoS, and endpoint commands.", "", "## Loopbacks", "", "| Device | Site | IPv6 /128 |", "|---|---|---|"])
+    rows.extend(["", "## Routing and design notes", "", "- Site routers use deterministic IPv4-derived OSPF router IDs; OSPFv3 process 10 runs on routed site links, VLAN SVIs and loopbacks. User-facing VLANs are passive.", "- IPv4 HSRP retains each VLAN ID. IPv6 HSRP uses group `1000 + VLAN` because IOSvL2 requires one address family per group; primary/secondary priorities are 110/100 with preemption. Paired interface addresses are `::2` and `::3`, with virtual default router `::1`; single-homed server VLANs use `::1` directly.", "- Routed physical links use unique `2001:db8:ff00:<link-id>::/64` prefixes. Each IPv4 GRE tunnel pair has a separate IPv6 /64; see `ipv6_interfaces.csv` for device-to-prefix mapping.", "- MP-BGP IPv6 exchanges each site /48 over protected GRE peers. Native ISP peers receive local summaries for the external return path, but only the simulated external /64 is accepted from providers. Remote /48s and the external /64 are redistributed into OSPFv3 through an explicit allow-list with primary/secondary metrics 20/50. ISP-A and ISP-B also peer over IPv6. No NAT66 is configured.", "- VPCS endpoints use static IPv6 assignments alongside existing IPv4 addresses; this avoids assuming a DHCPv6 server exists. Routers advertise their LAN prefix and the HSRP virtual address is the configured VPCS default gateway.", "- IPv6 DNS AAAA records are generated on the HQ DNS router. Endpoint verification here uses numeric addresses; VPCS supports ip dns6, but a client resolver is not provisioned by these static host files.", "- WAN policies classify both IPv4 and IPv6 EF/AF31 DSCP. Both HQ WAN routers mark IPv6 voice at routed LAN ingress using TVI-LAN-MARK, alongside IPv4 marking. No marking policy is attached to a non-forwarding Core01 Vlan48. Guest/IoT/DMZ IPv6 filters are installed on both HSRP gateways and permit HSRPv6 link-local control traffic.", "- The existing IOSv/IOSvL2 images and VPCS runtime must be checked at the console before claiming live support for OSPFv3, IPv6 HSRP, filters, QoS, and endpoint commands.", "", "## Loopbacks", "", "| Device | Site | IPv6 /128 |", "|---|---|---|"])
     for name, addr in sorted(loopbacks.items()):
         site = {"HCMC":"HCM", "HANOI":"HN", "DANANG":"DN"}[name.split("-")[0]]
         value = ipv6_loopback(site, int(ipaddress.IPv4Address(addr)) & 0xff)
@@ -1645,8 +1701,8 @@ def configure_edge(lines, nodes, site, provider, networks, local_nets, all_nets,
     lines.append(f"ip nat inside source route-map TVI-PAT interface {outside} overload")
 
     if rubric:
-        block(lines, "class-map match-any TVI-VOICE", "match ip dscp ef")
-        block(lines, "class-map match-any TVI-VIDEO", "match ip dscp af31")
+        block(lines, "class-map match-any TVI-VOICE", "no match ip dscp ef", "match dscp ef")
+        block(lines, "class-map match-any TVI-VIDEO", "no match ip dscp af31", "match dscp af31")
         lines.extend([
             "policy-map TVI-WAN-QOS",
             " class TVI-VOICE", "  priority percent 20", " exit",
@@ -1970,6 +2026,9 @@ def export_configs(folder, nat, psk=None, rubric=False, ipv6=False):
                 isp_port = {"HCM":0,"HN":1,"DN":2}[site]
                 ipv6_rows.extend([f"{edge};{cli_port(nodes,edge,edge_port)};{prefix.network_address+1}/64;{prefix};{provider};IPv6 eBGP handoff",
                                   f"{provider};{cli_port(nodes,provider,isp_port)};{prefix.network_address+2}/64;{prefix};{edge};IPv6 eBGP handoff"])
+        inter_isp = ipaddress.ip_network("2001:db8:fffe:1::/64")
+        for name, port, own, peer in (("ISP-A", 4, 1, "ISP-B"), ("ISP-B", 3, 2, "ISP-A")):
+            ipv6_rows.append(f"{name};{cli_port(nodes,name,port)};{inter_isp.network_address+own}/64;{inter_isp};{peer};IPv6 inter-ISP peering")
         files[folder/"ipv6_interfaces.csv"] = "\n".join(ipv6_rows) + "\n"
     for path, content in files.items():
         if path.exists() and path.read_text(encoding="utf-8") != content:

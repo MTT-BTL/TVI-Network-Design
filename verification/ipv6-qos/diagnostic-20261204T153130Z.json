@@ -1,0 +1,13 @@
+{
+  "project_id": "29e8ca61-13ca-4f96-80c2-d24665aadadb",
+  "project": "Main",
+  "started_at_utc": "2026-12-04T14:33:03.942162+00:00",
+  "commands": [
+    {
+      "node": "HCM-HOST-VOICE",
+      "command": "show ip",
+      "output": "show ip\r\n\r\nNAME        : VPCS[1]\r\nIP/MASK     : 10.10.32.10/24\r\nGATEWAY     : 10.10.32.1\r\nDNS         : \r\nMAC         : 00:50:79:66:68:09\r\nLPORT       : 10330\r\nRHOST:PORT  : 127.0.0.1:10331\r\nMTU         : 1500\r\n\r\n\rVPCS> "
+    }
+  ],
+  "finished_at_utc": "2026-12-04T15:31:30.870484+00:00"
+}

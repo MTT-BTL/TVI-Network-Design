@@ -118,6 +118,58 @@ class IPv6PlanTests(unittest.TestCase):
         iot_acl = all_config.split("ipv6 access-list TVI-V6-DN-IOT-IN", 1)[1].split("\n!", 1)[0]
         self.assertIn("deny ipv6 2001:db8:30:2::/64 2001:db8:10::/48", iot_acl)
 
+    def test_failover_gateways_keep_ipv6_security_and_hsrp_control_traffic(self):
+        for zone in tvi.ZONES:
+            if zone.label not in ("GUEST", "IOT", "DMZ"):
+                continue
+            acl = "TVI-V6-DMZ-IN" if zone.label == "DMZ" else f"TVI-V6-{zone.site}-{zone.label}-IN"
+            primary = tvi.home(zone)
+            for gateway in (primary, tvi.second(primary)):
+                text = "\n".join(self.ipv6_ios[gateway])
+                iface = tvi.cli_port(self.nodes, gateway, zone.uplink) if zone.label == "DMZ" else f"Vlan{zone.vlan}"
+                self.assertIn(f"ipv6 traffic-filter {acl} in", self._interface_block(text, iface))
+                self.assertIn(" permit udp FE80::/10 host FF02::66 eq 2029", text)
+
+    def test_remote_ipv6_routes_reach_the_igp_without_exporting_local_summary(self):
+        for site in tvi.WAN_SITES:
+            for provider in tvi.AS_ISP:
+                text = "\n".join(self.ipv6_ios[tvi.wan_edge(site, provider)])
+                allowed = {line.split()[-1] for line in text.splitlines()
+                           if line.startswith("ipv6 prefix-list TVI-V6-TO-IGP ")}
+                self.assertEqual(allowed, {str(tvi.ipv6_site_prefix(s)) for s in tvi.WAN_SITES if s != site}
+                                 | {"2001:db8:ffff:1::/64"})
+                self.assertRegex(text, rf"redistribute bgp {tvi.SITE_AS[site]} metric \d+ metric-type 1 route-map TVI-V6-BGP-TO-IGP")
+                from_isp = [line.split()[-1] for line in text.splitlines()
+                            if line.startswith("ipv6 prefix-list TVI-V6-FROM-ISP ")]
+                self.assertEqual(from_isp, ["2001:db8:ffff:1::/64"])
+
+    def test_voice_ipv6_marking_is_on_both_routed_wan_ingresses(self):
+        for edge in (tvi.EDGE["HCM"], tvi.second(tvi.EDGE["HCM"])):
+            text = "\n".join(self.ipv6_ios[edge])
+            self.assertIn("ipv6 access-list TVI-VOICE6-SRC", text)
+            self.assertIn("policy-map TVI-LAN-MARK\n class TVI-VOICE6-SRC\n  set dscp ef", text)
+            for port in (2, 5):
+                iface = tvi.cli_port(self.nodes, edge, port)
+                self.assertIn("service-policy input TVI-LAN-MARK", self._interface_block(text, iface))
+        for core in (tvi.CORE, tvi.second(tvi.CORE)):
+            self.assertNotIn("interface Vlan48", self.ipv6_ios[core])
+
+    def test_wan_dscp_classifier_uses_syntax_supported_by_live_iosv(self):
+        for site in tvi.WAN_SITES:
+            for provider in tvi.AS_ISP:
+                lines = self.ipv6_ios[tvi.wan_edge(site, provider)]
+                self.assertIn(" match dscp ef", lines)
+                self.assertIn(" match dscp af31", lines)
+                self.assertFalse(any("match ipv6 dscp" in line for line in lines))
+
+    def test_second_provider_can_route_ipv6_to_the_external_network(self):
+        for name, own, peer, peer_as, port in (("ISP-A", 1, 2, 65002, 4), ("ISP-B", 2, 1, 65001, 3)):
+            text = "\n".join(self.ipv6_ios[name])
+            self.assertIn(f"ipv6 address 2001:db8:fffe:1::{own}/64",
+                          self._interface_block(text, tvi.cli_port(self.nodes, name, port)))
+            self.assertIn(f"neighbor 2001:db8:fffe:1::{peer} remote-as {peer_as}", text)
+            self.assertIn(f"neighbor 2001:db8:fffe:1::{peer} activate", text)
+
     def test_ipv6_hsrp_uses_separate_groups_and_matches_ipv4_priority(self):
         for zone in tvi.ZONES:
             if zone.parent == tvi.LEAF:
