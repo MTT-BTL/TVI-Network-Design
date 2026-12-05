@@ -1,0 +1,45 @@
+TVI — 9 BÀI DEMO THỦ CÔNG
+Default 1–6: một cụm chung, boot một lần, 4 QEMU khoảng 4096 MiB.
+Node: HCMC-DIST-SW01, HCMC-DIST-SW02, HCM-ASW-FIN, HCM-ASW-GUEST,
+HCM-FIN-1, HCM-FIN-2, HCM-HOST-GUEST.
+Script sẽ đọc port Telnet thực tế từ API khi BẠN chạy. Danh sách này là tĩnh.
+
+1 finance-l2
+Nguồn Fin1: 10.10.1.70 / 2001:db8:10:2::6
+Đích Fin2: 10.10.1.71 / 2001:db8:10:2::7. Mong đợi REPLY.
+
+2 finance-gateway
+Fin1 -> 10.10.1.65 và 2001:db8:10:2::1. REPLY.
+Xem show standby trên cả Dist01 và Dist02.
+
+3 guest-gateway
+Guest: 10.10.40.10 / 2001:db8:10:7::a
+Đích gateway: 10.10.40.1 và 2001:db8:10:7::1. REPLY.
+
+4 guest-policy
+Đối chứng: gateway Guest và Finance phải REPLY.
+Guest -> 10.10.1.70 / 2001:db8:10:2::6 phải BLOCK.
+Ví dụ: ping 2001:db8:10:2::6 -c 3 -w 3000
+
+5 guest-failover
+Tự shutdown interface Vlan60 trên Dist01; show standby ở Dist02.
+Lặp lại bài 4 sau hội tụ. Gateway REPLY, Guest -> Finance BLOCK.
+KHÔI PHỤC: conf t / interface Vlan60 / no shutdown / end.
+Không write memory khi giả lập lỗi.
+
+6 restore-check
+Sau no shutdown: kiểm tra Active/Standby và lặp lại ping gateway Finance/Guest.
+
+Bài 7–9 chỉ có khi chọn --profile all, cần đổi cụm và chờ boot:
+7 dc-spine: APP 10.10.68.10 / 2001:db8:10:a::a tới DB 10.10.72.10 / 2001:db8:10:b::a REPLY.
+DB khởi tạo ngược phải BLOCK. Tự shutdown Gi0/1 Leaf01, thử lại, rồi no shutdown.
+8 wan-hcm-hn-a: Fin1 tới HN RND 10.20.20.10 / 2001:db8:20:1::a và chiều ngược REPLY.
+Chờ summary route, đọc show bgp ipv6 unicast summary và show crypto ipsec sa.
+9 qos-a: Voice 10.10.32.10 / 2001:db8:10:6::a tới EXT 203.0.113.10 / 2001:db8:ffff:1::a REPLY.
+Gửi 8 gói mỗi họ địa chỉ. So counter ingress Gi0/2 và output Gi0/0 trên HCMC-EDGE-RTR01 trước/sau.
+Kỳ vọng marking tăng ít nhất 8 mỗi họ, EF egress tăng ít nhất 16; chưa đo latency khi nghẽn.
+
+Chạy: python demo_tvi_manual.py
+Menu: Enter bài tiếp; số/key chọn bài; r in lại; u xem lệnh khôi phục; m menu; q dừng node phiên và thoát.
+Ngoại lệ: các node đã chạy ngoài phiên sẽ không bị script tự tắt; hãy bắt đầu với lab đã STOP.
+Script không tự ping, không tự cấu hình, không tự kết luận PASS.
